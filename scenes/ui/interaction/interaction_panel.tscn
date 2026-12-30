@@ -19,7 +19,7 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-color = Color(0.05, 0.1, 0.14, 0.42)
+color = Color(0.02, 0.08, 0.13, 0.56)
 
 [node name="Center" type="CenterContainer" parent="."]
 layout_mode = 1
@@ -28,7 +28,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 
 [node name="Card" type="PanelContainer" parent="Center"]
-custom_minimum_size = Vector2(460, 290)
+custom_minimum_size = Vector2(490, 310)
 layout_mode = 2
 
 [node name="VBox" type="VBoxContainer" parent="Center/Card"]
@@ -37,22 +37,27 @@ theme_override_constants/separation = 10
 
 [node name="TitleLabel" type="Label" parent="Center/Card/VBox"]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.05, 0.2, 0.28, 1)
 theme_override_font_sizes/font_size = 22
 text = "Medical Equipment"
 
 [node name="CategoryLabel" type="Label" parent="Center/Card/VBox"]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.09, 0.48, 0.55, 1)
+theme_override_font_sizes/font_size = 14
 text = "Category: Medical Equipment"
 
 [node name="AvailabilityLabel" type="Label" parent="Center/Card/VBox"]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.18, 0.36, 0.44, 1)
+theme_override_font_sizes/font_size = 14
 text = "Status: Operational — Stage 1 RHU"
 
 [node name="Sep" type="HSeparator" parent="Center/Card/VBox"]
 layout_mode = 2
 
 [node name="DescriptionLabel" type="RichTextLabel" parent="Center/Card/VBox"]
-custom_minimum_size = Vector2(0, 110)
+custom_minimum_size = Vector2(0, 118)
 layout_mode = 2
 size_flags_vertical = 3
 bbcode_enabled = true
@@ -60,18 +65,17 @@ text = "Information details."
 
 [node name="ButtonRow" type="HBoxContainer" parent="Center/Card/VBox"]
 layout_mode = 2
-theme_override_constants/separation = 10
+theme_override_constants/separation = 12
 
 [node name="ActionBtn" type="Button" parent="Center/Card/VBox/ButtonRow"]
 visible = false
-custom_minimum_size = Vector2(0, 44)
+custom_minimum_size = Vector2(0, 46)
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Use"
 
 [node name="CloseBtn" type="Button" parent="Center/Card/VBox/ButtonRow"]
-custom_minimum_size = Vector2(0, 44)
+custom_minimum_size = Vector2(0, 46)
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Close"
-

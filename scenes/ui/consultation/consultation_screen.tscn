@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/consultation/consultation_outcome_panel.tscn" id="5_out"]
 [ext_resource type="PackedScene" path="res://scenes/ui/consultation/equipment_status_panel.tscn" id="6_eq"]
 [ext_resource type="PackedScene" path="res://scenes/ui/consultation/encounter_summary_panel.tscn" id="7_sum"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/game_logo.png" id="8_logo"]
 
 [node name="ConsultationScreen" type="Control"]
 visible = false
@@ -22,7 +23,7 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-color = Color(0.05, 0.1, 0.14, 0.45)
+color = Color(0.02, 0.08, 0.13, 0.62)
 
 [node name="Center" type="CenterContainer" parent="."]
 layout_mode = 1
@@ -31,20 +32,29 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 
 [node name="Card" type="PanelContainer" parent="Center"]
-custom_minimum_size = Vector2(720, 480)
+custom_minimum_size = Vector2(760, 510)
 layout_mode = 2
 
 [node name="VBox" type="VBoxContainer" parent="Center/Card"]
 layout_mode = 2
-theme_override_constants/separation = 8
+theme_override_constants/separation = 10
 
 [node name="HeaderRow" type="HBoxContainer" parent="Center/Card/VBox"]
 layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="LogoIcon" type="TextureRect" parent="Center/Card/VBox/HeaderRow"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+texture = ExtResource("8_logo")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="Title" type="Label" parent="Center/Card/VBox/HeaderRow"]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.05, 0.2, 0.28, 1)
+theme_override_font_sizes/font_size = 21
 text = "General Consultation Room 01"
 
 [node name="CloseBtn" type="Button" parent="Center/Card/VBox/HeaderRow"]

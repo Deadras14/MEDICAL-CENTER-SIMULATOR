@@ -4,23 +4,72 @@
 [ext_resource type="Theme" path="res://ui/medical_ui_theme.tres" id="2_theme"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_joy_base"]
-bg_color = Color(0.12, 0.22, 0.28, 0.35)
-border_width_left = 3
+bg_color = Color(0.04, 0.13, 0.19, 0.48)
+border_width_left = 2
 border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0.95, 0.99, 1.0, 0.65)
+border_width_right = 2
+border_width_bottom = 4
+border_color = Color(0.32, 0.84, 0.9, 0.72)
 corner_radius_top_left = 80
 corner_radius_top_right = 80
 corner_radius_bottom_right = 80
 corner_radius_bottom_left = 80
+shadow_color = Color(0.01, 0.06, 0.1, 0.42)
+shadow_size = 14
+shadow_offset = Vector2(0, 5)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_joy_knob"]
-bg_color = Color(0.14, 0.62, 0.68, 0.88)
+bg_color = Color(0.11, 0.64, 0.71, 0.95)
+border_width_left = 2
+border_width_top = 3
+border_width_right = 2
+border_width_bottom = 4
+border_color = Color(0.68, 0.96, 1.0, 0.9)
 corner_radius_top_left = 34
 corner_radius_top_right = 34
 corner_radius_bottom_right = 34
 corner_radius_bottom_left = 34
+shadow_color = Color(0.02, 0.14, 0.19, 0.48)
+shadow_size = 10
+shadow_offset = Vector2(0, 4)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_interact_btn"]
+bg_color = Color(0.07, 0.62, 0.56, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 5
+border_color = Color(0.42, 0.95, 0.86, 0.95)
+corner_radius_top_left = 28
+corner_radius_top_right = 28
+corner_radius_bottom_right = 28
+corner_radius_bottom_left = 28
+shadow_color = Color(0.02, 0.22, 0.2, 0.52)
+shadow_size = 14
+shadow_offset = Vector2(0, 5)
+content_margin_left = 18.0
+content_margin_top = 10.0
+content_margin_right = 18.0
+content_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_glass_btn"]
+bg_color = Color(0.05, 0.15, 0.22, 0.74)
+border_width_left = 1
+border_width_top = 2
+border_width_right = 1
+border_width_bottom = 3
+border_color = Color(0.28, 0.76, 0.84, 0.65)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+shadow_color = Color(0.01, 0.06, 0.1, 0.36)
+shadow_size = 10
+shadow_offset = Vector2(0, 4)
+content_margin_left = 12.0
+content_margin_top = 8.0
+content_margin_right = 12.0
+content_margin_bottom = 8.0
 
 [node name="MobileControls" type="Control"]
 layout_mode = 3
@@ -78,22 +127,25 @@ anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -210.0
-offset_top = -236.0
-offset_right = -24.0
-offset_bottom = -24.0
+offset_left = -212.0
+offset_top = -240.0
+offset_right = -22.0
+offset_bottom = -22.0
 theme_override_constants/separation = 10
 alignment = 2
 
 [node name="InteractBtn" type="Button" parent="RightButtons"]
 visible = false
-custom_minimum_size = Vector2(180, 58)
+custom_minimum_size = Vector2(186, 58)
 layout_mode = 2
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_interact_btn")
 text = "INTERACT"
 
 [node name="QuickWalkBtn" type="Button" parent="RightButtons"]
-custom_minimum_size = Vector2(180, 48)
+custom_minimum_size = Vector2(186, 48)
 layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_glass_btn")
 toggle_mode = true
 text = "Quick Walk"
 
@@ -102,15 +154,17 @@ layout_mode = 2
 theme_override_constants/separation = 8
 
 [node name="ZoomInBtn" type="Button" parent="RightButtons/ZoomRow"]
-custom_minimum_size = Vector2(84, 46)
+custom_minimum_size = Vector2(86, 46)
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_styles/normal = SubResource("StyleBoxFlat_glass_btn")
 text = "Zoom +"
 
 [node name="ZoomOutBtn" type="Button" parent="RightButtons/ZoomRow"]
-custom_minimum_size = Vector2(84, 46)
+custom_minimum_size = Vector2(86, 46)
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_styles/normal = SubResource("StyleBoxFlat_glass_btn")
 text = "Zoom -"
 
 [node name="TopRightUtility" type="HBoxContainer" parent="."]
@@ -118,19 +172,20 @@ layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -220.0
-offset_top = 74.0
-offset_right = -16.0
-offset_bottom = 122.0
+offset_left = -222.0
+offset_top = 78.0
+offset_right = -14.0
+offset_bottom = 124.0
 theme_override_constants/separation = 8
 
 [node name="SettingsBtn" type="Button" parent="TopRightUtility"]
-custom_minimum_size = Vector2(96, 44)
+custom_minimum_size = Vector2(98, 44)
 layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_glass_btn")
 text = "Controls"
 
 [node name="PauseBtn" type="Button" parent="TopRightUtility"]
-custom_minimum_size = Vector2(96, 44)
+custom_minimum_size = Vector2(98, 44)
 layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_glass_btn")
 text = "Pause"
-

@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/reception/patient_directory.tscn" id="4_dir"]
 [ext_resource type="PackedScene" path="res://scenes/ui/reception/appointment_scheduler.tscn" id="5_apt"]
 [ext_resource type="PackedScene" path="res://scenes/ui/reception/queue_management_screen.tscn" id="6_que"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/game_logo.png" id="7_logo"]
 
 [node name="ReceptionDashboard" type="Control"]
 visible = false
@@ -23,7 +24,7 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-color = Color(0.05, 0.1, 0.14, 0.48)
+color = Color(0.02, 0.08, 0.13, 0.62)
 
 [node name="Center" type="CenterContainer" parent="."]
 layout_mode = 1
@@ -32,30 +33,40 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 
 [node name="Card" type="PanelContainer" parent="Center"]
-custom_minimum_size = Vector2(780, 510)
+custom_minimum_size = Vector2(810, 530)
 layout_mode = 2
 
 [node name="VBox" type="VBoxContainer" parent="Center/Card"]
 layout_mode = 2
-theme_override_constants/separation = 10
+theme_override_constants/separation = 12
 
 [node name="HeaderRow" type="HBoxContainer" parent="Center/Card/VBox"]
 layout_mode = 2
 theme_override_constants/separation = 12
 
+[node name="LogoIcon" type="TextureRect" parent="Center/Card/VBox/HeaderRow"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+texture = ExtResource("7_logo")
+expand_mode = 1
+stretch_mode = 5
+
 [node name="Title" type="Label" parent="Center/Card/VBox/HeaderRow"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.05, 0.2, 0.28, 1)
+theme_override_font_sizes/font_size = 21
 text = "RHU RECEPTION MANAGEMENT"
 
 [node name="TimeLabel" type="Label" parent="Center/Card/VBox/HeaderRow"]
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.16, 0.36, 0.44, 1)
 text = "Day 1 (Mon) — 08:00 AM"
 horizontal_alignment = 1
 
 [node name="StatusBadge" type="Label" parent="Center/Card/VBox/HeaderRow"]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.06, 0.52, 0.46, 1)
 text = "[ CLINIC OPEN ]"
 
 [node name="CloseBtn" type="Button" parent="Center/Card/VBox/HeaderRow"]

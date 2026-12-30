@@ -29,7 +29,10 @@ size = Vector3(80, 0.2, 70)
 size = Vector3(80, 0.2, 70)
 
 [sub_resource type="BoxMesh" id="BoxMesh_sidewalk"]
-size = Vector3(32, 0.14, 10)
+size = Vector3(32, 0.2, 10)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_sidewalk"]
+size = Vector3(32, 0.2, 10)
 
 [sub_resource type="BoxMesh" id="BoxMesh_road"]
 size = Vector3(80, 0.1, 8.5)
@@ -67,7 +70,7 @@ size = Vector3(7.4, 1.15, 0.18)
 [node name="RHUExterior" type="Node3D"]
 
 [node name="TropicalGround" type="StaticBody3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.22, 4)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.11, 4)
 
 [node name="Mesh" type="MeshInstance3D" parent="TropicalGround"]
 mesh = SubResource("BoxMesh_ground")
@@ -76,10 +79,15 @@ surface_material_override/0 = SubResource("StandardMaterial3D_grass")
 [node name="Col" type="CollisionShape3D" parent="TropicalGround"]
 shape = SubResource("BoxShape3D_ground")
 
-[node name="SidewalkAndDropOff" type="MeshInstance3D" parent="."]
+[node name="SidewalkAndDropOff" type="StaticBody3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 13.0)
+
+[node name="Mesh" type="MeshInstance3D" parent="SidewalkAndDropOff"]
 mesh = SubResource("BoxMesh_sidewalk")
 surface_material_override/0 = ExtResource("5_conc")
+
+[node name="Col" type="CollisionShape3D" parent="SidewalkAndDropOff"]
+shape = SubResource("BoxShape3D_sidewalk")
 
 [node name="LocalRoad" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.12, 22.0)

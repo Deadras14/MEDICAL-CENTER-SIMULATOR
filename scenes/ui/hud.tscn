@@ -14,6 +14,45 @@
 [ext_resource type="PackedScene" path="res://scenes/development/consultation_debugger.tscn" id="12_cdbg"]
 [ext_resource type="PackedScene" path="res://scenes/ui/employees/employee_management_screen.tscn" id="13_escr"]
 [ext_resource type="PackedScene" path="res://scenes/development/staff_ai_debugger.tscn" id="14_sdbg"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/game_logo.png" id="15_logo"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_topbar"]
+bg_color = Color(0.05, 0.14, 0.21, 0.88)
+border_width_left = 1
+border_width_top = 2
+border_width_right = 1
+border_width_bottom = 4
+border_color = Color(0.16, 0.64, 0.72, 0.75)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+shadow_color = Color(0.01, 0.07, 0.12, 0.45)
+shadow_size = 16
+shadow_offset = Vector2(0, 6)
+content_margin_left = 14.0
+content_margin_top = 8.0
+content_margin_right = 14.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_toast"]
+bg_color = Color(0.06, 0.36, 0.42, 0.94)
+border_width_left = 1
+border_width_top = 2
+border_width_right = 1
+border_width_bottom = 4
+border_color = Color(0.36, 0.86, 0.9, 0.9)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+shadow_color = Color(0.02, 0.1, 0.16, 0.42)
+shadow_size = 14
+shadow_offset = Vector2(0, 6)
+content_margin_left = 18.0
+content_margin_top = 10.0
+content_margin_right = 18.0
+content_margin_bottom = 10.0
 
 [node name="HUD" type="CanvasLayer"]
 script = ExtResource("1_ctrl")
@@ -23,26 +62,40 @@ script = ExtResource("1_ctrl")
 [node name="TopBar" type="PanelContainer" parent="."]
 anchors_preset = 10
 anchor_right = 1.0
-offset_left = 10.0
+offset_left = 12.0
 offset_top = 10.0
-offset_right = -10.0
-offset_bottom = 66.0
+offset_right = -12.0
+offset_bottom = 68.0
 theme = ExtResource("2_theme")
+theme_override_styles/panel = SubResource("StyleBoxFlat_topbar")
 
 [node name="HBox" type="HBoxContainer" parent="TopBar"]
 layout_mode = 2
-theme_override_constants/separation = 16
+theme_override_constants/separation = 14
+
+[node name="LogoIcon" type="TextureRect" parent="TopBar/HBox"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+texture = ExtResource("15_logo")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="FacilityLabel" type="Label" parent="TopBar/HBox"]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.97, 0.99, 1, 1)
+theme_override_font_sizes/font_size = 16
 text = "Barangay San Isidro Rural Health Unit"
 
 [node name="StageLabel" type="Label" parent="TopBar/HBox"]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.62, 0.91, 0.95, 1)
+theme_override_font_sizes/font_size = 14
 text = "Stage 1: Small Rural Health Unit | Day 1"
 
 [node name="BudgetLabel" type="Label" parent="TopBar/HBox"]
 layout_mode = 2
+theme_override_colors/font_color = Color(1.0, 0.86, 0.45, 1)
+theme_override_font_sizes/font_size = 15
 text = "Budget: PHP 150000"
 
 [node name="Spacer" type="Control" parent="TopBar/HBox"]
@@ -73,13 +126,15 @@ anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
 offset_left = -260.0
-offset_top = 78.0
+offset_top = 80.0
 offset_right = 260.0
-offset_bottom = 128.0
+offset_bottom = 130.0
 theme = ExtResource("2_theme")
+theme_override_styles/panel = SubResource("StyleBoxFlat_toast")
 
 [node name="ToastLabel" type="Label" parent="ToastPanel"]
 layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 text = "Status message"
 horizontal_alignment = 1
 

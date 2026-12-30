@@ -19,6 +19,9 @@ size = Vector3(0.04, 0.32, 0.12)
 [sub_resource type="BoxShape3D" id="BoxShape3D_panel"]
 size = Vector3(1.06, 2.16, 0.08)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_sensor"]
+size = Vector3(2.8, 2.4, 3.6)
+
 [node name="Door" type="Node3D"]
 
 [node name="FrameTop" type="MeshInstance3D" parent="."]
@@ -44,10 +47,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.54, 1.08, 0)
 script = ExtResource("1_door")
 display_name = "Door"
 action_prompt = "Open"
-max_interaction_distance = 2.6
+max_interaction_distance = 3.0
 opens_info_panel = false
 hinge_pivot_path = NodePath("..")
-open_angle_deg = 92.0
+open_angle_deg = 95.0
+auto_open_on_approach = true
 
 [node name="DoorMesh" type="MeshInstance3D" parent="HingePivot/DoorBody"]
 mesh = SubResource("BoxMesh_panel")
@@ -61,3 +65,11 @@ surface_material_override/0 = ExtResource("3_frame")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="HingePivot/DoorBody"]
 shape = SubResource("BoxShape3D_panel")
 
+[node name="AutoOpenSensor" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.56, 1.15, 0)
+collision_layer = 0
+collision_mask = 6
+monitorable = false
+
+[node name="SensorShape" type="CollisionShape3D" parent="AutoOpenSensor"]
+shape = SubResource("BoxShape3D_sensor")
