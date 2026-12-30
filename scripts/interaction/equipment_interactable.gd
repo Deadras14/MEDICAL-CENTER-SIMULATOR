@@ -54,6 +54,7 @@ func execute_secondary_action(actor: Node) -> void:
 		var stand_pos := global_transform * stand_offset
 		actor.call("enter_seat", seat_xform, stand_pos, self, supports_reclined_seat)
 		return
+	_trigger_action_vfx_and_anim(actor)
 	if has_node("/root/AudioManager"):
 		AudioManager.play_ui_confirm()
 	if actor != null and actor.has_signal("interaction_feedback"):

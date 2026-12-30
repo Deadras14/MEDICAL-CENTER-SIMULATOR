@@ -22,10 +22,15 @@ auto_play_idle = false
 
 [node name="Interactable" type="StaticBody3D" parent="."]
 script = ExtResource("3_inter")
-display_name = "Hand Sanitizer Dispenser"
+interaction_id = "hand_sanitizer_stand"
+display_name = "Hand Sanitizer"
 action_prompt = "Use"
 category = 1
 facility_stage_required = 1
+opens_info_panel = false
+action_animation = "sanitize"
+action_vfx = "sanitizer"
+action_feedback_text = "Hands sanitized! Cleanliness refreshed."
 interaction_description = "Hand Sanitizer Dispenser — Stage 1 asset (medical_equipment/general)."
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Interactable"]

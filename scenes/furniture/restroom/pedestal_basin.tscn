@@ -22,10 +22,15 @@ auto_play_idle = false
 
 [node name="Interactable" type="StaticBody3D" parent="."]
 script = ExtResource("3_inter")
-display_name = "Pedestal Washbasin"
-action_prompt = "Wash Hands"
+interaction_id = "pedestal_basin"
+display_name = "Washbasin"
+action_prompt = "Wash Hands at"
 category = 1
 facility_stage_required = 1
+opens_info_panel = false
+action_animation = "wash_hands"
+action_vfx = "water"
+action_feedback_text = "Washed hands thoroughly with soap and water."
 interaction_description = "Pedestal Washbasin — Stage 1 asset (furniture/restroom)."
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Interactable"]

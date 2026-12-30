@@ -9,6 +9,8 @@ var _available_clips: PackedStringArray = PackedStringArray()
 var _current_clip: String = ""
 var _active_state: PlayerState.State = PlayerState.State.IDLE
 var _is_reclined_chair: bool = false
+var _action_type: String = ""
+var _action_time: float = 0.0
 var _pose_time: float = 0.0
 var has_valid_rig: bool = false
 
@@ -67,6 +69,9 @@ func _process(delta: float) -> void:
 	elif _active_state == PlayerState.State.LYING:
 		_pose_time += delta
 		_apply_lying_pose(_pose_time)
+	elif _active_state == PlayerState.State.INTERACTING and not _action_type.is_empty():
+		_action_time += delta
+		_apply_interaction_action_pose(_action_type, _action_time)
 
 
 func update_state(state: PlayerState.State, horizontal_speed: float) -> void:
@@ -79,20 +84,23 @@ func update_state(state: PlayerState.State, horizontal_speed: float) -> void:
 		_pose_time = 0.0
 
 	# Reset procedural bone pose overrides when returning to standing/walking
-	if (prev_state == PlayerState.State.SITTING or prev_state == PlayerState.State.LYING) and (
-		state != PlayerState.State.SITTING and state != PlayerState.State.LYING
+	if (prev_state == PlayerState.State.SITTING or prev_state == PlayerState.State.LYING or prev_state == PlayerState.State.INTERACTING) and (
+		state != PlayerState.State.SITTING and state != PlayerState.State.LYING and state != PlayerState.State.INTERACTING
 	) and _skeleton != null:
+		_action_type = ""
 		_skeleton.reset_bone_poses()
 
-	if state == PlayerState.State.SITTING or state == PlayerState.State.LYING:
+	if state == PlayerState.State.SITTING or state == PlayerState.State.LYING or (state == PlayerState.State.INTERACTING and not _action_type.is_empty()):
 		# Stop Idle track from fighting procedural Skeleton3D poses; breathing & gestures run smoothly in _process
 		if _anim_player.is_playing():
 			_anim_player.stop()
 		_current_clip = ""
 		if state == PlayerState.State.SITTING:
 			_apply_sitting_pose(_pose_time)
-		else:
+		elif state == PlayerState.State.LYING:
 			_apply_lying_pose(_pose_time)
+		else:
+			_apply_interaction_action_pose(_action_type, _action_time)
 		return
 
 	var desired := _resolve_clip_for_state(state)
@@ -124,6 +132,67 @@ func update_state(state: PlayerState.State, horizontal_speed: float) -> void:
 
 func set_reclined_chair(reclined: bool) -> void:
 	_is_reclined_chair = reclined
+
+
+func start_interaction_action(action_type: String) -> void:
+	_action_type = action_type
+	_action_time = 0.0
+	if _skeleton != null:
+		_skeleton.reset_bone_poses()
+
+
+func clear_interaction_action() -> void:
+	_action_type = ""
+	if _skeleton != null:
+		_skeleton.reset_bone_poses()
+
+
+func _apply_interaction_action_pose(action: String, t: float) -> void:
+	if _skeleton == null:
+		return
+	match action:
+		"sanitize":
+			# Phase 1 (0..0.45s): pump dispenser with right hand; Phase 2 (0.45s+): briskly rub hands together
+			if t < 0.45:
+				var pump := sin((t / 0.45) * PI)
+				_set_bone_rest_offset_deg(_bone_spine, Vector3(6.0 * pump, 0.0, 0.0))
+				_set_bone_rest_offset_deg(_bone_ua_r, Vector3(-52.0 * pump, -12.0, 22.0))
+				_set_bone_rest_offset_deg(_bone_la_r, Vector3(-35.0 * pump, 10.0, 8.0))
+				_set_bone_rest_offset_deg(_bone_ua_l, Vector3(-28.0, 12.0, -24.0))
+				_set_bone_rest_offset_deg(_bone_la_l, Vector3(-55.0, -24.0, -14.0))
+			else:
+				var rub := sin((t - 0.45) * 14.0)
+				_set_bone_rest_offset_deg(_bone_spine, Vector3(4.0, 0.0, 0.0))
+				_set_bone_rest_offset_deg(_bone_head, Vector3(12.0, 0.0, 0.0))
+				_set_bone_rest_offset_deg(_bone_ua_l, Vector3(-34.0 + rub * 6.0, 14.0, -24.0))
+				_set_bone_rest_offset_deg(_bone_la_l, Vector3(-68.0 - rub * 10.0, -32.0, -16.0))
+				_set_bone_rest_offset_deg(_bone_ua_r, Vector3(-34.0 - rub * 6.0, -14.0, 24.0))
+				_set_bone_rest_offset_deg(_bone_la_r, Vector3(-68.0 + rub * 10.0, 32.0, 16.0))
+		"wash_hands":
+			# Lean slightly forward over the sink and wash/rub hands under running water
+			var scrub := sin(t * 11.0)
+			_set_bone_rest_offset_deg(_bone_spine, Vector3(14.0, 0.0, 0.0))
+			_set_bone_rest_offset_deg(_bone_chest, Vector3(6.0, 0.0, 0.0))
+			_set_bone_rest_offset_deg(_bone_head, Vector3(18.0, sin(t * 2.0) * 5.0, 0.0))
+			_set_bone_rest_offset_deg(_bone_ua_l, Vector3(-48.0 + scrub * 5.0, 16.0, -22.0))
+			_set_bone_rest_offset_deg(_bone_la_l, Vector3(-46.0 - scrub * 12.0, -28.0, -12.0))
+			_set_bone_rest_offset_deg(_bone_ua_r, Vector3(-48.0 - scrub * 5.0, -16.0, 22.0))
+			_set_bone_rest_offset_deg(_bone_la_r, Vector3(-46.0 + scrub * 12.0, 28.0, 12.0))
+		"weigh":
+			# Look down at weight scale readout and nod gently
+			_set_bone_rest_offset_deg(_bone_spine, Vector3(6.0, 0.0, 0.0))
+			_set_bone_rest_offset_deg(_bone_head, Vector3(24.0 + sin(t * 4.0) * 4.0, 0.0, 0.0))
+			_set_bone_rest_offset_deg(_bone_ua_l, Vector3(-8.0, 0.0, -28.0))
+			_set_bone_rest_offset_deg(_bone_ua_r, Vector3(-8.0, 0.0, 28.0))
+		_:
+			# Default "operate": raise hands to tap/adjust medical equipment or inspect cabinet
+			var tap := sin(t * 8.0)
+			_set_bone_rest_offset_deg(_bone_spine, Vector3(6.0, 0.0, 0.0))
+			_set_bone_rest_offset_deg(_bone_head, Vector3(8.0, sin(t * 2.5) * 6.0, 0.0))
+			_set_bone_rest_offset_deg(_bone_ua_r, Vector3(-48.0 + tap * 8.0, -10.0, 22.0))
+			_set_bone_rest_offset_deg(_bone_la_r, Vector3(-44.0 - tap * 12.0, 14.0, 10.0))
+			_set_bone_rest_offset_deg(_bone_ua_l, Vector3(-26.0, 8.0, -26.0))
+			_set_bone_rest_offset_deg(_bone_la_l, Vector3(-36.0, -14.0, -8.0))
 
 
 func _apply_sitting_pose(t: float) -> void:

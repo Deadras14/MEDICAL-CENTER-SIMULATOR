@@ -33,6 +33,9 @@ enum InteractableCategory {
 @export var opens_info_panel: bool = true
 @export var enabled: bool = true
 @export var icon_path: String = ""
+@export var action_animation: String = "" # "sanitize", "wash_hands", "weigh", "operate"
+@export var action_vfx: String = "" # "sanitizer", "water", "medical", "sparkles"
+@export var action_feedback_text: String = ""
 
 var use_count: int = 0
 var is_in_use_mode: bool = false
@@ -86,13 +89,50 @@ func get_panel_data() -> Dictionary:
 	}
 
 
+func _trigger_action_vfx_and_anim(actor: Node) -> void:
+	var anim_name := action_animation
+	var vfx_name := action_vfx
+	var low_name := display_name.to_lower()
+	if anim_name.is_empty():
+		if low_name.contains("sanitizer"):
+			anim_name = "sanitize"
+			vfx_name = "sanitizer"
+		elif low_name.contains("washbasin") or low_name.contains("sink"):
+			anim_name = "wash_hands"
+			vfx_name = "water"
+		elif low_name.contains("scale"):
+			anim_name = "weigh"
+			vfx_name = "sparkles"
+		else:
+			anim_name = "operate"
+			if vfx_name.is_empty():
+				vfx_name = "medical"
+
+	if actor != null and actor.has_method("play_action_animation"):
+		var dur := 2.0 if anim_name == "wash_hands" else (1.7 if anim_name == "sanitize" else 1.35)
+		actor.call("play_action_animation", anim_name, dur)
+
+	var vfx_pos := global_position + Vector3(0.0, 0.95, 0.0)
+	match vfx_name:
+		"sanitizer":
+			InteractionVFX.spawn_sanitizer_mist(self, global_position + Vector3(0.0, 1.15, 0.12))
+		"water":
+			InteractionVFX.spawn_water_splash(self, global_position + Vector3(0.0, 0.92, 0.08))
+		"sparkles":
+			InteractionVFX.spawn_clean_sparkles(self, global_position + Vector3(0.0, 0.45, 0.0))
+		"medical":
+			InteractionVFX.spawn_medical_pulse(self, vfx_pos)
+
+
 func execute_secondary_action(actor: Node) -> void:
 	use_count += 1
 	is_in_use_mode = not is_in_use_mode
+	_trigger_action_vfx_and_anim(actor)
 	if has_node("/root/AudioManager"):
 		AudioManager.play_ui_confirm()
 	if actor != null and actor.has_signal("interaction_feedback"):
-		actor.emit_signal("interaction_feedback", "Used %s — status checked and ready." % display_name)
+		var fb := action_feedback_text if not action_feedback_text.is_empty() else ("Used %s — status checked and ready." % display_name)
+		actor.emit_signal("interaction_feedback", fb)
 
 
 func on_interaction_started(actor: Node) -> void:
@@ -112,7 +152,14 @@ func interact(actor: Node) -> String:
 	interacted.emit(actor)
 	if opens_info_panel:
 		panel_requested.emit(get_panel_data())
+	else:
+		use_count += 1
+		_trigger_action_vfx_and_anim(actor)
+		if has_node("/root/AudioManager"):
+			AudioManager.play_ui_confirm()
 	on_interaction_finished(actor)
+	if not action_feedback_text.is_empty() and not opens_info_panel:
+		return action_feedback_text
 	if not interaction_description.is_empty():
 		return interaction_description
 	return "Interacted with %s" % display_name

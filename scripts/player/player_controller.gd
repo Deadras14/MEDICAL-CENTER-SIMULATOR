@@ -28,9 +28,10 @@ var _virtual_fast_walk: bool = false
 var _movement_locked: bool = false
 var _look_dragging: bool = false
 
-# Sitting / station state
+# Sitting / station / timed interaction action state
 var _active_seat: Node = null
 var _stand_restore_pos: Vector3 = Vector3.ZERO
+var _action_timer: float = 0.0
 var last_safe_position: Vector3 = Vector3.ZERO
 
 
@@ -123,6 +124,16 @@ func _physics_process(delta: float) -> void:
 		velocity = Vector3.ZERO
 		animation_controller.update_state(current_state, 0.0)
 		audio_root.update_footsteps(delta, false, true, false)
+		return
+
+	if current_state == PlayerState.State.INTERACTING and _action_timer > 0.0:
+		_action_timer -= delta
+		velocity = Vector3.ZERO
+		audio_root.update_footsteps(delta, false, true, false)
+		if _action_timer <= 0.0:
+			animation_controller.clear_interaction_action()
+			_set_state(PlayerState.State.IDLE)
+			animation_controller.update_state(PlayerState.State.IDLE, 0.0)
 		return
 
 	if not is_on_floor():
@@ -266,9 +277,20 @@ func enter_bed(bed_xform: Transform3D, stand_pos: Vector3, bed_node: Node) -> vo
 	interaction_feedback.emit("Resting on bed. Press [E] or tap Get Up to stand.")
 
 
+func play_action_animation(action_type: String, duration: float = 1.6) -> void:
+	if current_state == PlayerState.State.SITTING or current_state == PlayerState.State.LYING:
+		return
+	velocity = Vector3.ZERO
+	_action_timer = maxf(0.4, duration)
+	animation_controller.start_interaction_action(action_type)
+	_set_state(PlayerState.State.INTERACTING)
+	animation_controller.update_state(PlayerState.State.INTERACTING, 0.0)
+
+
 func exit_seat() -> void:
 	if current_state != PlayerState.State.SITTING and current_state != PlayerState.State.LYING:
 		return
+	var prev_seat := _active_seat
 	_set_state(PlayerState.State.GETTING_UP)
 	animation_controller.set_reclined_chair(false)
 	visual_root.rotation = Vector3(0.0, visual_root.rotation.y, 0.0)
@@ -280,7 +302,13 @@ func exit_seat() -> void:
 	_set_state(PlayerState.State.IDLE)
 	animation_controller.update_state(PlayerState.State.IDLE, 0.0)
 	interaction_target_changed.emit("", null)
-	interaction_feedback.emit("Stood up.")
+	if prev_seat != null and "interaction_id" in prev_seat and str(prev_seat.get("interaction_id")).contains("toilet"):
+		InteractionVFX.spawn_toilet_flush(self, (prev_seat as Node3D).global_position + Vector3(0.0, 0.52, 0.08))
+		if has_node("/root/AudioManager"):
+			AudioManager.play_ui_confirm()
+		interaction_feedback.emit("Used restroom and flushed.")
+	else:
+		interaction_feedback.emit("Stood up.")
 
 
 func get_save_data() -> Dictionary:

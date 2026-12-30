@@ -2,10 +2,10 @@
 
 [ext_resource type="Script" path="res://scripts/utilities/asset_wrapper.gd" id="1_wrap"]
 [ext_resource type="PackedScene" path="res://assets/furniture/restroom/toilet.glb" id="2_glb"]
-[ext_resource type="Script" path="res://scripts/interaction/interactable.gd" id="3_inter"]
+[ext_resource type="Script" path="res://scripts/interaction/chair_interactable.gd" id="3_chair"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_col"]
-size = Vector3(0.45, 0.82, 0.65)
+size = Vector3(0.48, 0.82, 0.68)
 
 [node name="Toilet" type="Node3D"]
 script = ExtResource("1_wrap")
@@ -21,13 +21,20 @@ auto_play_idle = false
 [node name="Model" parent="." instance=ExtResource("2_glb")]
 
 [node name="Interactable" type="StaticBody3D" parent="."]
-script = ExtResource("3_inter")
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("3_chair")
+interaction_id = "restroom_toilet"
 display_name = "Toilet"
-action_prompt = "Inspect"
-category = 1
-facility_stage_required = 1
-interaction_description = "Toilet — Stage 1 asset (furniture/restroom)."
+action_prompt = "Use"
+max_interaction_distance = 2.4
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Interactable"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.41, 0)
 shape = SubResource("BoxShape3D_col")
+
+[node name="SeatPoint" type="Marker3D" parent="Interactable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42, 0.12)
+
+[node name="StandPoint" type="Marker3D" parent="Interactable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0.92)
