@@ -15,6 +15,7 @@ const DEFAULT_SPAWN_POS: Vector3 = Vector3(0.0, 0.1, 12.2)
 @onready var consultation_mgr: ConsultationManager = $ConsultationManager
 @onready var treatment_mgr: TreatmentRoomManager = $TreatmentRoomManager
 @onready var employee_mgr: EmployeeManager = $EmployeeManager
+@onready var pharmacy_mgr: PharmacyManager = $PharmacyManager
 
 
 func _ready() -> void:
@@ -27,9 +28,11 @@ func _ready() -> void:
 	consultation_mgr.bind_reception(reception_mgr)
 	treatment_mgr.bind_consultation_manager(consultation_mgr)
 	employee_mgr.bind_consultation_manager(consultation_mgr)
+	pharmacy_mgr.bind_world_managers(employee_mgr, reception_mgr, consultation_mgr)
 	reception_mgr.load_all_records()
 	consultation_mgr.load_encounters()
 	employee_mgr.load_all_employee_data()
+	pharmacy_mgr.load_all_pharmacy_data()
 
 	# Bind HUD Queue Display, Reception Dashboard & Dev Debuggers
 	if hud != null:
@@ -99,6 +102,42 @@ func _ready() -> void:
 		if sdbg != null:
 			sdbg.bind_manager(employee_mgr)
 
+		var phdash := hud.get_node_or_null("PharmacyDashboard") as PharmacyDashboardUI
+		if phdash != null:
+			phdash.bind_manager(pharmacy_mgr)
+			phdash.dashboard_opened.connect(func() -> void:
+				if player != null: player.set_movement_locked(true)
+			)
+			phdash.dashboard_closed.connect(func() -> void:
+				if player != null: player.set_movement_locked(false)
+			)
+			var ph_btn := hud.get_node_or_null("TopBar/HBox/PharmacyBtn") as Button
+			if ph_btn != null:
+				ph_btn.pressed.connect(func() -> void: phdash.open_dashboard(0))
+			var ph_cnt := get_node_or_null("RHUInterior/Rooms/PharmacyRoom/PharmacyCounterZone") as PharmacyCounterInteractable
+			if ph_cnt != null:
+				ph_cnt.pharmacy_dashboard_requested.connect(phdash.open_dashboard)
+			var ph_pck := get_node_or_null("RHUInterior/Rooms/PharmacyRoom/PickupCounterZone") as PharmacyPickupInteractable
+			if ph_pck != null:
+				ph_pck.pickup_counter_opened.connect(func() -> void: phdash.open_dashboard(7))
+			var ph_shf := get_node_or_null("RHUInterior/Rooms/PharmacyRoom/PharmacyStorage/ShelfZone") as PharmacyShelfInteractable
+			if ph_shf != null:
+				ph_shf.shelf_inspected.connect(func(_loc: String) -> void: phdash.open_dashboard(2))
+			var ph_drw := get_node_or_null("RHUInterior/Rooms/PharmacyRoom/PharmacyStorage/DrawerZone") as PharmacyStorageInteractable
+			if ph_drw != null:
+				ph_drw.storage_opened.connect(func(_loc: String, _rcv: bool) -> void: phdash.open_dashboard(2))
+			var ph_frg := get_node_or_null("RHUInterior/Rooms/PharmacyRoom/PharmacyStorage/FridgeZone") as PharmacyStorageInteractable
+			if ph_frg != null:
+				ph_frg.storage_opened.connect(func(_loc: String, _rcv: bool) -> void: phdash.open_dashboard(2))
+			var ph_rcv := get_node_or_null("RHUInterior/Rooms/PharmacyRoom/ReceivingArea/ReceivingCounter") as PharmacyStorageInteractable
+			if ph_rcv != null:
+				ph_rcv.storage_opened.connect(func(_loc: String, _rcv: bool) -> void: phdash.open_dashboard(6))
+
+		var phdbg := hud.get_node_or_null("PharmacyDebugger") as PharmacyDebugger
+		if phdbg != null:
+			phdbg.bind_manager(pharmacy_mgr)
+
+		pharmacy_mgr.pharmacy_notice.connect(func(msg: String) -> void: hud.show_toast(msg, 3.5))
 		employee_mgr.staff_notice.connect(func(msg: String) -> void: hud.show_toast(msg, 3.5))
 
 		consultation_mgr.consultation_notice.connect(func(msg: String) -> void: hud.show_toast(msg, 3.5))
@@ -165,5 +204,6 @@ func _ready() -> void:
 		var ok2 := reception_mgr.save_all_records()
 		var ok3 := consultation_mgr.save_encounters()
 		var ok4 := employee_mgr.save_all_employee_data()
-		hud.show_toast("Offline save completed (all facility, patient & staff records)." if (ok1 and ok2 and ok3 and ok4) else "Save failed!")
+		var ok5 := pharmacy_mgr.save_all_pharmacy_data()
+		hud.show_toast("Offline save completed (all facility, patient, staff & pharmacy records)." if (ok1 and ok2 and ok3 and ok4 and ok5) else "Save failed!")
 	)

@@ -1,0 +1,43 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/pharmacy/service_order_screen.gd" id="1_scr"]
+
+[node name="ServiceOrders" type="VBoxContainer"]
+theme_override_constants/separation = 8
+script = ExtResource("1_scr")
+
+[node name="OrderList" type="ItemList" parent="."]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="BtnRow" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="AssignBtn" type="Button" parent="BtnRow"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Assign Pharmacist"
+
+[node name="PrepareBtn" type="Button" parent="BtnRow"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Prepare & Reserve"
+
+[node name="HandoverBtn" type="Button" parent="BtnRow"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Complete Handover"
+
+[node name="CancelBtn" type="Button" parent="BtnRow"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Cancel Order"
+
+[node name="StatusLabel" type="Label" parent="."]
+layout_mode = 2
+text = "Select a patient service order to assign, prepare, or complete handover."

@@ -1,0 +1,114 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/pharmacy/pharmacy_dashboard.gd" id="1_ctrl"]
+[ext_resource type="Theme" path="res://ui/medical_ui_theme.tres" id="2_theme"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/game_logo.png" id="3_logo"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pharmacy/inventory_screen.tscn" id="4_inv"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pharmacy/stock_location_screen.tscn" id="5_loc"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pharmacy/batch_history_screen.tscn" id="6_bat"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pharmacy/stock_alert_screen.tscn" id="7_alt"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pharmacy/supplier_catalog_screen.tscn" id="8_sup"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pharmacy/delivery_receiving_screen.tscn" id="9_rcv"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pharmacy/service_order_screen.tscn" id="10_so"]
+
+[node name="PharmacyDashboard" type="Control"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_ctrl")
+
+[node name="Dimmer" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.02, 0.08, 0.13, 0.62)
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Card" type="PanelContainer" parent="Center"]
+custom_minimum_size = Vector2(860, 560)
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="Center/Card"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="HeaderRow" type="HBoxContainer" parent="Center/Card/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="LogoIcon" type="TextureRect" parent="Center/Card/VBox/HeaderRow"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+texture = ExtResource("3_logo")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Title" type="Label" parent="Center/Card/VBox/HeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.05, 0.2, 0.28, 1)
+theme_override_font_sizes/font_size = 21
+text = "RHU PHARMACY & INVENTORY MANAGEMENT"
+
+[node name="CloseBtn" type="Button" parent="Center/Card/VBox/HeaderRow"]
+custom_minimum_size = Vector2(96, 38)
+layout_mode = 2
+text = "Close"
+
+[node name="Tabs" type="TabContainer" parent="Center/Card/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Overview" type="VBoxContainer" parent="Center/Card/VBox/Tabs"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="OverviewText" type="RichTextLabel" parent="Center/Card/VBox/Tabs/Overview"]
+layout_mode = 2
+size_flags_vertical = 3
+bbcode_enabled = true
+text = "Loading pharmacy overview..."
+
+[node name="SavePharmacyBtn" type="Button" parent="Center/Card/VBox/Tabs/Overview"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+text = "Save All Pharmacy & Inventory Records Offline"
+
+[node name="Inventory" parent="Center/Card/VBox/Tabs" instance=ExtResource("4_inv")]
+visible = false
+layout_mode = 2
+
+[node name="Locations" parent="Center/Card/VBox/Tabs" instance=ExtResource("5_loc")]
+visible = false
+layout_mode = 2
+
+[node name="Batches" parent="Center/Card/VBox/Tabs" instance=ExtResource("6_bat")]
+visible = false
+layout_mode = 2
+
+[node name="Alerts" parent="Center/Card/VBox/Tabs" instance=ExtResource("7_alt")]
+visible = false
+layout_mode = 2
+
+[node name="Purchasing" parent="Center/Card/VBox/Tabs" instance=ExtResource("8_sup")]
+visible = false
+layout_mode = 2
+
+[node name="Receiving" parent="Center/Card/VBox/Tabs" instance=ExtResource("9_rcv")]
+visible = false
+layout_mode = 2
+
+[node name="ServiceOrders" parent="Center/Card/VBox/Tabs" instance=ExtResource("10_so")]
+visible = false
+layout_mode = 2

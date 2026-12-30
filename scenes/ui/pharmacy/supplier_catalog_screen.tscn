@@ -1,0 +1,55 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/pharmacy/supplier_catalog_screen.gd" id="1_scr"]
+
+[node name="Purchasing" type="VBoxContainer"]
+theme_override_constants/separation = 8
+script = ExtResource("1_scr")
+
+[node name="TopRow" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="SupplierOption" type="OptionButton" parent="TopRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ItemOption" type="OptionButton" parent="TopRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="QtySpin" type="SpinBox" parent="TopRow"]
+custom_minimum_size = Vector2(90, 0)
+layout_mode = 2
+min_value = 1.0
+max_value = 200.0
+value = 15.0
+
+[node name="OrderBtn" type="Button" parent="TopRow"]
+custom_minimum_size = Vector2(140, 42)
+layout_mode = 2
+text = "Create PO"
+
+[node name="POList" type="ItemList" parent="."]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ActionRow" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="ArriveBtn" type="Button" parent="ActionRow"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Simulate Delivery Arrival"
+
+[node name="CancelBtn" type="Button" parent="ActionRow"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Cancel Selected PO"
+
+[node name="StatusLabel" type="Label" parent="."]
+layout_mode = 2
+text = "Select supplier, item, and quantity to place a fictional purchase order."

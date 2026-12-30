@@ -1,0 +1,53 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/pharmacy/inventory_screen.gd" id="1_scr"]
+
+[node name="Inventory" type="VBoxContainer"]
+theme_override_constants/separation = 8
+script = ExtResource("1_scr")
+
+[node name="FilterRow" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="SearchInput" type="LineEdit" parent="FilterRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "Search SKU or fictional item name..."
+
+[node name="StatusFilter" type="OptionButton" parent="FilterRow"]
+custom_minimum_size = Vector2(140, 0)
+layout_mode = 2
+
+[node name="SortOption" type="OptionButton" parent="FilterRow"]
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 2
+
+[node name="BodyRow" type="HBoxContainer" parent="."]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 10
+
+[node name="ItemList" type="ItemList" parent="BodyRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="DetailCol" type="VBoxContainer" parent="BodyRow"]
+custom_minimum_size = Vector2(310, 0)
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="DetailText" type="RichTextLabel" parent="BodyRow/DetailCol"]
+layout_mode = 2
+size_flags_vertical = 3
+bbcode_enabled = true
+text = "Select an item to inspect stock and batch details."
+
+[node name="ActionRow" type="HBoxContainer" parent="BodyRow/DetailCol"]
+layout_mode = 2
+
+[node name="DamageBtn" type="Button" parent="BodyRow/DetailCol/ActionRow"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Write Off 1 Damaged"

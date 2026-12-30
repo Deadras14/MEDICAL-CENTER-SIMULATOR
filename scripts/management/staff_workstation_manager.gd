@@ -17,6 +17,7 @@ func _register_default_rhu_workstations() -> void:
 	register_workstation("DoctorDesk_01", "Consultation Room 01 Desk", "general_consultation", ["general_physician"], Vector3(-9.15, 0.05, -5.05), 0.0, 1)
 	register_workstation("NurseStation_01", "Treatment & Triage Station", "basic_treatment", ["nurse"], Vector3(-5.3, 0.05, -4.2), 0.0, 1)
 	register_workstation("DentalWorkstation_01", "Dental Room 01 Chair", "dental", ["dentist"], Vector3(-1.0, 0.05, -5.2), 0.0, 1)
+	register_workstation("PharmacyCounter_01", "RHU Pharmacy Dispensing Counter", "pharmacy", ["pharmacist"], Vector3(2.0, 0.05, -4.6), 0.0, 1)
 	register_workstation("FacilityCleaningStation_01", "Facility Support Station", "facility_support", ["cleaner", "nurse"], Vector3(6.0, 0.05, -4.5), 0.0, 1)
 
 

@@ -1,0 +1,71 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/development/pharmacy_debugger.gd" id="1_dbg"]
+[ext_resource type="Theme" path="res://ui/medical_ui_theme.tres" id="2_theme"]
+
+[node name="PharmacyDebugger" type="PanelContainer"]
+visible = false
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -450.0
+offset_top = -270.0
+offset_right = -14.0
+offset_bottom = -14.0
+theme = ExtResource("2_theme")
+script = ExtResource("1_dbg")
+
+[node name="VBox" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="StatsLabel" type="RichTextLabel" parent="VBox"]
+custom_minimum_size = Vector2(0, 118)
+layout_mode = 2
+bbcode_enabled = true
+text = "PHARMACY DEBUGGER (F7)"
+
+[node name="Row1" type="HBoxContainer" parent="VBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="InitBtn" type="Button" parent="VBox/Row1"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Init Stock"
+
+[node name="POBtn" type="Button" parent="VBox/Row1"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Test PO"
+
+[node name="ArriveBtn" type="Button" parent="VBox/Row1"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Arrive Del"
+
+[node name="Row2" type="HBoxContainer" parent="VBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="RecvBtn" type="Button" parent="VBox/Row2"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Receive"
+
+[node name="ExpBtn" type="Button" parent="VBox/Row2"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Expire +40d"
+
+[node name="SOBtn" type="Button" parent="VBox/Row2"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Test SO"
+
+[node name="ClearBtn" type="Button" parent="VBox/Row2"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Clear Test Data"

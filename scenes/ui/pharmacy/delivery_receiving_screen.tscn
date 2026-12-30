@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/pharmacy/delivery_receiving_screen.gd" id="1_scr"]
+
+[node name="Receiving" type="VBoxContainer"]
+theme_override_constants/separation = 8
+script = ExtResource("1_scr")
+
+[node name="DelList" type="ItemList" parent="."]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ReceiveBtn" type="Button" parent="."]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+text = "Receive Selected Arrived Delivery into Stock"
+
+[node name="StatusLabel" type="Label" parent="."]
+layout_mode = 2
+text = "Select an ARRIVED delivery to receive batches into pharmacy storage."

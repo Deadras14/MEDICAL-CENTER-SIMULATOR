@@ -1,0 +1,60 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/furniture/pharmacy/wall_shelving.tscn" id="1_shf"]
+[ext_resource type="PackedScene" path="res://scenes/furniture/pharmacy/medicine_drawer_wall.tscn" id="2_drw"]
+[ext_resource type="PackedScene" path="res://scenes/furniture/pharmacy/medicine_refrigerator.tscn" id="3_frg"]
+[ext_resource type="Script" path="res://scripts/interaction/pharmacy_shelf_interactable.gd" id="4_shf_i"]
+[ext_resource type="Script" path="res://scripts/interaction/pharmacy_storage_interactable.gd" id="5_sto_i"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_shf"]
+size = Vector3(1.5, 1.9, 0.55)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_frg"]
+size = Vector3(0.85, 1.85, 0.75)
+
+[node name="PharmacyStorage" type="Node3D"]
+
+[node name="WallShelving" parent="." instance=ExtResource("1_shf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7, 0, -2.8)
+
+[node name="ShelfZone" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7, 0.95, -2.55)
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("4_shf_i")
+interaction_id = "pharmacy_shelf_01"
+display_name = "Pharmacy Display Shelves"
+location_id = "PHARMACY-SHELF-01"
+
+[node name="Col" type="CollisionShape3D" parent="ShelfZone"]
+shape = SubResource("BoxShape3D_shf")
+
+[node name="MedicineDrawerWall" parent="." instance=ExtResource("2_drw")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -1.65, 0, -0.6)
+
+[node name="DrawerZone" type="StaticBody3D" parent="."]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -1.45, 0.95, -0.6)
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("5_sto_i")
+interaction_id = "pharmacy_drawer_01"
+display_name = "Medicine Drawer Storage"
+location_id = "PHARMACY-DRAWER-01"
+
+[node name="Col" type="CollisionShape3D" parent="DrawerZone"]
+shape = SubResource("BoxShape3D_shf")
+
+[node name="MedicineRefrigerator" parent="." instance=ExtResource("3_frg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.25, 0, -2.65)
+
+[node name="FridgeZone" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.25, 0.92, -2.45)
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("5_sto_i")
+interaction_id = "pharmacy_fridge_01"
+display_name = "Cold-Storage Fridge"
+location_id = "PHARMACY-FRIDGE-01"
+
+[node name="Col" type="CollisionShape3D" parent="FridgeZone"]
+shape = SubResource("BoxShape3D_frg")

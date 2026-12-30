@@ -14,6 +14,7 @@
 [ext_resource type="Script" path="res://scripts/management/consultation_manager.gd" id="12_cons"]
 [ext_resource type="Script" path="res://scripts/management/treatment_room_manager.gd" id="13_treat"]
 [ext_resource type="Script" path="res://scripts/management/employee_manager.gd" id="14_emp"]
+[ext_resource type="Script" path="res://scripts/management/pharmacy_manager.gd" id="15_phr"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_trop"]
 sky_top_color = Color(0.18, 0.54, 0.88, 1)
@@ -104,6 +105,9 @@ script = ExtResource("13_treat")
 
 [node name="EmployeeManager" type="Node" parent="."]
 script = ExtResource("14_emp")
+
+[node name="PharmacyManager" type="Node" parent="."]
+script = ExtResource("15_phr")
 
 [node name="Player" parent="." instance=ExtResource("4_player")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 12.2)

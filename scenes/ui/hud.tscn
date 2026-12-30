@@ -15,6 +15,8 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/employees/employee_management_screen.tscn" id="13_escr"]
 [ext_resource type="PackedScene" path="res://scenes/development/staff_ai_debugger.tscn" id="14_sdbg"]
 [ext_resource type="Texture2D" path="res://assets/ui/icons/game_logo.png" id="15_logo"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pharmacy/pharmacy_dashboard.tscn" id="16_phdash"]
+[ext_resource type="PackedScene" path="res://scenes/development/pharmacy_debugger.tscn" id="17_phdbg"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_topbar"]
 bg_color = Color(0.05, 0.14, 0.21, 0.88)
@@ -110,6 +112,10 @@ text = "Camera [V]"
 layout_mode = 2
 text = "Staff"
 
+[node name="PharmacyBtn" type="Button" parent="TopBar/HBox"]
+layout_mode = 2
+text = "Pharmacy"
+
 [node name="SaveBtn" type="Button" parent="TopBar/HBox"]
 layout_mode = 2
 text = "Save"
@@ -157,6 +163,10 @@ horizontal_alignment = 1
 [node name="EmployeeManagementScreen" parent="." instance=ExtResource("13_escr")]
 
 [node name="StaffAIDebugger" parent="." instance=ExtResource("14_sdbg")]
+
+[node name="PharmacyDashboard" parent="." instance=ExtResource("16_phdash")]
+
+[node name="PharmacyDebugger" parent="." instance=ExtResource("17_phdbg")]
 
 [node name="ControlsModal" type="PanelContainer" parent="."]
 visible = false

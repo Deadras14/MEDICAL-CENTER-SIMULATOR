@@ -17,7 +17,7 @@ var department_requirements: Dictionary = {
 	"basic_treatment": {"display_name": "Basic Treatment", "required": 1, "stage_req": 1},
 	"dental": {"display_name": "Dental Care", "required": 1, "stage_req": 1},
 	"facility_support": {"display_name": "Facility Support", "required": 1, "stage_req": 1},
-	"pharmacy": {"display_name": "Expanded Pharmacy", "required": 1, "stage_req": 2},
+	"pharmacy": {"display_name": "RHU Pharmacy", "required": 1, "stage_req": 1},
 	"laboratory": {"display_name": "Diagnostic Laboratory", "required": 1, "stage_req": 2},
 }
 

@@ -1,0 +1,45 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/interaction/pharmacy_storage_interactable.gd" id="1_rec"]
+[ext_resource type="Material" path="res://assets/materials/walls/teal_accent_wall.tres" id="2_teal"]
+[ext_resource type="Material" path="res://assets/materials/wood/oak_wood_planks.tres" id="3_oak"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_table"]
+size = Vector3(1.1, 0.82, 0.55)
+
+[sub_resource type="BoxMesh" id="BoxMesh_crate"]
+size = Vector3(0.42, 0.3, 0.36)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_col"]
+size = Vector3(1.15, 0.9, 0.6)
+
+[node name="ReceivingArea" type="Node3D"]
+
+[node name="ReceivingCounter" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("1_rec")
+interaction_id = "pharmacy_receiving_counter"
+display_name = "Pharmacy Receiving Counter"
+location_id = "PHARMACY-CABINET-01"
+is_receiving_counter = true
+
+[node name="TableMesh" type="MeshInstance3D" parent="ReceivingCounter"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.41, 0)
+mesh = SubResource("BoxMesh_table")
+surface_material_override/0 = ExtResource("3_oak")
+
+[node name="DeliveryPackageVisual" type="MeshInstance3D" parent="ReceivingCounter"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.97, 0)
+mesh = SubResource("BoxMesh_crate")
+surface_material_override/0 = ExtResource("2_teal")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ReceivingCounter"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+shape = SubResource("BoxShape3D_col")
+
+[node name="ReceivingSign" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.55, 0)
+text = "RECEIVING"
+font_size = 24
+modulate = Color(0.09, 0.5, 0.56, 1)

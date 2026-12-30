@@ -1,0 +1,5 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/facilities/rhu/rooms/pharmacy_room.tscn" id="1_rhu_ph"]
+
+[node name="PharmacyRoom" parent="." instance=ExtResource("1_rhu_ph")]

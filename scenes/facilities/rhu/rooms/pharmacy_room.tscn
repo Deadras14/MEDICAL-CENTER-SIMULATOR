@@ -1,34 +1,66 @@
 [gd_scene format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/furniture/pharmacy/dispensing_counter.tscn" id="1_cnt"]
-[ext_resource type="PackedScene" path="res://scenes/furniture/pharmacy/wall_shelving.tscn" id="2_shf"]
-[ext_resource type="PackedScene" path="res://scenes/furniture/pharmacy/medicine_drawer_wall.tscn" id="3_drw"]
-[ext_resource type="PackedScene" path="res://scenes/furniture/pharmacy/medicine_refrigerator.tscn" id="4_frg"]
-[ext_resource type="PackedScene" path="res://scenes/furniture/pharmacy/prescription_bins.tscn" id="5_bin"]
-[ext_resource type="PackedScene" path="res://scenes/characters/staff/pharmacist.tscn" id="6_ph"]
+[ext_resource type="PackedScene" path="res://scenes/facilities/pharmacy/pharmacy_storage.tscn" id="2_sto"]
+[ext_resource type="PackedScene" path="res://scenes/facilities/pharmacy/receiving_area.tscn" id="3_rcv"]
+[ext_resource type="PackedScene" path="res://scenes/furniture/pharmacy/prescription_bins.tscn" id="4_bin"]
+[ext_resource type="PackedScene" path="res://scenes/characters/staff/pharmacist.tscn" id="5_ph"]
+[ext_resource type="Script" path="res://scripts/interaction/pharmacy_counter_interactable.gd" id="6_cnt_i"]
+[ext_resource type="Script" path="res://scripts/interaction/pharmacy_pickup_interactable.gd" id="7_pck_i"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cnt"]
+size = Vector3(1.4, 1.15, 0.75)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pck"]
+size = Vector3(0.9, 1.15, 0.75)
 
 [node name="PharmacyRoom" type="Node3D"]
 
 [node name="DispensingCounter" parent="." instance=ExtResource("1_cnt")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.2)
 
-[node name="WallShelving" parent="." instance=ExtResource("2_shf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7, 0, -2.8)
+[node name="PharmacyCounterZone" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.35, 0.58, 1.35)
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("6_cnt_i")
+interaction_id = "pharmacy_main_counter"
+display_name = "Pharmacy Counter"
+default_tab = 0
 
-[node name="MedicineDrawerWall" parent="." instance=ExtResource("3_drw")]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -1.65, 0, -0.6)
+[node name="Col" type="CollisionShape3D" parent="PharmacyCounterZone"]
+shape = SubResource("BoxShape3D_cnt")
 
-[node name="MedicineRefrigerator" parent="." instance=ExtResource("4_frg")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.25, 0, -2.65)
+[node name="PickupCounterZone" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.58, 1.35)
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("7_pck_i")
+interaction_id = "pharmacy_pickup_counter"
+display_name = "Patient Pickup Counter"
 
-[node name="PrescriptionBins" parent="." instance=ExtResource("5_bin")]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 1.65, 0, -0.4)
+[node name="Col" type="CollisionShape3D" parent="PickupCounterZone"]
+shape = SubResource("BoxShape3D_pck")
 
-[node name="Pharmacist" parent="." instance=ExtResource("6_ph")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.1)
+[node name="PharmacyStorage" parent="." instance=ExtResource("2_sto")]
+
+[node name="ReceivingArea" parent="." instance=ExtResource("3_rcv")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 1.48, 0, -1.25)
+
+[node name="PrescriptionBins" parent="." instance=ExtResource("4_bin")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 1.65, 0, 0.25)
+
+[node name="Pharmacist" parent="." instance=ExtResource("5_ph")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 0, 0.15)
+
+[node name="PharmacistWorkstationMarker" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 0.05, 0.25)
+
+[node name="PatientPickupMarker" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.65, 0.05, 2.25)
 
 [node name="RoomSign" type="Label3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.55, 3.15)
-text = "PHARMACY & MEDICINE STORAGE"
-font_size = 30
-modulate = Color(0.11, 0.45, 0.52, 1)
+text = "PHARMACY"
+font_size = 38
+modulate = Color(0.09, 0.5, 0.56, 1)

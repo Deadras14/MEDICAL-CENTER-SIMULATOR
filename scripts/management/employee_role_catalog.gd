@@ -19,7 +19,7 @@ static func _ensure_loaded() -> void:
 	_add("cleaner", "Facility Attendant", "Handles abstract room cleaning and facility turnover.", "facility_support", 1, "cleaning", 14000,
 		["res://assets/characters/patients/casual-man.glb", "res://assets/characters/patients/casual-woman.glb"], true)
 	# Future facility stage roles (locked in Stage 1 RHU)
-	_add("pharmacist", "Pharmacist", "Manages expanded pharmacy dispensing.", "pharmacy", 2, "pharmacy", 26000,
+	_add("pharmacist", "Pharmacist", "Manages RHU pharmacy inventory, purchasing, and fictional order dispensing.", "pharmacy", 1, "pharmacy", 26000,
 		["res://assets/characters/pharmacists/pharmacist-character.glb"], false)
 	_add("lab_technician", "Laboratory Technician", "Operates diagnostic laboratory equipment.", "laboratory", 2, "laboratory", 25000,
 		["res://assets/characters/scientists/female-scientist-in-lab-coat.glb"], false)
