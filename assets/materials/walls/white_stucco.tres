@@ -7,15 +7,16 @@
 
 [resource]
 resource_name = "WhiteStucco"
-albedo_color = Color(0.97, 0.96, 0.94, 1)
+albedo_color = Color(0.98, 0.97, 0.95, 1)
 albedo_texture = ExtResource("1_diff")
-roughness = 0.85
+roughness = 0.82
 roughness_texture = ExtResource("3_rough")
 normal_enabled = true
-normal_scale = 0.55
+normal_scale = 0.35
 normal_texture = ExtResource("2_nor")
 ao_enabled = true
-ao_light_affect = 0.35
+ao_light_affect = 0.3
 ao_texture = ExtResource("4_ao")
-uv1_scale = Vector3(2, 2, 2)
+uv1_scale = Vector3(0.45, 0.45, 0.45)
 uv1_triplanar = true
+uv1_world_triplanar = true

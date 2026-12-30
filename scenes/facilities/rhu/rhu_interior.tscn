@@ -13,11 +13,27 @@
 [ext_resource type="PackedScene" path="res://scenes/facilities/rhu/rooms/restroom.tscn" id="11_rest"]
 [ext_resource type="PackedScene" path="res://scenes/interactive/light_switch.tscn" id="12_lsw"]
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ceiling"]
+albedo_color = Color(0.96, 0.98, 0.99, 1)
+roughness = 0.88
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_led_panel"]
+albedo_color = Color(1.0, 0.99, 0.97, 1)
+emission_enabled = true
+emission = Color(0.98, 0.99, 1.0, 1)
+emission_energy_multiplier = 1.9
+
 [sub_resource type="BoxMesh" id="BoxMesh_floor"]
 size = Vector3(24.0, 0.2, 16.0)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_floor"]
 size = Vector3(24.0, 0.2, 16.0)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ceiling"]
+size = Vector3(24.0, 0.12, 16.0)
+
+[sub_resource type="BoxMesh" id="BoxMesh_led_panel"]
+size = Vector3(2.2, 0.04, 0.65)
 
 [sub_resource type="BoxMesh" id="BoxMesh_partition"]
 size = Vector3(0.16, 3.2, 6.5)
@@ -27,6 +43,9 @@ size = Vector3(0.16, 3.2, 6.5)
 
 [sub_resource type="BoxMesh" id="BoxMesh_corridor_trim"]
 size = Vector3(23.6, 0.9, 0.04)
+
+[sub_resource type="BoxMesh" id="BoxMesh_side_trim"]
+size = Vector3(0.05, 0.9, 15.8)
 
 [node name="RHUInterior" type="Node3D"]
 
@@ -39,6 +58,53 @@ surface_material_override/0 = ExtResource("1_floor")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="CleanClinicFloor"]
 shape = SubResource("BoxShape3D_floor")
+
+[node name="InteriorCeiling" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.26, 0)
+mesh = SubResource("BoxMesh_ceiling")
+surface_material_override/0 = SubResource("StandardMaterial3D_ceiling")
+
+[node name="CeilingLEDFixtures" type="Node3D" parent="."]
+
+[node name="LED_LobbyW" type="MeshInstance3D" parent="CeilingLEDFixtures"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 3.18, 4.6)
+mesh = SubResource("BoxMesh_led_panel")
+surface_material_override/0 = SubResource("StandardMaterial3D_led_panel")
+
+[node name="LED_LobbyC" type="MeshInstance3D" parent="CeilingLEDFixtures"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.18, 4.6)
+mesh = SubResource("BoxMesh_led_panel")
+surface_material_override/0 = SubResource("StandardMaterial3D_led_panel")
+
+[node name="LED_LobbyE" type="MeshInstance3D" parent="CeilingLEDFixtures"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 3.18, 4.6)
+mesh = SubResource("BoxMesh_led_panel")
+surface_material_override/0 = SubResource("StandardMaterial3D_led_panel")
+
+[node name="LED_CorrW" type="MeshInstance3D" parent="CeilingLEDFixtures"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 3.18, 0.2)
+mesh = SubResource("BoxMesh_led_panel")
+surface_material_override/0 = SubResource("StandardMaterial3D_led_panel")
+
+[node name="LED_CorrC" type="MeshInstance3D" parent="CeilingLEDFixtures"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.18, 0.2)
+mesh = SubResource("BoxMesh_led_panel")
+surface_material_override/0 = SubResource("StandardMaterial3D_led_panel")
+
+[node name="LED_CorrE" type="MeshInstance3D" parent="CeilingLEDFixtures"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 3.18, 0.2)
+mesh = SubResource("BoxMesh_led_panel")
+surface_material_override/0 = SubResource("StandardMaterial3D_led_panel")
+
+[node name="LED_BackW" type="MeshInstance3D" parent="CeilingLEDFixtures"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 3.18, -4.5)
+mesh = SubResource("BoxMesh_led_panel")
+surface_material_override/0 = SubResource("StandardMaterial3D_led_panel")
+
+[node name="LED_BackE" type="MeshInstance3D" parent="CeilingLEDFixtures"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 3.18, -4.5)
+mesh = SubResource("BoxMesh_led_panel")
+surface_material_override/0 = SubResource("StandardMaterial3D_led_panel")
 
 [node name="InteriorPartitions" type="Node3D" parent="."]
 
@@ -97,6 +163,16 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, -7.86)
 mesh = SubResource("BoxMesh_corridor_trim")
 surface_material_override/0 = ExtResource("3_teal")
 
+[node name="WestWallTealTrim" type="MeshInstance3D" parent="InteriorPartitions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.92, 0.45, 0)
+mesh = SubResource("BoxMesh_side_trim")
+surface_material_override/0 = ExtResource("3_teal")
+
+[node name="EastWallTealTrim" type="MeshInstance3D" parent="InteriorPartitions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.92, 0.45, 0)
+mesh = SubResource("BoxMesh_side_trim")
+surface_material_override/0 = ExtResource("3_teal")
+
 [node name="Rooms" type="Node3D" parent="."]
 
 [node name="ReceptionRoom" parent="Rooms" instance=ExtResource("4_rec")]
@@ -126,30 +202,49 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.0, 0, -4.75)
 [node name="InteriorLights" type="Node3D" parent="."]
 
 [node name="LobbyLight" type="OmniLight3D" parent="InteriorLights"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.9, 4.5)
-light_color = Color(0.98, 0.99, 1.0, 1)
-light_energy = 1.4
-omni_range = 14.0
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.95, 4.5)
+light_color = Color(1.0, 0.98, 0.95, 1)
+light_energy = 1.65
+omni_range = 15.0
+omni_attenuation = 1.35
+shadow_enabled = false
+
+[node name="ReceptionLight" type="OmniLight3D" parent="InteriorLights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.2, 2.95, 4.5)
+light_color = Color(1.0, 0.97, 0.93, 1)
+light_energy = 1.45
+omni_range = 12.0
+omni_attenuation = 1.35
+shadow_enabled = false
+
+[node name="WaitingLight" type="OmniLight3D" parent="InteriorLights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 2.95, 4.5)
+light_color = Color(1.0, 0.98, 0.95, 1)
+light_energy = 1.45
+omni_range = 12.0
+omni_attenuation = 1.35
 shadow_enabled = false
 
 [node name="CorridorLightWest" type="OmniLight3D" parent="InteriorLights"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 2.9, -2.0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 2.95, -2.5)
 light_color = Color(0.98, 0.99, 1.0, 1)
-light_energy = 1.3
-omni_range = 12.0
+light_energy = 1.55
+omni_range = 13.5
+omni_attenuation = 1.35
 shadow_enabled = false
 
 [node name="CorridorLightEast" type="OmniLight3D" parent="InteriorLights"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 2.9, -2.0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 2.95, -2.5)
 light_color = Color(0.98, 0.99, 1.0, 1)
-light_energy = 1.3
-omni_range = 12.0
+light_energy = 1.55
+omni_range = 13.5
+omni_attenuation = 1.35
 shadow_enabled = false
 
 [node name="LobbyLightSwitch" parent="InteriorLights" instance=ExtResource("12_lsw")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0, 1.35, 7.92)
 display_name = "Lobby Lights"
-target_lights = Array[NodePath]([NodePath("../LobbyLight")])
+target_lights = Array[NodePath]([NodePath("../LobbyLight"), NodePath("../ReceptionLight"), NodePath("../WaitingLight")])
 
 [node name="ClinicalWingLightSwitch" parent="InteriorLights" instance=ExtResource("12_lsw")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.0, 1.35, -1.42)

@@ -7,15 +7,17 @@
 
 [resource]
 resource_name = "CleanClinicFloor"
-albedo_color = Color(0.92, 0.94, 0.95, 1)
+albedo_color = Color(0.95, 0.97, 0.98, 1)
 albedo_texture = ExtResource("1_diff")
-roughness = 0.38
+metallic = 0.06
+roughness = 0.26
 roughness_texture = ExtResource("3_rough")
 normal_enabled = true
-normal_scale = 0.25
+normal_scale = 0.18
 normal_texture = ExtResource("2_nor")
 ao_enabled = true
-ao_light_affect = 0.25
+ao_light_affect = 0.22
 ao_texture = ExtResource("4_ao")
 uv1_scale = Vector3(0.35, 0.35, 0.35)
 uv1_triplanar = true
+uv1_world_triplanar = true

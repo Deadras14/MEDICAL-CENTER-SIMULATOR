@@ -23,7 +23,7 @@ var master_volume: float = 0.85
 var music_volume: float = 0.65
 var sfx_volume: float = 0.85
 var ui_volume: float = 0.80
-var quality_preset: QualityPreset = QualityPreset.MEDIUM
+var quality_preset: QualityPreset = QualityPreset.HIGH
 var camera_mode: CameraMode = CameraMode.THIRD_PERSON
 var language: String = "en"
 var vsync_enabled: bool = true
@@ -41,7 +41,9 @@ var show_mobile_controls: bool = true
 
 
 func _ready() -> void:
-	show_mobile_controls = OS.has_feature("mobile") or OS.has_feature("android") or OS.has_feature("ios") or true
+	var is_mobile := OS.has_feature("mobile") or OS.has_feature("android") or OS.has_feature("ios")
+	quality_preset = QualityPreset.MEDIUM if is_mobile else QualityPreset.HIGH
+	show_mobile_controls = is_mobile or true
 	load_settings()
 	apply_all()
 
