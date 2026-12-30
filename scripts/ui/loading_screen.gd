@@ -54,6 +54,10 @@ func set_progress(ratio: float, status_text: String = "") -> void:
 		status_label.text = status_text
 
 
+func is_at_full_progress() -> bool:
+	return _display_progress >= 99.5
+
+
 func fade_out_and_free() -> void:
 	_target_progress = 100.0
 	_display_progress = 100.0

@@ -6,6 +6,7 @@ extends Interactable
 @export var supports_seat_action: bool = false
 @export var supports_lay_action: bool = false
 @export var seat_offset: Vector3 = Vector3(0.0, 0.55, 0.0)
+@export var seat_yaw_offset_deg: float = 0.0
 @export var stand_offset: Vector3 = Vector3(0.0, 0.05, 1.0)
 @export var unlock_stage_label: String = "Stage 1 — Small Rural Health Unit"
 
@@ -41,13 +42,14 @@ func get_panel_data() -> Dictionary:
 
 func execute_secondary_action(actor: Node) -> void:
 	use_count += 1
+	var station_basis := global_transform.basis.rotated(Vector3.UP, deg_to_rad(seat_yaw_offset_deg))
 	if _is_bed_station() and actor != null and actor.has_method("enter_bed"):
-		var bed_xform := Transform3D(global_transform.basis, global_transform * seat_offset)
+		var bed_xform := Transform3D(station_basis, global_transform * seat_offset)
 		var stand_pos := global_transform * stand_offset
 		actor.call("enter_bed", bed_xform, stand_pos, self)
 		return
 	if supports_seat_action and actor != null and actor.has_method("enter_seat"):
-		var seat_xform := Transform3D(global_transform.basis, global_transform * seat_offset)
+		var seat_xform := Transform3D(station_basis, global_transform * seat_offset)
 		var stand_pos := global_transform * stand_offset
 		actor.call("enter_seat", seat_xform, stand_pos, self)
 		return

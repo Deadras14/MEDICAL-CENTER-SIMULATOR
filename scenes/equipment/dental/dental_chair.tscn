@@ -26,7 +26,8 @@ action_prompt = "Inspect"
 max_interaction_distance = 2.6
 equipment_department = "Dental Care"
 supports_seat_action = true
-seat_offset = Vector3(0, 0.56, 0.14)
+seat_offset = Vector3(0, 0.54, -0.06)
+seat_yaw_offset_deg = 180.0
 stand_offset = Vector3(1.1, 0.05, 0.45)
 unlock_stage_label = "Stage 1 — Small Rural Health Unit"
 

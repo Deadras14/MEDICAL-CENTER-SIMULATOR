@@ -56,10 +56,12 @@ func change_scene(target_path: String, use_loading_screen: bool = true, destinat
 
 				if status == ResourceLoader.THREAD_LOAD_LOADED:
 					if overlay.has_method("set_progress"):
-						overlay.set_progress(0.95, "Finalizing Rural Health Unit...")
-					while not is_headless and elapsed < min_display:
+						overlay.set_progress(1.0, "100% — Ready! Entering facility...")
+					while not is_headless and (elapsed < min_display or (overlay.has_method("is_at_full_progress") and not overlay.is_at_full_progress())):
 						await get_tree().process_frame
 						elapsed += get_process_delta_time()
+					if not is_headless:
+						await get_tree().create_timer(0.2).timeout
 					var packed := ResourceLoader.load_threaded_get(target_path) as PackedScene
 					var packed_err := get_tree().change_scene_to_packed(packed) if packed != null else ERR_CANT_OPEN
 					await get_tree().process_frame
