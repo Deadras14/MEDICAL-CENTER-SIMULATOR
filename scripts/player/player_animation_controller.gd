@@ -149,23 +149,26 @@ func _apply_sitting_pose(t: float) -> void:
 func _apply_lying_pose(t: float) -> void:
 	if _skeleton == null:
 		return
-	var breath := sin(t * 1.4) * 1.6
-	var head_rest := sin(t * 0.4) * 8.0
+	var breath := sin(t * 1.4) * 1.4
+	var head_rest := sin(t * 0.45) * 9.0
 
-	# Legs relaxed straight along mattress
-	_set_bone_rest_offset_deg(_bone_ul_l, Vector3(3.0, 3.0, 2.0))
-	_set_bone_rest_offset_deg(_bone_ul_r, Vector3(3.0, -3.0, -2.0))
+	# Semi-Fowler's hospital bed / exam table reclined posture:
+	# Legs stretched straight forward on top of the mattress (-88 deg hip pitch, straight knees)
+	_set_bone_rest_offset_deg(_bone_ul_l, Vector3(-88.0, 3.0, 2.0))
+	_set_bone_rest_offset_deg(_bone_ul_r, Vector3(-88.0, -3.0, -2.0))
 	_set_bone_rest_offset_deg(_bone_ll_l, Vector3(4.0, 0.0, 0.0))
 	_set_bone_rest_offset_deg(_bone_ll_r, Vector3(4.0, 0.0, 0.0))
 
-	# Arms lowered cleanly along sides of torso (-Z for L, +Z for R)
-	_set_bone_rest_offset_deg(_bone_ua_l, Vector3(-6.0, 0.0, -32.0))
-	_set_bone_rest_offset_deg(_bone_la_l, Vector3(-14.0, -8.0, -6.0))
-	_set_bone_rest_offset_deg(_bone_ua_r, Vector3(-6.0, 0.0, 32.0))
-	_set_bone_rest_offset_deg(_bone_la_r, Vector3(-14.0, 8.0, 6.0))
+	# Upper torso reclined cleanly against the front of the raised hospital backrest (~42 deg total)
+	_set_bone_rest_offset_deg(_bone_spine, Vector3(-28.0, 0.0, 0.0))
+	_set_bone_rest_offset_deg(_bone_chest, Vector3(-14.0 + breath, 0.0, 0.0))
+	_set_bone_rest_offset_deg(_bone_head, Vector3(16.0, head_rest, 0.0))
 
-	_set_bone_rest_offset_deg(_bone_chest, Vector3(breath, 0.0, 0.0))
-	_set_bone_rest_offset_deg(_bone_head, Vector3(-4.0, head_rest, 0.0))
+	# Arms resting naturally alongside torso / on lap on the mattress
+	_set_bone_rest_offset_deg(_bone_ua_l, Vector3(-12.0, 4.0, -30.0))
+	_set_bone_rest_offset_deg(_bone_la_l, Vector3(-26.0, -10.0, -8.0))
+	_set_bone_rest_offset_deg(_bone_ua_r, Vector3(-12.0, -4.0, 30.0))
+	_set_bone_rest_offset_deg(_bone_la_r, Vector3(-26.0, 10.0, 8.0))
 
 
 func _set_bone_rest_offset_deg(bone_idx: int, euler_deg: Vector3) -> void:

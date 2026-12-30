@@ -253,16 +253,15 @@ func enter_bed(bed_xform: Transform3D, stand_pos: Vector3, bed_node: Node) -> vo
 	_active_seat = bed_node
 	_set_body_collision_enabled(false)
 	global_position = bed_xform.origin
-	# Rotate character horizontally face-up on the mattress (+Z face -> +Y up, +Y head -> -Z pillow end)
-	visual_root.rotation = Vector3(deg_to_rad(-90.0), bed_xform.basis.get_euler().y, 0.0)
-	# Keep head cleanly in front of the headboard/pillow and torso resting ON TOP of mattress (+0.20m local Z = world +Y)
-	character_model.position = Vector3(0.0, -0.78, 0.20)
+	# Keep character aligned facing +Z along mattress; Skeleton3D reclines cleanly against the raised backrest with legs straight on the bed
+	visual_root.rotation = Vector3(0.0, bed_xform.basis.get_euler().y, 0.0)
+	character_model.position = Vector3(0.0, -0.88, 0.0)
 	velocity = Vector3.ZERO
 	_set_state(PlayerState.State.LYING)
 	animation_controller.update_state(PlayerState.State.LYING, 0.0)
 	audio_root.play_sit_stand()
 	interaction_target_changed.emit("[ E ] Get Up from Bed", null)
-	interaction_feedback.emit("Lying on bed. Press [E] or tap Get Up to stand.")
+	interaction_feedback.emit("Resting on bed. Press [E] or tap Get Up to stand.")
 
 
 func exit_seat() -> void:

@@ -28,7 +28,7 @@ category = 5
 equipment_department = "General Consultation"
 supports_seat_action = true
 supports_lay_action = true
-seat_offset = Vector3(0, 0.86, 0.24)
+seat_offset = Vector3(0, 0.83, 0.10)
 stand_offset = Vector3(1.05, 0.05, 0.0)
 unlock_stage_label = "Stage 1 — Small Rural Health Unit"
 
