@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[node name="DentalRoomPreparation" type="VBoxContainer"]
+theme_override_constants/separation = 6
+
+[node name="ChecklistText" type="RichTextLabel" parent="."]
+layout_mode = 2
+size_flags_vertical = 3
+bbcode_enabled = true
+text = "DENTAL ROOM PREPARATION CHECKLIST"

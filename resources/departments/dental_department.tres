@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="DentalDepartmentData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/dental_department_data.gd" id="1_scr"]
+
+[resource]
+script = ExtResource("1_scr")
+department_id = "dental"
+department_name = "RHU Dental Department"
+unlock_facility_stage = 1
+enabled = true
+room_ids = Array[String](["dental_room_01"])
+assigned_dentist_roles = Array[String](["dentist"])
+workstation_ids = Array[String](["DentalWorkstation_01"])
+ticket_prefix = "DEN"
+max_concurrent_encounters = 1
+storage_location_ids = Array[String](["DENTAL-CABINET-01", "DENTAL-DRAWER-01", "DENTAL-STORAGE-01"])
+require_dentist_on_duty = true
+require_supply_stock = true

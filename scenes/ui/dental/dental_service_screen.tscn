@@ -1,0 +1,104 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/dental/dental_service_screen.gd" id="1_ctrl"]
+[ext_resource type="Theme" path="res://ui/medical_ui_theme.tres" id="2_theme"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/game_logo.png" id="3_logo"]
+
+[node name="DentalServiceScreen" type="Control"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("2_theme")
+script = ExtResource("1_ctrl")
+
+[node name="Dimmer" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.02, 0.08, 0.13, 0.62)
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Card" type="PanelContainer" parent="Center"]
+custom_minimum_size = Vector2(720, 480)
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="Center/Card"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="HeaderRow" type="HBoxContainer" parent="Center/Card/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="LogoIcon" type="TextureRect" parent="Center/Card/VBox/HeaderRow"]
+custom_minimum_size = Vector2(34, 34)
+layout_mode = 2
+texture = ExtResource("3_logo")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Title" type="Label" parent="Center/Card/VBox/HeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.05, 0.2, 0.28, 1)
+theme_override_font_sizes/font_size = 20
+text = "DENTAL SERVICE ENCOUNTER"
+
+[node name="CloseBtn" type="Button" parent="Center/Card/VBox/HeaderRow"]
+custom_minimum_size = Vector2(92, 38)
+layout_mode = 2
+text = "Close"
+
+[node name="InfoText" type="RichTextLabel" parent="Center/Card/VBox"]
+custom_minimum_size = Vector2(0, 76)
+layout_mode = 2
+bbcode_enabled = true
+text = "Encounter summary."
+
+[node name="DialogueText" type="RichTextLabel" parent="Center/Card/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+bbcode_enabled = true
+text = "Fictional patient greeting dialogue."
+
+[node name="ProgressBar" type="ProgressBar" parent="Center/Card/VBox"]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+max_value = 100.0
+
+[node name="ActionRow" type="HBoxContainer" parent="Center/Card/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="StepBtn" type="Button" parent="Center/Card/VBox/ActionRow"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Advance Step"
+
+[node name="CompleteBtn" type="Button" parent="Center/Card/VBox/ActionRow"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+text = "Complete"
+
+[node name="FollowupBtn" type="Button" parent="Center/Card/VBox/ActionRow"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+text = "Follow-Up"
+
+[node name="CancelBtn" type="Button" parent="Center/Card/VBox/ActionRow"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+text = "Cancel"
+
+[node name="StatusLabel" type="Label" parent="Center/Card/VBox"]
+layout_mode = 2
+text = "Fictional non-clinical dental management workflow."

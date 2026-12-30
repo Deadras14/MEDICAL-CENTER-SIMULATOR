@@ -1,0 +1,47 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/utilities/asset_wrapper.gd" id="1_wrap"]
+[ext_resource type="PackedScene" path="res://assets/medical_equipment/dental/dental-patient-chair.glb" id="2_glb"]
+[ext_resource type="Script" path="res://scripts/interaction/dental_chair_interactable.gd" id="3_eq"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_col"]
+size = Vector3(1.52, 1.65, 1.68)
+
+[node name="DentalPatientChair" type="Node3D"]
+script = ExtResource("1_wrap")
+asset_id = "dental_chair"
+display_name = "Dental Patient Chair"
+asset_category = "medical_equipment/dental"
+facility_stage = 1
+target_height_m = 1.92
+align_bottom_to_floor = true
+
+[node name="Model" parent="." instance=ExtResource("2_glb")]
+
+[node name="Interactable" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("3_eq")
+interaction_id = "rhu_dental_chair"
+display_name = "Dental Chair"
+action_prompt = "Inspect"
+max_interaction_distance = 2.6
+equipment_department = "Dental Care"
+supports_seat_action = true
+supports_reclined_seat = true
+seat_offset = Vector3(-0.24, 0.58, -0.04)
+seat_yaw_offset_deg = 0.0
+stand_offset = Vector3(0.0, 0.05, 1.35)
+unlock_stage_label = "Stage 1 — Small Rural Health Unit"
+room_id = "dental_room_01"
+chair_id = "DENTAL-CHAIR-01"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interactable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.825, 0)
+shape = SubResource("BoxShape3D_col")
+
+[node name="DentalPatientSeat" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.24, 0.58, -0.04)
+
+[node name="DentalPatientStand" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0, 0.05, 1.35)

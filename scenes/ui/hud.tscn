@@ -17,6 +17,9 @@
 [ext_resource type="Texture2D" path="res://assets/ui/icons/game_logo.png" id="15_logo"]
 [ext_resource type="PackedScene" path="res://scenes/ui/pharmacy/pharmacy_dashboard.tscn" id="16_phdash"]
 [ext_resource type="PackedScene" path="res://scenes/development/pharmacy_debugger.tscn" id="17_phdbg"]
+[ext_resource type="PackedScene" path="res://scenes/ui/dental/dental_department_dashboard.tscn" id="18_ddash"]
+[ext_resource type="PackedScene" path="res://scenes/ui/dental/dental_service_screen.tscn" id="19_dsvc"]
+[ext_resource type="PackedScene" path="res://scenes/development/dental_department_debugger.tscn" id="20_ddbg"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_topbar"]
 bg_color = Color(0.05, 0.14, 0.21, 0.88)
@@ -116,6 +119,10 @@ text = "Staff"
 layout_mode = 2
 text = "Pharmacy"
 
+[node name="DentalBtn" type="Button" parent="TopBar/HBox"]
+layout_mode = 2
+text = "Dental"
+
 [node name="SaveBtn" type="Button" parent="TopBar/HBox"]
 layout_mode = 2
 text = "Save"
@@ -167,6 +174,12 @@ horizontal_alignment = 1
 [node name="PharmacyDashboard" parent="." instance=ExtResource("16_phdash")]
 
 [node name="PharmacyDebugger" parent="." instance=ExtResource("17_phdbg")]
+
+[node name="DentalDepartmentDashboard" parent="." instance=ExtResource("18_ddash")]
+
+[node name="DentalServiceScreen" parent="." instance=ExtResource("19_dsvc")]
+
+[node name="DentalDepartmentDebugger" parent="." instance=ExtResource("20_ddbg")]
 
 [node name="ControlsModal" type="PanelContainer" parent="."]
 visible = false

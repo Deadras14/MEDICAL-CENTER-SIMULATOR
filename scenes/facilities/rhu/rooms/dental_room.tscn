@@ -1,26 +1,91 @@
 [gd_scene format=3]
 
-[ext_resource type="PackedScene" path="res://scenes/equipment/dental/dental_chair.tscn" id="1_chair"]
+[ext_resource type="PackedScene" path="res://scenes/equipment/dental/dental_patient_chair.tscn" id="1_chair"]
 [ext_resource type="PackedScene" path="res://scenes/equipment/medical/bedside_cabinet.tscn" id="2_cab"]
 [ext_resource type="PackedScene" path="res://scenes/equipment/medical/biohazard_bin.tscn" id="3_bin"]
 [ext_resource type="PackedScene" path="res://scenes/characters/staff/dentist.tscn" id="4_dentist"]
+[ext_resource type="PackedScene" path="res://scenes/equipment/dental/dental_xray.tscn" id="5_xray"]
+[ext_resource type="PackedScene" path="res://assets/medical_equipment/dental/dental-instrument-set.glb" id="6_inst"]
+[ext_resource type="Script" path="res://scripts/interaction/dental_workstation_interactable.gd" id="7_ws"]
+[ext_resource type="Script" path="res://scripts/interaction/dental_equipment_interactable.gd" id="8_eq"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ws"]
+size = Vector3(0.95, 1.1, 0.75)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cab"]
+size = Vector3(0.75, 0.95, 0.65)
 
 [node name="DentalRoom" type="Node3D"]
 
 [node name="DentalChair" parent="." instance=ExtResource("1_chair")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.6)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.55)
 
 [node name="InstrumentCabinet" parent="." instance=ExtResource("2_cab")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.35, 0, -2.0)
 
+[node name="DentalInstrumentProp" parent="." instance=ExtResource("6_inst")]
+transform = Transform3D(0.28, 0, 0, 0, 0.28, 0, 0, 0, 0.28, -1.35, 0.78, -2.0)
+
+[node name="DentalStorageZone" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.35, 0.48, -1.95)
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("8_eq")
+interaction_id = "dental_cabinet_01"
+display_name = "Dental Supply Cabinet"
+equipment_department = "Dental Care"
+storage_location_id = "DENTAL-CABINET-01"
+
+[node name="Col" type="CollisionShape3D" parent="DentalStorageZone"]
+shape = SubResource("BoxShape3D_cab")
+
+[node name="DentalXRayProp" parent="." instance=ExtResource("5_xray")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.32, 0, -2.1)
+
 [node name="BiohazardBin" parent="." instance=ExtResource("3_bin")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, 0, -2.0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.35, 0, 1.2)
 
 [node name="Dentist" parent="." instance=ExtResource("4_dentist")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0, 0, -0.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.05, 0, -0.45)
+
+[node name="DentalWorkstationZone" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.15, 0.55, 0.65)
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("7_ws")
+interaction_id = "dental_workstation_01"
+display_name = "Dental Workstation"
+room_id = "dental_room_01"
+
+[node name="Col" type="CollisionShape3D" parent="DentalWorkstationZone"]
+shape = SubResource("BoxShape3D_ws")
+
+[node name="DentalPatientEntrance" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0, 0.05, 2.35)
+
+[node name="DentalPatientSeat" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.24, 0.58, -0.59)
+
+[node name="DentalPatientExit" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0, 0.05, 2.55)
+
+[node name="DentistWorkstation" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.05, 0.05, -0.45)
+
+[node name="DentistInteractionPosition" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.85, 0.05, -0.45)
+
+[node name="EquipmentStation" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 0.05, -1.75)
+
+[node name="SupplyStoragePosition" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1, 0.05, -1.6)
+
+[node name="PatientInteractionMarker" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.24, 0.05, 0.85)
 
 [node name="RoomSign" type="Label3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.55, 3.15)
-text = "DENTAL ROOM"
-font_size = 34
-modulate = Color(0.11, 0.45, 0.52, 1)
+text = "DENTAL CLINIC"
+font_size = 36
+modulate = Color(0.09, 0.5, 0.56, 1)

@@ -1,0 +1,61 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/development/dental_department_debugger.gd" id="1_dbg"]
+[ext_resource type="Theme" path="res://ui/medical_ui_theme.tres" id="2_theme"]
+
+[node name="DentalDepartmentDebugger" type="PanelContainer"]
+visible = false
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -450.0
+offset_top = -250.0
+offset_right = -14.0
+offset_bottom = -14.0
+theme = ExtResource("2_theme")
+script = ExtResource("1_dbg")
+
+[node name="VBox" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="StatsLabel" type="RichTextLabel" parent="VBox"]
+custom_minimum_size = Vector2(0, 102)
+layout_mode = 2
+bbcode_enabled = true
+text = "DENTAL DEBUGGER (F8)"
+
+[node name="Row1" type="HBoxContainer" parent="VBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="CreateBtn" type="Button" parent="VBox/Row1"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Create Enc"
+
+[node name="StartBtn" type="Button" parent="VBox/Row1"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Start Svc"
+
+[node name="CompleteBtn" type="Button" parent="VBox/Row1"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Complete"
+
+[node name="Row2" type="HBoxContainer" parent="VBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="TurnoverBtn" type="Button" parent="VBox/Row2"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Clean Room"
+
+[node name="ClearBtn" type="Button" parent="VBox/Row2"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Clear Data"

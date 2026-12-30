@@ -16,6 +16,7 @@ const DEFAULT_SPAWN_POS: Vector3 = Vector3(0.0, 0.1, 12.2)
 @onready var treatment_mgr: TreatmentRoomManager = $TreatmentRoomManager
 @onready var employee_mgr: EmployeeManager = $EmployeeManager
 @onready var pharmacy_mgr: PharmacyManager = $PharmacyManager
+@onready var dental_mgr: DentalEncounterManager = $DentalEncounterManager
 
 
 func _ready() -> void:
@@ -29,10 +30,12 @@ func _ready() -> void:
 	treatment_mgr.bind_consultation_manager(consultation_mgr)
 	employee_mgr.bind_consultation_manager(consultation_mgr)
 	pharmacy_mgr.bind_world_managers(employee_mgr, reception_mgr, consultation_mgr)
+	dental_mgr.bind_world_managers(employee_mgr, reception_mgr, pharmacy_mgr.inv_mgr)
 	reception_mgr.load_all_records()
 	consultation_mgr.load_encounters()
 	employee_mgr.load_all_employee_data()
 	pharmacy_mgr.load_all_pharmacy_data()
+	dental_mgr.load_all_dental_data()
 
 	# Bind HUD Queue Display, Reception Dashboard & Dev Debuggers
 	if hud != null:
@@ -137,6 +140,49 @@ func _ready() -> void:
 		if phdbg != null:
 			phdbg.bind_manager(pharmacy_mgr)
 
+		var ddash := hud.get_node_or_null("DentalDepartmentDashboard") as DentalDepartmentDashboardUI
+		var dsvc := hud.get_node_or_null("DentalServiceScreen") as DentalServiceScreenUI
+		if dsvc != null:
+			dsvc.bind_manager(dental_mgr)
+			dsvc.screen_opened.connect(func() -> void:
+				if player != null: player.set_movement_locked(true)
+			)
+			dsvc.screen_closed.connect(func() -> void:
+				if player != null: player.set_movement_locked(false)
+			)
+		if ddash != null:
+			ddash.bind_managers(dental_mgr, pharmacy_mgr.inv_mgr, employee_mgr)
+			ddash.dashboard_opened.connect(func() -> void:
+				if player != null: player.set_movement_locked(true)
+			)
+			ddash.dashboard_closed.connect(func() -> void:
+				if player != null: player.set_movement_locked(false)
+			)
+			if dsvc != null:
+				ddash.open_service_requested.connect(dsvc.open_for_encounter)
+			var den_btn := hud.get_node_or_null("TopBar/HBox/DentalBtn") as Button
+			if den_btn != null:
+				den_btn.pressed.connect(func() -> void: ddash.open_dashboard(0))
+			var den_ws := get_node_or_null("RHUInterior/Rooms/DentalRoom/DentalWorkstationZone") as DentalWorkstationInteractable
+			if den_ws != null:
+				den_ws.dental_dashboard_requested.connect(ddash.open_dashboard)
+			var den_sto := get_node_or_null("RHUInterior/Rooms/DentalRoom/DentalStorageZone") as DentalEquipmentInteractable
+			if den_sto != null:
+				den_sto.dental_storage_inspected.connect(func(_loc: String) -> void: ddash.open_dashboard(3))
+			var den_chair := get_node_or_null("RHUInterior/Rooms/DentalRoom/DentalChair/Interactable") as DentalChairInteractable
+			if den_chair != null and dsvc != null:
+				den_chair.dental_chair_service_requested.connect(func(rid: String) -> void:
+					var active := dental_mgr.get_active_encounter_for_room(rid)
+					if active != null:
+						dsvc.open_for_encounter(active.encounter_id)
+					else:
+						ddash.open_dashboard(0)
+				)
+		var ddbg := hud.get_node_or_null("DentalDepartmentDebugger") as DentalDepartmentDebugger
+		if ddbg != null:
+			ddbg.bind_managers(dental_mgr, employee_mgr)
+
+		dental_mgr.dental_notice.connect(func(msg: String) -> void: hud.show_toast(msg, 3.5))
 		pharmacy_mgr.pharmacy_notice.connect(func(msg: String) -> void: hud.show_toast(msg, 3.5))
 		employee_mgr.staff_notice.connect(func(msg: String) -> void: hud.show_toast(msg, 3.5))
 
@@ -205,5 +251,6 @@ func _ready() -> void:
 		var ok3 := consultation_mgr.save_encounters()
 		var ok4 := employee_mgr.save_all_employee_data()
 		var ok5 := pharmacy_mgr.save_all_pharmacy_data()
-		hud.show_toast("Offline save completed (all facility, patient, staff & pharmacy records)." if (ok1 and ok2 and ok3 and ok4 and ok5) else "Save failed!")
+		var ok6 := dental_mgr.save_all_dental_data()
+		hud.show_toast("Offline save completed (all facility, patient, staff, pharmacy & dental records)." if (ok1 and ok2 and ok3 and ok4 and ok5 and ok6) else "Save failed!")
 	)
