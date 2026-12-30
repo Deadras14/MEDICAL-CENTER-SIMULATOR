@@ -28,6 +28,8 @@ func _ready() -> void:
 	_refresh_status()
 	GameManager.budget_changed.connect(func(_b: int) -> void: _refresh_status())
 	GameManager.facility_stage_changed.connect(func(_s: GameManager.FacilityStage) -> void: _refresh_status())
+	if has_node("/root/TimeManager"):
+		TimeManager.time_updated.connect(func(_d: int, _m: int) -> void: _refresh_status())
 
 	($TopBar/HBox/CameraBtn as Button).pressed.connect(func() -> void:
 		AudioManager.play_ui_click()
@@ -66,8 +68,11 @@ func _process(delta: float) -> void:
 
 func _refresh_status() -> void:
 	facility_label.text = GameManager.facility_name
-	stage_label.text = "Stage %d: %s | Day %d" % [int(GameManager.current_stage), GameManager.get_stage_display_name(), GameManager.current_day]
-	budget_label.text = "Budget: PHP %d" % GameManager.current_budget_php
+	if has_node("/root/TimeManager"):
+		stage_label.text = "Stage %d  •  %s  •  %s" % [int(GameManager.current_stage), TimeManager.get_date_string(), TimeManager.get_time_string()]
+	else:
+		stage_label.text = "Stage %d: %s | Day %d" % [int(GameManager.current_stage), GameManager.get_stage_display_name(), GameManager.current_day]
+	budget_label.text = "₱ %d" % GameManager.current_budget_php
 
 
 func set_interaction_prompt(text: String, _target: Interactable = null) -> void:
