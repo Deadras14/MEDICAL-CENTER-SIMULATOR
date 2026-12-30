@@ -105,6 +105,9 @@ size = Vector3(0.09, 1.92, 0.16)
 [sub_resource type="BoxMesh" id="BoxMesh_roof"]
 size = Vector3(26.4, 0.45, 18.6)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_roof"]
+size = Vector3(26.4, 0.45, 18.6)
+
 [sub_resource type="BoxMesh" id="BoxMesh_fascia"]
 size = Vector3(26.5, 0.18, 18.7)
 
@@ -311,10 +314,15 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.8, 1.75, 8.25)
 mesh = SubResource("BoxMesh_win_frame_v")
 surface_material_override/0 = SubResource("StandardMaterial3D_dark_frame")
 
-[node name="RoofDeck" type="MeshInstance3D" parent="BuildingShell"]
+[node name="RoofDeck" type="StaticBody3D" parent="BuildingShell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.6, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="BuildingShell/RoofDeck"]
 mesh = SubResource("BoxMesh_roof")
 surface_material_override/0 = ExtResource("3_metal")
+
+[node name="Col" type="CollisionShape3D" parent="BuildingShell/RoofDeck"]
+shape = SubResource("BoxShape3D_roof")
 
 [node name="RoofFasciaTrim" type="MeshInstance3D" parent="BuildingShell"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.36, 0)

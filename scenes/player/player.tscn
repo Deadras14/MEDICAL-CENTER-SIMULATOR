@@ -13,6 +13,9 @@
 radius = 0.34
 height = 1.72
 
+[sub_resource type="SphereShape3D" id="SphereShape3D_cam"]
+radius = 0.28
+
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_fallback"]
 radius = 0.3
 height = 1.65
@@ -52,8 +55,9 @@ settings = ExtResource("7_cset")
 
 [node name="SpringArm3D" type="SpringArm3D" parent="CameraPivot"]
 collision_mask = 1
-spring_length = 3.6
-margin = 0.22
+shape = SubResource("SphereShape3D_cam")
+spring_length = 3.2
+margin = 0.14
 
 [node name="Camera3D" type="Camera3D" parent="CameraPivot/SpringArm3D"]
 current = true
