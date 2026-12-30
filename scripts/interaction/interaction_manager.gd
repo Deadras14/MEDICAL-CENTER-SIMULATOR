@@ -126,11 +126,12 @@ func try_interact() -> bool:
 	if not msg.is_empty():
 		feedback_emitted.emit(msg)
 
-	# Do not overwrite "[E] Stand Up" prompt if the interaction just seated the player
-	var actor_sitting := false
-	if "current_state" in _actor and int(_actor.get("current_state")) == PlayerState.State.SITTING:
-		actor_sitting = true
-	if actor_sitting:
+	# Do not overwrite "[ E ] Stand Up" / "[ E ] Get Up from Bed" prompt if the interaction just seated or laid down the player
+	var actor_stationed := false
+	if "current_state" in _actor:
+		var st := int(_actor.get("current_state"))
+		actor_stationed = (st == PlayerState.State.SITTING or st == PlayerState.State.LYING)
+	if actor_stationed:
 		current_target = null
 		return true
 

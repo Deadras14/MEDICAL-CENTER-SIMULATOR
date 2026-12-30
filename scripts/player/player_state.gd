@@ -8,6 +8,7 @@ enum State {
 	FAST_WALKING,
 	INTERACTING,
 	SITTING,
+	LYING,
 	GETTING_UP,
 }
 
@@ -18,4 +19,3 @@ static func get_state_name(state: State) -> String:
 
 static func can_move_in_state(state: State) -> bool:
 	return state == State.IDLE or state == State.WALKING or state == State.FAST_WALKING
-

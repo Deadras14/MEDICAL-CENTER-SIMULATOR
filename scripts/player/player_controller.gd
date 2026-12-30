@@ -119,9 +119,9 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _physics_process(delta: float) -> void:
-	if current_state == PlayerState.State.SITTING:
+	if current_state == PlayerState.State.SITTING or current_state == PlayerState.State.LYING:
 		velocity = Vector3.ZERO
-		animation_controller.update_state(PlayerState.State.SITTING, 0.0)
+		animation_controller.update_state(current_state, 0.0)
 		audio_root.update_footsteps(delta, false, true, false)
 		return
 
@@ -202,7 +202,7 @@ func request_zoom(delta_steps: float) -> void:
 func request_interact() -> void:
 	if _movement_locked:
 		return
-	if current_state == PlayerState.State.SITTING:
+	if current_state == PlayerState.State.SITTING or current_state == PlayerState.State.LYING:
 		exit_seat()
 		return
 	if interaction_manager != null:
@@ -224,28 +224,59 @@ func face_world_point(world_pos: Vector3) -> void:
 		visual_root.rotation.y = atan2(to_target.x, to_target.z)
 
 
-# --- Sitting / Standing State ---
+# --- Sitting / Lying / Standing State ---
+
+func _set_body_collision_enabled(col_enabled: bool) -> void:
+	var col := get_node_or_null("CollisionShape3D") as CollisionShape3D
+	if col != null:
+		col.set_deferred("disabled", not col_enabled)
+
 
 func enter_seat(seat_xform: Transform3D, stand_pos: Vector3, seat_node: Node) -> void:
 	_stand_restore_pos = stand_pos
 	_active_seat = seat_node
+	_set_body_collision_enabled(false)
 	global_position = seat_xform.origin
-	visual_root.rotation.y = seat_xform.basis.get_euler().y
+	visual_root.rotation = Vector3(0.0, seat_xform.basis.get_euler().y, 0.0)
+	# Lower character model so seated pelvis rests directly on the chair cushion (feet on floor)
+	character_model.position = Vector3(0.0, -0.44, 0.06)
 	velocity = Vector3.ZERO
 	_set_state(PlayerState.State.SITTING)
+	animation_controller.update_state(PlayerState.State.SITTING, 0.0)
 	audio_root.play_sit_stand()
-	interaction_target_changed.emit("[E] Stand Up", null)
+	interaction_target_changed.emit("[ E ] Stand Up", null)
 	interaction_feedback.emit("Seated. Press [E] or tap Stand Up to get up.")
 
 
+func enter_bed(bed_xform: Transform3D, stand_pos: Vector3, bed_node: Node) -> void:
+	_stand_restore_pos = stand_pos
+	_active_seat = bed_node
+	_set_body_collision_enabled(false)
+	global_position = bed_xform.origin
+	# Rotate character horizontally on their back along the bed mattress
+	visual_root.rotation = Vector3(deg_to_rad(-90.0), bed_xform.basis.get_euler().y, 0.0)
+	character_model.position = Vector3(0.0, -0.82, 0.14)
+	velocity = Vector3.ZERO
+	_set_state(PlayerState.State.LYING)
+	animation_controller.update_state(PlayerState.State.LYING, 0.0)
+	audio_root.play_sit_stand()
+	interaction_target_changed.emit("[ E ] Get Up from Bed", null)
+	interaction_feedback.emit("Lying on bed. Press [E] or tap Get Up to stand.")
+
+
 func exit_seat() -> void:
-	if current_state != PlayerState.State.SITTING:
+	if current_state != PlayerState.State.SITTING and current_state != PlayerState.State.LYING:
 		return
 	_set_state(PlayerState.State.GETTING_UP)
+	visual_root.rotation = Vector3(0.0, visual_root.rotation.y, 0.0)
+	character_model.position = Vector3.ZERO
 	global_position = _stand_restore_pos
+	_set_body_collision_enabled(true)
 	_active_seat = null
 	audio_root.play_sit_stand()
 	_set_state(PlayerState.State.IDLE)
+	animation_controller.update_state(PlayerState.State.IDLE, 0.0)
+	interaction_target_changed.emit("", null)
 	interaction_feedback.emit("Stood up.")
 
 
