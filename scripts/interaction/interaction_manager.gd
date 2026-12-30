@@ -1,6 +1,6 @@
 class_name InteractionManager
 extends Node
-## Detects valid interactables via camera raycast + player reach distance without penetrating solid walls.
+## Detects valid interactables via camera raycast + smart proximity fallback without penetrating solid walls.
 
 signal target_changed(prompt_text: String, target: Interactable)
 signal panel_requested(panel_data: Dictionary)
@@ -29,6 +29,7 @@ func update_detection() -> void:
 	_ray.force_raycast_update()
 	var candidate: Interactable = null
 
+	# 1. Primary: direct camera crosshair raycast
 	if _ray.is_colliding():
 		var hit_obj := _ray.get_collider()
 		var hit_point := _ray.get_collision_point()
@@ -40,11 +41,64 @@ func update_detection() -> void:
 			if dist <= max_d:
 				candidate = resolved
 
+	# 2. Smart third-person fallback: nearest interactable within reach & front cone with line-of-sight
+	if candidate == null and is_inside_tree():
+		candidate = _find_nearest_visible_interactable()
+
 	if candidate != current_target:
 		current_target = candidate
 		var is_mob := OS.has_feature("mobile")
 		var prompt := current_target.get_prompt_text(is_mob) if current_target != null else ""
 		target_changed.emit(prompt, current_target)
+
+
+func _find_nearest_visible_interactable() -> Interactable:
+	var best: Interactable = null
+	var best_score: float = INF
+	var origin_pos := _actor.global_position + Vector3(0.0, 1.15, 0.0)
+	var look_fwd := -_camera.global_transform.basis.z if _camera != null else -_actor.global_transform.basis.z
+	look_fwd.y = 0.0
+	if look_fwd.length_squared() > 0.001:
+		look_fwd = look_fwd.normalized()
+
+	var world := _actor.get_world_3d()
+	var space := world.direct_space_state if world != null else null
+
+	for node in get_tree().get_nodes_in_group("interactables"):
+		if not (node is Interactable):
+			continue
+		var inter := node as Interactable
+		if not inter.can_interact(_actor):
+			continue
+		var target_pos := inter.global_position + Vector3(0.0, 0.45, 0.0)
+		var to_obj := target_pos - origin_pos
+		var dist := to_obj.length()
+		var max_d := minf(settings.max_distance, inter.max_interaction_distance)
+		if dist > max_d or dist < 0.01:
+			continue
+
+		var flat_dir := Vector3(to_obj.x, 0.0, to_obj.z)
+		if flat_dir.length_squared() > 0.001:
+			flat_dir = flat_dir.normalized()
+			var dot := look_fwd.dot(flat_dir)
+			if dot < -0.15:
+				continue
+			# Verify no solid wall blocks line of sight
+			if space != null:
+				var q := PhysicsRayQueryParameters3D.create(origin_pos, target_pos, 1)
+				q.exclude = [_actor.get_rid()] if _actor is CollisionObject3D else []
+				var hit := space.intersect_ray(q)
+				if not hit.is_empty():
+					var hit_collider: Object = hit.get("collider", null)
+					var hit_inter := _resolve_interactable(hit_collider)
+					if hit_inter != inter:
+						continue
+			var score := dist * (1.35 - 0.5 * clampf(dot, 0.0, 1.0))
+			if score < best_score:
+				best_score = score
+				best = inter
+
+	return best
 
 
 func try_interact() -> bool:
@@ -59,7 +113,7 @@ func try_interact() -> bool:
 
 	var captured_panel: Dictionary = {}
 	var cb := func(data: Dictionary) -> void:
-		captured_panel = data
+		captured_panel.merge(data, true)
 	current_target.panel_requested.connect(cb, CONNECT_ONE_SHOT)
 
 	var msg := current_target.interact(_actor)
@@ -71,6 +125,14 @@ func try_interact() -> bool:
 		panel_requested.emit(captured_panel)
 	if not msg.is_empty():
 		feedback_emitted.emit(msg)
+
+	# Do not overwrite "[E] Stand Up" prompt if the interaction just seated the player
+	var actor_sitting := false
+	if "current_state" in _actor and int(_actor.get("current_state")) == PlayerState.State.SITTING:
+		actor_sitting = true
+	if actor_sitting:
+		current_target = null
+		return true
 
 	# Refresh prompt text immediately (e.g., Open Door -> Close Door)
 	if current_target != null and current_target.can_interact(_actor):
@@ -94,4 +156,3 @@ func _resolve_interactable(obj: Object) -> Interactable:
 		if p is Interactable:
 			return p as Interactable
 	return null
-

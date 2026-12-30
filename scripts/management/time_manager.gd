@@ -86,7 +86,7 @@ func get_date_string(day_num: int = -1) -> String:
 
 func format_minute(minute_of_day: int) -> String:
 	var m := clampi(minute_of_day, 0, 1439)
-	var hr24 := m / 60
+	var hr24 := floori(float(m) / 60.0)
 	var mins := m % 60
 	var ampm := "AM" if hr24 < 12 else "PM"
 	var hr12 := hr24 % 12

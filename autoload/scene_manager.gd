@@ -61,15 +61,15 @@ func change_scene(target_path: String, use_loading_screen: bool = true, destinat
 						await get_tree().process_frame
 						elapsed += get_process_delta_time()
 					var packed := ResourceLoader.load_threaded_get(target_path) as PackedScene
-					var err := get_tree().change_scene_to_packed(packed) if packed != null else ERR_CANT_OPEN
+					var packed_err := get_tree().change_scene_to_packed(packed) if packed != null else ERR_CANT_OPEN
 					await get_tree().process_frame
 					if is_instance_valid(overlay):
 						if overlay.has_method("fade_out_and_free"):
 							await overlay.fade_out_and_free()
 						else:
 							overlay.queue_free()
-					_finish_transition(target_path, err)
-					return err == OK
+					_finish_transition(target_path, packed_err)
+					return packed_err == OK
 
 			# Fallback to direct scene change if threaded request failed
 			var fallback_err := get_tree().change_scene_to_file(target_path)

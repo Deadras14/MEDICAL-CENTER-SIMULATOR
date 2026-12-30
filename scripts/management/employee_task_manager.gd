@@ -84,6 +84,19 @@ func complete_task(task_id: String, emp: EmployeeData = null) -> bool:
 	return true
 
 
+func cancel_task(task_id: String, emp: EmployeeData = null) -> bool:
+	if not _tasks.has(task_id):
+		return false
+	var t: Dictionary = _tasks[task_id]
+	if t["status"] == TaskStatus.COMPLETED or t["status"] == TaskStatus.CANCELLED:
+		return false
+	t["status"] = TaskStatus.CANCELLED
+	if emp != null and emp.current_task_id == task_id:
+		emp.current_task_id = ""
+	task_cancelled.emit(t)
+	return true
+
+
 func return_incomplete_tasks_for_employee(employee_id: String) -> int:
 	var returned := 0
 	for tid in _tasks:

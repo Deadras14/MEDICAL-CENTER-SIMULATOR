@@ -25,7 +25,7 @@ enum InteractableCategory {
 @export var interaction_id: String = ""
 @export var display_name: String = "Object"
 @export var action_prompt: String = "Inspect"
-@export var max_interaction_distance: float = 2.5
+@export var max_interaction_distance: float = 2.6
 @export var category: InteractableCategory = InteractableCategory.MEDICAL_EQUIPMENT
 @export var facility_stage_required: int = 1
 @export var interaction_description: String = ""
@@ -34,10 +34,14 @@ enum InteractableCategory {
 @export var enabled: bool = true
 @export var icon_path: String = ""
 
+var use_count: int = 0
+var is_in_use_mode: bool = false
+
 
 func _ready() -> void:
 	if interaction_id.is_empty():
 		interaction_id = name.to_snake_case()
+	add_to_group("interactables")
 
 
 func can_interact(actor: Node) -> bool:
@@ -68,15 +72,27 @@ func get_category_label() -> String:
 
 
 func get_panel_data() -> Dictionary:
+	var status_line := availability_text
+	if use_count > 0:
+		status_line = "%s (Used %dx today)" % [availability_text, use_count]
 	return {
 		"id": interaction_id,
 		"name": get_interaction_name(),
 		"category": get_category_label(),
 		"description": interaction_description if not interaction_description.is_empty() else ("%s — Available in Stage %d." % [display_name, facility_stage_required]),
-		"availability": availability_text,
-		"action_label": "",
+		"availability": status_line,
+		"action_label": "Use %s" % display_name if opens_info_panel else "",
 		"source": self,
 	}
+
+
+func execute_secondary_action(actor: Node) -> void:
+	use_count += 1
+	is_in_use_mode = not is_in_use_mode
+	if has_node("/root/AudioManager"):
+		AudioManager.play_ui_confirm()
+	if actor != null and actor.has_signal("interaction_feedback"):
+		actor.emit_signal("interaction_feedback", "Used %s — status checked and ready." % display_name)
 
 
 func on_interaction_started(actor: Node) -> void:

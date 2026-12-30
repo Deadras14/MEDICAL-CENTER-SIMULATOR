@@ -41,10 +41,10 @@ func _ready() -> void:
 			sensor.body_exited.connect(_on_sensor_body_exited)
 
 
-func _set_door_collision_enabled(enabled: bool) -> void:
+func _set_door_collision_enabled(col_enabled: bool) -> void:
 	var col := get_node_or_null("CollisionShape3D") as CollisionShape3D
 	if col != null:
-		col.set_deferred("disabled", not enabled)
+		col.set_deferred("disabled", not col_enabled)
 
 
 func _on_sensor_body_entered(body: Node3D) -> void:
