@@ -1,0 +1,47 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/employees/employee_profile_screen.gd" id="1_ctrl"]
+
+[node name="EmployeeProfileScreen" type="VBoxContainer"]
+theme_override_constants/separation = 8
+script = ExtResource("1_ctrl")
+
+[node name="Split" type="HSplitContainer" parent="."]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="EmpList" type="ItemList" parent="Split"]
+custom_minimum_size = Vector2(260, 210)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="DetailBox" type="VBoxContainer" parent="Split"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="DetailText" type="RichTextLabel" parent="Split/DetailBox"]
+layout_mode = 2
+size_flags_vertical = 3
+bbcode_enabled = true
+text = "Select an employee to view profile."
+
+[node name="Actions" type="HBoxContainer" parent="Split/DetailBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="BreakBtn" type="Button" parent="Split/DetailBox/Actions"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Toggle Break"
+
+[node name="TerminateBtn" type="Button" parent="Split/DetailBox/Actions"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "End Employment"
+
+[node name="StatusLabel" type="Label" parent="."]
+layout_mode = 2
+text = "Manage active RHU staff."

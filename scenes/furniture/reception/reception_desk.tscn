@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/utilities/asset_wrapper.gd" id="1_wrap"]
+[ext_resource type="PackedScene" path="res://assets/furniture/reception/reception-desk.glb" id="2_glb"]
+[ext_resource type="Script" path="res://scripts/interaction/reception_interactable.gd" id="3_rec"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_col"]
+size = Vector3(2.2, 1.1, 0.8)
+
+[node name="ReceptionDesk" type="Node3D"]
+script = ExtResource("1_wrap")
+asset_id = "reception_desk"
+display_name = "Reception Desk"
+asset_category = "furniture/reception"
+facility_stage = 1
+is_rigged_character = false
+target_height_m = 1.1
+align_bottom_to_floor = true
+
+[node name="Model" parent="." instance=ExtResource("2_glb")]
+
+[node name="Interactable" type="StaticBody3D" parent="."]
+script = ExtResource("3_rec")
+interaction_id = "rhu_reception_desk"
+display_name = "Reception Desk"
+action_prompt = "Inspect"
+max_interaction_distance = 2.6
+facility_stage_required = 1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interactable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
+shape = SubResource("BoxShape3D_col")

@@ -1,0 +1,52 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/development/staff_ai_debugger.gd" id="1_dbg"]
+[ext_resource type="Theme" path="res://ui/medical_ui_theme.tres" id="2_theme"]
+
+[node name="StaffAIDebugger" type="PanelContainer"]
+visible = false
+offset_left = 12.0
+offset_top = 425.0
+offset_right = 350.0
+offset_bottom = 610.0
+theme = ExtResource("2_theme")
+script = ExtResource("1_dbg")
+
+[node name="VBox" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Header" type="Label" parent="VBox"]
+layout_mode = 2
+text = "STAFF AI DEBUGGER [F6]"
+
+[node name="StatsLabel" type="RichTextLabel" parent="VBox"]
+custom_minimum_size = Vector2(0, 72)
+layout_mode = 2
+text = "Employees: 0 / 5"
+
+[node name="Row1" type="HBoxContainer" parent="VBox"]
+layout_mode = 2
+
+[node name="HireDocBtn" type="Button" parent="VBox/Row1"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "+ Test Doctor"
+
+[node name="HireCleanBtn" type="Button" parent="VBox/Row1"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "+ Test Cleaner"
+
+[node name="Row2" type="HBoxContainer" parent="VBox"]
+layout_mode = 2
+
+[node name="SaveBtn" type="Button" parent="VBox/Row2"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Save Staff"
+
+[node name="ClearBtn" type="Button" parent="VBox/Row2"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Clear Staff"

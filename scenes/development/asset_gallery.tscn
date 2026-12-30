@@ -1,0 +1,124 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/asset_gallery_controller.gd" id="1_ctrl"]
+[ext_resource type="Material" path="res://assets/materials/floors/clean_clinic_floor.tres" id="2_floor"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sky"]
+sky_top_color = Color(0.55, 0.78, 0.96, 1)
+sky_horizon_color = Color(0.84, 0.92, 0.96, 1)
+ground_bottom_color = Color(0.75, 0.8, 0.82, 1)
+
+[sub_resource type="Sky" id="Sky_env"]
+sky_material = SubResource("ProceduralSkyMaterial_sky")
+
+[sub_resource type="Environment" id="Environment_gal"]
+background_mode = 2
+sky = SubResource("Sky_env")
+ambient_light_source = 3
+ambient_light_energy = 0.7
+tonemap_mode = 2
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_pedestal"]
+top_radius = 4.2
+bottom_radius = 4.5
+height = 0.2
+
+[node name="AssetGallery" type="Node3D"]
+script = ExtResource("1_ctrl")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_gal")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.82, -0.4, 0.41, 0, 0.71, 0.7, -0.57, -0.58, 0.58, 5, 8, 5)
+light_energy = 1.25
+shadow_enabled = true
+
+[node name="PreviewStage" type="Node3D" parent="."]
+
+[node name="Pedestal" type="MeshInstance3D" parent="PreviewStage"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+mesh = SubResource("CylinderMesh_pedestal")
+surface_material_override/0 = ExtResource("2_floor")
+
+[node name="PreviewMount" type="Node3D" parent="PreviewStage"]
+
+[node name="CameraPivot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.94, 0.34, 0, -0.34, 0.94, 0, 1.2, 0)
+
+[node name="Camera3D" type="Camera3D" parent="CameraPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4.5)
+current = true
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="TopBar" type="PanelContainer" parent="UI"]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 52.0
+
+[node name="HBox" type="HBoxContainer" parent="UI/TopBar"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="UI/TopBar/HBox"]
+layout_mode = 2
+text = "  MEDICAL CENTER SIMULATOR — QA ASSET GALLERY  "
+
+[node name="CategoryOption" type="OptionButton" parent="UI/TopBar/HBox"]
+custom_minimum_size = Vector2(220, 0)
+layout_mode = 2
+
+[node name="RotateToggle" type="CheckButton" parent="UI/TopBar/HBox"]
+layout_mode = 2
+button_pressed = true
+text = "Auto-Rotate"
+
+[node name="Spacer" type="Control" parent="UI/TopBar/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="BackButton" type="Button" parent="UI/TopBar/HBox"]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+text = "Back to Menu"
+
+[node name="LeftPanel" type="PanelContainer" parent="UI"]
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_top = 56.0
+offset_right = 290.0
+offset_bottom = -8.0
+
+[node name="VBox" type="VBoxContainer" parent="UI/LeftPanel"]
+layout_mode = 2
+
+[node name="CountLabel" type="Label" parent="UI/LeftPanel/VBox"]
+layout_mode = 2
+text = "Models (0)"
+
+[node name="ItemList" type="ItemList" parent="UI/LeftPanel/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="RightPanel" type="PanelContainer" parent="UI"]
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -310.0
+offset_top = 56.0
+offset_bottom = -8.0
+
+[node name="VBox" type="VBoxContainer" parent="UI/RightPanel"]
+layout_mode = 2
+
+[node name="Header" type="Label" parent="UI/RightPanel/VBox"]
+layout_mode = 2
+text = "Asset Inspection"
+
+[node name="InfoLabel" type="RichTextLabel" parent="UI/RightPanel/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+bbcode_enabled = true
+text = "Select an asset to inspect."

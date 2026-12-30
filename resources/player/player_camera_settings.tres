@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="PlayerCameraSettings" format=3]
+
+[ext_resource type="Script" path="res://resources/player/player_camera_settings.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+camera_height = 1.65
+default_spring_length = 3.6
+min_zoom = 1.5
+max_zoom = 5.0
+pitch_min_deg = -45.0
+pitch_max_deg = 55.0
+mouse_sensitivity = 0.0035
+touch_sensitivity = 0.0065
+invert_y = false
+smoothing_speed = 12.0
+zoom_step = 0.45
+indoor_restore_speed = 6.0
+

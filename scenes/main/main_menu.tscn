@@ -1,0 +1,424 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/main_menu_controller.gd" id="1_ctrl"]
+[ext_resource type="Theme" path="res://ui/medical_ui_theme.tres" id="2_theme"]
+[ext_resource type="Texture2D" path="res://assets/ui/textures/main_menu_hero_bg.png" id="3_hero"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/game_logo.png" id="4_emblem"]
+
+[sub_resource type="Gradient" id="Gradient_overlay"]
+offsets = PackedFloat32Array(0, 0.48, 1)
+colors = PackedColorArray(0.03, 0.14, 0.19, 0.84, 0.05, 0.2, 0.26, 0.42, 0.04, 0.15, 0.2, 0.2)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_overlay"]
+gradient = SubResource("Gradient_overlay")
+fill_from = Vector2(0, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_badge"]
+bg_color = Color(0.09, 0.51, 0.57, 0.14)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.09, 0.51, 0.57, 0.35)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+content_margin_left = 14.0
+content_margin_top = 5.0
+content_margin_right = 14.0
+content_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_primary_btn"]
+bg_color = Color(0.08, 0.56, 0.54, 1)
+border_width_bottom = 3
+border_color = Color(0.04, 0.38, 0.37, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+shadow_color = Color(0.04, 0.26, 0.28, 0.32)
+shadow_size = 8
+shadow_offset = Vector2(0, 4)
+content_margin_left = 20.0
+content_margin_top = 12.0
+content_margin_right = 20.0
+content_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_secondary_btn"]
+bg_color = Color(0.92, 0.96, 0.98, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 2
+border_color = Color(0.7, 0.84, 0.89, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+content_margin_left = 16.0
+content_margin_top = 10.0
+content_margin_right = 16.0
+content_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_secondary_hover"]
+bg_color = Color(0.84, 0.93, 0.96, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 2
+border_color = Color(0.11, 0.55, 0.62, 0.8)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+content_margin_left = 16.0
+content_margin_top = 10.0
+content_margin_right = 16.0
+content_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_exit_btn"]
+bg_color = Color(0.97, 0.93, 0.93, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 2
+border_color = Color(0.86, 0.65, 0.65, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+content_margin_left = 16.0
+content_margin_top = 10.0
+content_margin_right = 16.0
+content_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_exit_hover"]
+bg_color = Color(0.82, 0.25, 0.28, 1)
+border_width_bottom = 2
+border_color = Color(0.62, 0.16, 0.19, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+content_margin_left = 16.0
+content_margin_top = 10.0
+content_margin_right = 16.0
+content_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_footer"]
+bg_color = Color(0.04, 0.15, 0.21, 0.72)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+content_margin_left = 14.0
+content_margin_top = 6.0
+content_margin_right = 14.0
+content_margin_bottom = 6.0
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_ctrl")
+
+[node name="HeroBackdrop" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+texture = ExtResource("3_hero")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="AtmosphereGradient" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+texture = SubResource("GradientTexture2D_overlay")
+expand_mode = 1
+
+[node name="TopAccentBar" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 6.0
+color = Color(0.14, 0.68, 0.72, 1)
+
+[node name="CenterWrap" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/margin_left = 64
+theme_override_constants/margin_top = 36
+theme_override_constants/margin_right = 64
+theme_override_constants/margin_bottom = 52
+
+[node name="MainCard" type="PanelContainer" parent="CenterWrap"]
+custom_minimum_size = Vector2(468, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+
+[node name="VBox" type="VBoxContainer" parent="CenterWrap/MainCard"]
+layout_mode = 2
+theme_override_constants/separation = 11
+
+[node name="HeaderRow" type="HBoxContainer" parent="CenterWrap/MainCard/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="Emblem" type="TextureRect" parent="CenterWrap/MainCard/VBox/HeaderRow"]
+custom_minimum_size = Vector2(68, 68)
+layout_mode = 2
+texture = ExtResource("4_emblem")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TitleCol" type="VBoxContainer" parent="CenterWrap/MainCard/VBox/HeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="BadgeWrap" type="PanelContainer" parent="CenterWrap/MainCard/VBox/HeaderRow/TitleCol"]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_badge")
+
+[node name="Badge" type="Label" parent="CenterWrap/MainCard/VBox/HeaderRow/TitleCol/BadgeWrap"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.06, 0.41, 0.47, 1)
+theme_override_font_sizes/font_size = 11
+text = "PHILIPPINE HEALTHCARE SIM"
+
+[node name="Title" type="Label" parent="CenterWrap/MainCard/VBox/HeaderRow/TitleCol"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.06, 0.16, 0.24, 1)
+theme_override_font_sizes/font_size = 25
+text = "MEDICAL CENTER SIMULATOR"
+
+[node name="Subtitle" type="Label" parent="CenterWrap/MainCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.28, 0.4, 0.48, 1)
+theme_override_font_sizes/font_size = 13
+text = "Grow a Barangay Rural Health Unit into a Modern Multi-Specialty Hospital"
+horizontal_alignment = 1
+
+[node name="Sep1" type="HSeparator" parent="CenterWrap/MainCard/VBox"]
+layout_mode = 2
+
+[node name="ContinueBtn" type="Button" parent="CenterWrap/MainCard/VBox"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("StyleBoxFlat_primary_btn")
+text = "Continue Facility"
+
+[node name="NewGameBtn" type="Button" parent="CenterWrap/MainCard/VBox"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Start New Rural Health Unit"
+
+[node name="SettingsBtn" type="Button" parent="CenterWrap/MainCard/VBox"]
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.11, 0.25, 0.33, 1)
+theme_override_colors/font_hover_color = Color(0.06, 0.2, 0.28, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_secondary_btn")
+theme_override_styles/hover = SubResource("StyleBoxFlat_secondary_hover")
+text = "Settings & Graphics"
+
+[node name="Sep2" type="HSeparator" parent="CenterWrap/MainCard/VBox"]
+layout_mode = 2
+
+[node name="DevRow" type="HBoxContainer" parent="CenterWrap/MainCard/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="GalleryBtn" type="Button" parent="CenterWrap/MainCard/VBox/DevRow"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.11, 0.25, 0.33, 1)
+theme_override_colors/font_hover_color = Color(0.06, 0.2, 0.28, 1)
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxFlat_secondary_btn")
+theme_override_styles/hover = SubResource("StyleBoxFlat_secondary_hover")
+text = "Asset Gallery (QA)"
+
+[node name="AnimLabBtn" type="Button" parent="CenterWrap/MainCard/VBox/DevRow"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.11, 0.25, 0.33, 1)
+theme_override_colors/font_hover_color = Color(0.06, 0.2, 0.28, 1)
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxFlat_secondary_btn")
+theme_override_styles/hover = SubResource("StyleBoxFlat_secondary_hover")
+text = "Animation Lab (QA)"
+
+[node name="ExitBtn" type="Button" parent="CenterWrap/MainCard/VBox"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62, 0.17, 0.2, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("StyleBoxFlat_exit_btn")
+theme_override_styles/hover = SubResource("StyleBoxFlat_exit_hover")
+text = "Exit Game"
+
+[node name="FooterBadge" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -390.0
+offset_top = -48.0
+offset_right = -24.0
+offset_bottom = -16.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_footer")
+
+[node name="FooterLabel" type="Label" parent="FooterBadge"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.88, 0.96, 0.99, 0.95)
+theme_override_font_sizes/font_size = 12
+text = "OFFLINE 3D SIMULATION  •  PHASE 5 BUILD  •  ANDROID / iOS"
+horizontal_alignment = 1
+
+[node name="ModalDimmer" type="ColorRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.02, 0.08, 0.12, 0.58)
+
+[node name="NewGameModal" type="PanelContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -255.0
+offset_top = -155.0
+offset_right = 255.0
+offset_bottom = 155.0
+
+[node name="VBox" type="VBoxContainer" parent="NewGameModal"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Header" type="Label" parent="NewGameModal/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.06, 0.22, 0.3, 1)
+theme_override_font_sizes/font_size = 22
+text = "Start New Rural Health Unit"
+
+[node name="Prompt" type="Label" parent="NewGameModal/VBox"]
+layout_mode = 2
+text = "Facility Name:"
+
+[node name="FacilityNameInput" type="LineEdit" parent="NewGameModal/VBox"]
+layout_mode = 2
+text = "Barangay San Isidro Rural Health Unit"
+
+[node name="Info" type="Label" parent="NewGameModal/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.24, 0.38, 0.46, 1)
+theme_override_font_sizes/font_size = 14
+text = "Starting Stage: Stage 1 — Small Rural Health Unit
+Starting Budget: PHP 150,000 (Offline Save)"
+
+[node name="Actions" type="HBoxContainer" parent="NewGameModal/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="CancelBtn" type="Button" parent="NewGameModal/VBox/Actions"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.11, 0.25, 0.33, 1)
+theme_override_colors/font_hover_color = Color(0.06, 0.2, 0.28, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_secondary_btn")
+theme_override_styles/hover = SubResource("StyleBoxFlat_secondary_hover")
+text = "Cancel"
+
+[node name="StartBtn" type="Button" parent="NewGameModal/VBox/Actions"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/normal = SubResource("StyleBoxFlat_primary_btn")
+text = "Open RHU"
+
+[node name="SettingsModal" type="PanelContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -255.0
+offset_top = -205.0
+offset_right = 255.0
+offset_bottom = 205.0
+
+[node name="VBox" type="VBoxContainer" parent="SettingsModal"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Header" type="Label" parent="SettingsModal/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.06, 0.22, 0.3, 1)
+theme_override_font_sizes/font_size = 22
+text = "Settings & Graphics"
+
+[node name="QualityLabel" type="Label" parent="SettingsModal/VBox"]
+layout_mode = 2
+text = "Graphics Quality Preset:"
+
+[node name="QualityOption" type="OptionButton" parent="SettingsModal/VBox"]
+layout_mode = 2
+
+[node name="CameraLabel" type="Label" parent="SettingsModal/VBox"]
+layout_mode = 2
+text = "Default Camera Mode:"
+
+[node name="CameraOption" type="OptionButton" parent="SettingsModal/VBox"]
+layout_mode = 2
+
+[node name="LangLabel" type="Label" parent="SettingsModal/VBox"]
+layout_mode = 2
+text = "Language:"
+
+[node name="LanguageOption" type="OptionButton" parent="SettingsModal/VBox"]
+layout_mode = 2
+
+[node name="AudioLabel" type="Label" parent="SettingsModal/VBox"]
+layout_mode = 2
+text = "Master Volume:"
+
+[node name="MasterSlider" type="HSlider" parent="SettingsModal/VBox"]
+layout_mode = 2
+max_value = 1.0
+step = 0.05
+value = 0.85
+
+[node name="CloseBtn" type="Button" parent="SettingsModal/VBox"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_primary_btn")
+text = "Save & Close"

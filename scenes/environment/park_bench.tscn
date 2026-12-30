@@ -1,0 +1,33 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/utilities/asset_wrapper.gd" id="1_wrap"]
+[ext_resource type="PackedScene" path="res://assets/environment/street_furniture/wooden-park-bench.glb" id="2_glb"]
+[ext_resource type="Script" path="res://scripts/interaction/interactable.gd" id="3_inter"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_col"]
+size = Vector3(1.6, 0.9, 0.7)
+
+[node name="ParkBench" type="Node3D"]
+script = ExtResource("1_wrap")
+asset_id = "park_bench"
+display_name = "Wooden Park Bench"
+asset_category = "environment/street_furniture"
+facility_stage = 1
+is_rigged_character = false
+target_height_m = 0.9
+align_bottom_to_floor = true
+auto_play_idle = false
+
+[node name="Model" parent="." instance=ExtResource("2_glb")]
+
+[node name="Interactable" type="StaticBody3D" parent="."]
+script = ExtResource("3_inter")
+display_name = "Wooden Park Bench"
+action_prompt = "Sit"
+category = 6
+facility_stage_required = 1
+interaction_description = "Wooden Park Bench — Stage 1 asset (environment/street_furniture)."
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interactable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+shape = SubResource("BoxShape3D_col")

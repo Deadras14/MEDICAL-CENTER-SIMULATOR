@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/consultation/consultation_outcome_panel.gd" id="1_ctrl"]
+
+[node name="ConsultationOutcomePanel" type="VBoxContainer"]
+theme_override_constants/separation = 10
+script = ExtResource("1_ctrl")
+
+[node name="Header" type="Label" parent="."]
+layout_mode = 2
+text = "RECORD NON-CLINICAL SERVICE OUTCOME"
+
+[node name="OutcomeOption" type="OptionButton" parent="."]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+
+[node name="DescLabel" type="Label" parent="."]
+layout_mode = 2
+text = "The fictional service encounter is complete."
+autowrap_mode = 2
+
+[node name="ConfirmOutcomeBtn" type="Button" parent="."]
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+text = "Confirm Outcome & Complete Encounter"

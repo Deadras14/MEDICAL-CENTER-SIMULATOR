@@ -1,0 +1,54 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/reception/queue_management_screen.gd" id="1_ctrl"]
+
+[node name="QueueManagementScreen" type="VBoxContainer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/separation = 8
+script = ExtResource("1_ctrl")
+
+[node name="TopRow" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="DeptFilter" type="OptionButton" parent="TopRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="RefreshBtn" type="Button" parent="TopRow"]
+custom_minimum_size = Vector2(100, 38)
+layout_mode = 2
+text = "Refresh"
+
+[node name="TicketList" type="ItemList" parent="."]
+custom_minimum_size = Vector2(0, 220)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ActionRow" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="CallNextBtn" type="Button" parent="ActionRow"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Call Next"
+
+[node name="CallSelectedBtn" type="Button" parent="ActionRow"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Call Selected"
+
+[node name="CancelVisitBtn" type="Button" parent="ActionRow"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Cancel Visit"
+
+[node name="StatusLabel" type="Label" parent="."]
+layout_mode = 2
+text = "Active Queue: 0 waiting"

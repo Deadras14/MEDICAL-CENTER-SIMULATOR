@@ -1,0 +1,78 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/facilities/rhu_main_controller.gd" id="1_ctrl"]
+[ext_resource type="PackedScene" path="res://scenes/facilities/rhu/rhu_exterior.tscn" id="2_ext"]
+[ext_resource type="PackedScene" path="res://scenes/facilities/rhu/rhu_interior.tscn" id="3_int"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="4_player"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="5_hud"]
+[ext_resource type="PackedScene" path="res://scenes/navigation/rhu_navigation.tscn" id="6_nav"]
+[ext_resource type="PackedScene" path="res://scenes/facilities/waiting_area/waiting_area_seats.tscn" id="7_seats"]
+[ext_resource type="PackedScene" path="res://scenes/management/patient_queue_system.tscn" id="8_queue"]
+[ext_resource type="PackedScene" path="res://scenes/management/patient_spawn_system.tscn" id="9_spawn"]
+[ext_resource type="Script" path="res://scripts/management/patient_call_manager.gd" id="10_call"]
+[ext_resource type="Script" path="res://scripts/management/reception_manager.gd" id="11_rec"]
+[ext_resource type="Script" path="res://scripts/management/consultation_manager.gd" id="12_cons"]
+[ext_resource type="Script" path="res://scripts/management/treatment_room_manager.gd" id="13_treat"]
+[ext_resource type="Script" path="res://scripts/management/employee_manager.gd" id="14_emp"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_trop"]
+sky_top_color = Color(0.28, 0.62, 0.92, 1)
+sky_horizon_color = Color(0.78, 0.91, 0.97, 1)
+ground_bottom_color = Color(0.45, 0.56, 0.42, 1)
+sun_angle_max = 30.0
+
+[sub_resource type="Sky" id="Sky_trop"]
+sky_material = SubResource("ProceduralSkyMaterial_trop")
+
+[sub_resource type="Environment" id="Environment_rhu"]
+background_mode = 2
+sky = SubResource("Sky_trop")
+ambient_light_source = 3
+ambient_light_energy = 0.65
+tonemap_mode = 2
+
+[node name="RHUMain" type="Node3D"]
+script = ExtResource("1_ctrl")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_rhu")
+
+[node name="TropicalSunLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866, -0.354, 0.354, 0, 0.707, 0.707, -0.5, -0.612, 0.612, 12, 18, 16)
+light_color = Color(1.0, 0.97, 0.9, 1)
+light_energy = 1.35
+shadow_enabled = true
+directional_shadow_mode = 1
+directional_shadow_max_distance = 55.0
+
+[node name="RHUExterior" parent="." instance=ExtResource("2_ext")]
+
+[node name="RHUInterior" parent="." instance=ExtResource("3_int")]
+
+[node name="RHUNavigation" parent="." instance=ExtResource("6_nav")]
+
+[node name="WaitingAreaSeats" parent="." instance=ExtResource("7_seats")]
+
+[node name="PatientQueueSystem" parent="." instance=ExtResource("8_queue")]
+
+[node name="PatientSpawnSystem" parent="." instance=ExtResource("9_spawn")]
+
+[node name="PatientCallManager" type="Node" parent="."]
+script = ExtResource("10_call")
+
+[node name="ReceptionManager" type="Node" parent="."]
+script = ExtResource("11_rec")
+
+[node name="ConsultationManager" type="Node" parent="."]
+script = ExtResource("12_cons")
+
+[node name="TreatmentRoomManager" type="Node" parent="."]
+script = ExtResource("13_treat")
+
+[node name="EmployeeManager" type="Node" parent="."]
+script = ExtResource("14_emp")
+
+[node name="Player" parent="." instance=ExtResource("4_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 12.2)
+
+[node name="HUD" parent="." instance=ExtResource("5_hud")]

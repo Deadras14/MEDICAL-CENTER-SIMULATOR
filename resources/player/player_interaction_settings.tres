@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PlayerInteractionSettings" format=3]
+
+[ext_resource type="Script" path="res://resources/player/player_interaction_settings.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+max_distance = 2.5
+sticky_target_bias = 0.15
+ray_collision_mask = 1
+require_line_of_sight = true
+

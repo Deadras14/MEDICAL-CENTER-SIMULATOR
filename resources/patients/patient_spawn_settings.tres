@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="PatientSpawnSettings" format=3]
+
+[ext_resource type="Script" path="res://resources/patients/patient_spawn_settings.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+auto_spawning_enabled = true
+min_arrival_interval_sec = 30.0
+max_arrival_interval_sec = 90.0
+max_active_patients = 6
+default_patience_min_sec = 180.0
+default_patience_max_sec = 300.0
+reception_checkin_pause_sec = 2.5

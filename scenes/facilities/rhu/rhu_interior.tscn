@@ -1,0 +1,157 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/materials/floors/clean_clinic_floor.tres" id="1_floor"]
+[ext_resource type="Material" path="res://assets/materials/walls/white_stucco.tres" id="2_wall"]
+[ext_resource type="Material" path="res://assets/materials/walls/teal_accent_wall.tres" id="3_teal"]
+[ext_resource type="PackedScene" path="res://scenes/facilities/rhu/rooms/reception_room.tscn" id="4_rec"]
+[ext_resource type="PackedScene" path="res://scenes/facilities/rhu/rooms/waiting_room.tscn" id="5_wait"]
+[ext_resource type="PackedScene" path="res://scenes/facilities/rhu/rooms/consultation_room.tscn" id="6_cons"]
+[ext_resource type="PackedScene" path="res://scenes/facilities/rhu/rooms/treatment_room.tscn" id="7_treat"]
+[ext_resource type="PackedScene" path="res://scenes/facilities/rhu/rooms/dental_room.tscn" id="8_dent"]
+[ext_resource type="PackedScene" path="res://scenes/facilities/rhu/rooms/pharmacy_room.tscn" id="9_pharm"]
+[ext_resource type="PackedScene" path="res://scenes/facilities/rhu/rooms/staff_room.tscn" id="10_staff"]
+[ext_resource type="PackedScene" path="res://scenes/facilities/rhu/rooms/restroom.tscn" id="11_rest"]
+[ext_resource type="PackedScene" path="res://scenes/interactive/light_switch.tscn" id="12_lsw"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_floor"]
+size = Vector3(24.0, 0.2, 16.0)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_floor"]
+size = Vector3(24.0, 0.2, 16.0)
+
+[sub_resource type="BoxMesh" id="BoxMesh_partition"]
+size = Vector3(0.16, 3.2, 6.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_partition"]
+size = Vector3(0.16, 3.2, 6.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_corridor_trim"]
+size = Vector3(23.6, 0.9, 0.04)
+
+[node name="RHUInterior" type="Node3D"]
+
+[node name="CleanClinicFloor" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CleanClinicFloor"]
+mesh = SubResource("BoxMesh_floor")
+surface_material_override/0 = ExtResource("1_floor")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CleanClinicFloor"]
+shape = SubResource("BoxShape3D_floor")
+
+[node name="InteriorPartitions" type="Node3D" parent="."]
+
+[node name="Div_Cons_Treat" type="StaticBody3D" parent="InteriorPartitions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.0, 1.6, -4.75)
+
+[node name="Mesh" type="MeshInstance3D" parent="InteriorPartitions/Div_Cons_Treat"]
+mesh = SubResource("BoxMesh_partition")
+surface_material_override/0 = ExtResource("2_wall")
+
+[node name="Col" type="CollisionShape3D" parent="InteriorPartitions/Div_Cons_Treat"]
+shape = SubResource("BoxShape3D_partition")
+
+[node name="Div_Treat_Dent" type="StaticBody3D" parent="InteriorPartitions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.0, 1.6, -4.75)
+
+[node name="Mesh" type="MeshInstance3D" parent="InteriorPartitions/Div_Treat_Dent"]
+mesh = SubResource("BoxMesh_partition")
+surface_material_override/0 = ExtResource("2_wall")
+
+[node name="Col" type="CollisionShape3D" parent="InteriorPartitions/Div_Treat_Dent"]
+shape = SubResource("BoxShape3D_partition")
+
+[node name="Div_Dent_Pharm" type="StaticBody3D" parent="InteriorPartitions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0, 1.6, -4.75)
+
+[node name="Mesh" type="MeshInstance3D" parent="InteriorPartitions/Div_Dent_Pharm"]
+mesh = SubResource("BoxMesh_partition")
+surface_material_override/0 = ExtResource("2_wall")
+
+[node name="Col" type="CollisionShape3D" parent="InteriorPartitions/Div_Dent_Pharm"]
+shape = SubResource("BoxShape3D_partition")
+
+[node name="Div_Pharm_Staff" type="StaticBody3D" parent="InteriorPartitions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.0, 1.6, -4.75)
+
+[node name="Mesh" type="MeshInstance3D" parent="InteriorPartitions/Div_Pharm_Staff"]
+mesh = SubResource("BoxMesh_partition")
+surface_material_override/0 = ExtResource("2_wall")
+
+[node name="Col" type="CollisionShape3D" parent="InteriorPartitions/Div_Pharm_Staff"]
+shape = SubResource("BoxShape3D_partition")
+
+[node name="Div_Staff_Rest" type="StaticBody3D" parent="InteriorPartitions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.0, 1.6, -4.75)
+
+[node name="Mesh" type="MeshInstance3D" parent="InteriorPartitions/Div_Staff_Rest"]
+mesh = SubResource("BoxMesh_partition")
+surface_material_override/0 = ExtResource("2_wall")
+
+[node name="Col" type="CollisionShape3D" parent="InteriorPartitions/Div_Staff_Rest"]
+shape = SubResource("BoxShape3D_partition")
+
+[node name="BackWallTealTrim" type="MeshInstance3D" parent="InteriorPartitions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, -7.86)
+mesh = SubResource("BoxMesh_corridor_trim")
+surface_material_override/0 = ExtResource("3_teal")
+
+[node name="Rooms" type="Node3D" parent="."]
+
+[node name="ReceptionRoom" parent="Rooms" instance=ExtResource("4_rec")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 0, 4.6)
+
+[node name="WaitingRoom" parent="Rooms" instance=ExtResource("5_wait")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0, 4.6)
+
+[node name="ConsultationRoom" parent="Rooms" instance=ExtResource("6_cons")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.0, 0, -4.75)
+
+[node name="TreatmentRoom" parent="Rooms" instance=ExtResource("7_treat")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.0, 0, -4.75)
+
+[node name="DentalRoom" parent="Rooms" instance=ExtResource("8_dent")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0, 0, -4.75)
+
+[node name="PharmacyRoom" parent="Rooms" instance=ExtResource("9_pharm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0, 0, -4.75)
+
+[node name="StaffRoom" parent="Rooms" instance=ExtResource("10_staff")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.0, 0, -4.75)
+
+[node name="Restroom" parent="Rooms" instance=ExtResource("11_rest")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.0, 0, -4.75)
+
+[node name="InteriorLights" type="Node3D" parent="."]
+
+[node name="LobbyLight" type="OmniLight3D" parent="InteriorLights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.9, 4.5)
+light_color = Color(0.98, 0.99, 1.0, 1)
+light_energy = 1.4
+omni_range = 14.0
+shadow_enabled = false
+
+[node name="CorridorLightWest" type="OmniLight3D" parent="InteriorLights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 2.9, -2.0)
+light_color = Color(0.98, 0.99, 1.0, 1)
+light_energy = 1.3
+omni_range = 12.0
+shadow_enabled = false
+
+[node name="CorridorLightEast" type="OmniLight3D" parent="InteriorLights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 2.9, -2.0)
+light_color = Color(0.98, 0.99, 1.0, 1)
+light_energy = 1.3
+omni_range = 12.0
+shadow_enabled = false
+
+[node name="LobbyLightSwitch" parent="InteriorLights" instance=ExtResource("12_lsw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0, 1.35, 7.92)
+display_name = "Lobby Lights"
+target_lights = Array[NodePath]([NodePath("../LobbyLight")])
+
+[node name="ClinicalWingLightSwitch" parent="InteriorLights" instance=ExtResource("12_lsw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.0, 1.35, -1.42)
+display_name = "West Clinical Lights"
+target_lights = Array[NodePath]([NodePath("../CorridorLightWest")])

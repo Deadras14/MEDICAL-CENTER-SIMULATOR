@@ -1,0 +1,45 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/employees/recruitment_screen.gd" id="1_ctrl"]
+
+[node name="RecruitmentScreen" type="VBoxContainer"]
+theme_override_constants/separation = 8
+script = ExtResource("1_ctrl")
+
+[node name="TopRow" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="RoleFilter" type="OptionButton" parent="TopRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="RefreshBtn" type="Button" parent="TopRow"]
+custom_minimum_size = Vector2(140, 38)
+layout_mode = 2
+text = "Refresh Pool"
+
+[node name="CandList" type="ItemList" parent="."]
+custom_minimum_size = Vector2(0, 210)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ActionRow" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="HireBtn" type="Button" parent="ActionRow"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Hire Selected Candidate"
+
+[node name="RejectBtn" type="Button" parent="ActionRow"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Reject Candidate"
+
+[node name="StatusLabel" type="Label" parent="."]
+layout_mode = 2
+text = "Workforce Capacity: 0 / 5"

@@ -1,0 +1,33 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/utilities/asset_wrapper.gd" id="1_wrap"]
+[ext_resource type="PackedScene" path="res://assets/characters/patients/hospital-patient-in-gown.glb" id="2_glb"]
+[ext_resource type="Script" path="res://scripts/interaction/interactable.gd" id="3_inter"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_col"]
+size = Vector3(0.55, 1.68, 0.45)
+
+[node name="HospitalPatientGown" type="Node3D"]
+script = ExtResource("1_wrap")
+asset_id = "hospital_patient_gown"
+display_name = "Hospital Patient in Gown (Static)"
+asset_category = "characters/patients"
+facility_stage = 2
+is_rigged_character = false
+target_height_m = 1.68
+align_bottom_to_floor = true
+auto_play_idle = false
+
+[node name="Model" parent="." instance=ExtResource("2_glb")]
+
+[node name="Interactable" type="StaticBody3D" parent="."]
+script = ExtResource("3_inter")
+display_name = "Hospital Patient in Gown (Static)"
+action_prompt = "Check"
+category = 9
+facility_stage_required = 2
+interaction_description = "Hospital Patient in Gown (Static) — Stage 2 asset (characters/patients)."
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interactable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.84, 0)
+shape = SubResource("BoxShape3D_col")

@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[node name="EquipmentStatusPanel" type="VBoxContainer"]
+theme_override_constants/separation = 6
+
+[node name="Header" type="Label" parent="."]
+layout_mode = 2
+text = "ROOM EQUIPMENT STATUS"
+
+[node name="Details" type="RichTextLabel" parent="."]
+custom_minimum_size = Vector2(0, 110)
+layout_mode = 2
+size_flags_vertical = 3
+bbcode_enabled = true
+text = "Inspecting room equipment readiness..."

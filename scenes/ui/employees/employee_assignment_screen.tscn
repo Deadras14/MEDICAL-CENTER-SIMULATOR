@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[node name="EmployeeAssignmentScreen" type="VBoxContainer"]
+theme_override_constants/separation = 8
+
+[node name="Header" type="Label" parent="."]
+layout_mode = 2
+text = "WORKSTATION ASSIGNMENTS"
+
+[node name="AssignText" type="RichTextLabel" parent="."]
+custom_minimum_size = Vector2(0, 240)
+layout_mode = 2
+size_flags_vertical = 3
+bbcode_enabled = true
+text = "Loading workstations..."

@@ -1,0 +1,63 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/interaction/door_interactable.gd" id="1_door"]
+[ext_resource type="Material" path="res://assets/materials/glass/clear_glass.tres" id="2_glass"]
+[ext_resource type="Material" path="res://assets/materials/metal/blue_metal_plate.tres" id="3_frame"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_frame_top"]
+size = Vector3(1.18, 0.12, 0.12)
+
+[sub_resource type="BoxMesh" id="BoxMesh_frame_side"]
+size = Vector3(0.08, 2.24, 0.12)
+
+[sub_resource type="BoxMesh" id="BoxMesh_panel"]
+size = Vector3(1.06, 2.16, 0.06)
+
+[sub_resource type="BoxMesh" id="BoxMesh_handle"]
+size = Vector3(0.04, 0.32, 0.12)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_panel"]
+size = Vector3(1.06, 2.16, 0.08)
+
+[node name="Door" type="Node3D"]
+
+[node name="FrameTop" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.56, 2.22, 0)
+mesh = SubResource("BoxMesh_frame_top")
+surface_material_override/0 = ExtResource("3_frame")
+
+[node name="FrameLeft" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.02, 1.12, 0)
+mesh = SubResource("BoxMesh_frame_side")
+surface_material_override/0 = ExtResource("3_frame")
+
+[node name="FrameRight" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.14, 1.12, 0)
+mesh = SubResource("BoxMesh_frame_side")
+surface_material_override/0 = ExtResource("3_frame")
+
+[node name="HingePivot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.02, 0, 0)
+
+[node name="DoorBody" type="StaticBody3D" parent="HingePivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.54, 1.08, 0)
+script = ExtResource("1_door")
+display_name = "Door"
+action_prompt = "Open"
+max_interaction_distance = 2.6
+opens_info_panel = false
+hinge_pivot_path = NodePath("..")
+open_angle_deg = 92.0
+
+[node name="DoorMesh" type="MeshInstance3D" parent="HingePivot/DoorBody"]
+mesh = SubResource("BoxMesh_panel")
+surface_material_override/0 = ExtResource("2_glass")
+
+[node name="Handle" type="MeshInstance3D" parent="HingePivot/DoorBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.42, -0.05, 0)
+mesh = SubResource("BoxMesh_handle")
+surface_material_override/0 = ExtResource("3_frame")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HingePivot/DoorBody"]
+shape = SubResource("BoxShape3D_panel")
+

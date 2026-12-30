@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/furniture/restroom/toilet.tscn" id="1_wc"]
+[ext_resource type="PackedScene" path="res://scenes/furniture/restroom/pedestal_basin.tscn" id="2_sink"]
+[ext_resource type="PackedScene" path="res://scenes/furniture/restroom/mirror_cabinet.tscn" id="3_mir"]
+[ext_resource type="PackedScene" path="res://scenes/equipment/medical/hand_sanitizer_stand.tscn" id="4_san"]
+
+[node name="Restroom" type="Node3D"]
+
+[node name="Toilet" parent="." instance=ExtResource("1_wc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0, 0, -2.5)
+
+[node name="PedestalBasin" parent="." instance=ExtResource("2_sink")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9, 0, -2.65)
+
+[node name="MirrorCabinet" parent="." instance=ExtResource("3_mir")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9, 1.35, -2.95)
+
+[node name="SanitizerStand" parent="." instance=ExtResource("4_san")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 0, 1.6)
+
+[node name="RoomSign" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.55, 3.15)
+text = "PUBLIC RESTROOM"
+font_size = 32
+modulate = Color(0.11, 0.45, 0.52, 1)

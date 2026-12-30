@@ -1,0 +1,59 @@
+{
+  "staff": [
+    {
+      "unique_id": "stf_001",
+      "display_name": "Dr. Elena Bautista",
+      "role": "PHYSICIAN",
+      "appearance_scene_path": "res://scenes/characters/staff/female_doctor.tscn",
+      "is_rigged": false,
+      "assigned_department": "General Consultation",
+      "work_schedule": "08:00 - 17:00",
+      "current_activity": "Consultation Room",
+      "employment_status": "ACTIVE"
+    },
+    {
+      "unique_id": "stf_002",
+      "display_name": "Nurse Paolo Cruz",
+      "role": "NURSE",
+      "appearance_scene_path": "res://scenes/characters/staff/male_nurse.tscn",
+      "is_rigged": false,
+      "assigned_department": "Triage & Treatment",
+      "work_schedule": "08:00 - 17:00",
+      "current_activity": "Patient Triage",
+      "employment_status": "ACTIVE"
+    },
+    {
+      "unique_id": "stf_003",
+      "display_name": "Nurse Angelica Dizon",
+      "role": "NURSE",
+      "appearance_scene_path": "res://scenes/characters/staff/nurse_white_uniform.tscn",
+      "is_rigged": false,
+      "assigned_department": "Reception & Registration",
+      "work_schedule": "08:00 - 17:00",
+      "current_activity": "Front Desk",
+      "employment_status": "ACTIVE"
+    },
+    {
+      "unique_id": "stf_004",
+      "display_name": "Dr. Miguel Soriano, DMD",
+      "role": "DENTIST",
+      "appearance_scene_path": "res://scenes/characters/staff/dentist.tscn",
+      "is_rigged": false,
+      "assigned_department": "Dental Care",
+      "work_schedule": "09:00 - 16:00",
+      "current_activity": "Dental Room",
+      "employment_status": "ACTIVE"
+    },
+    {
+      "unique_id": "stf_005",
+      "display_name": "RPh. Liza Mercado",
+      "role": "PHARMACIST",
+      "appearance_scene_path": "res://scenes/characters/staff/pharmacist.tscn",
+      "is_rigged": false,
+      "assigned_department": "Pharmacy",
+      "work_schedule": "08:00 - 17:00",
+      "current_activity": "Dispensing Counter",
+      "employment_status": "ACTIVE"
+    }
+  ]
+}

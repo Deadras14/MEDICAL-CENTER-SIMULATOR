@@ -1,0 +1,19 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/materials/facade/facade001/Facade001_2K-JPG_Color.jpg" id="1_diff"]
+[ext_resource type="Texture2D" path="res://assets/materials/facade/facade001/Facade001_2K-JPG_NormalGL.jpg" id="2_nor"]
+[ext_resource type="Texture2D" path="res://assets/materials/facade/facade001/Facade001_2K-JPG_Roughness.jpg" id="3_rough"]
+[ext_resource type="Texture2D" path="res://assets/materials/facade/facade001/Facade001_2K-JPG_Metalness.jpg" id="4_metal"]
+
+[resource]
+resource_name = "Facade001"
+albedo_texture = ExtResource("1_diff")
+metallic = 0.35
+metallic_texture = ExtResource("4_metal")
+roughness = 0.6
+roughness_texture = ExtResource("3_rough")
+normal_enabled = true
+normal_scale = 0.5
+normal_texture = ExtResource("2_nor")
+uv1_scale = Vector3(0.35, 0.35, 0.35)
+uv1_triplanar = true

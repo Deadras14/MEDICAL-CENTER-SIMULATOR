@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/utilities/asset_wrapper.gd" id="1_wrap"]
+[ext_resource type="PackedScene" path="res://assets/buildings/community_hospital/six_bed_ward_source.glb" id="2_glb"]
+
+[node name="SixBedWard" type="Node3D"]
+script = ExtResource("1_wrap")
+asset_id = "six_bed_ward"
+display_name = "Six-Bed Inpatient Ward"
+asset_category = "rooms"
+facility_stage = 4
+is_rigged_character = false
+target_height_m = 0.0
+align_bottom_to_floor = true
+auto_play_idle = false
+
+[node name="Model" parent="." instance=ExtResource("2_glb")]

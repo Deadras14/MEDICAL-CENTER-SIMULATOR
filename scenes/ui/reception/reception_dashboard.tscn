@@ -1,0 +1,99 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/reception/reception_dashboard.gd" id="1_ctrl"]
+[ext_resource type="Theme" path="res://ui/medical_ui_theme.tres" id="2_theme"]
+[ext_resource type="PackedScene" path="res://scenes/ui/reception/patient_registration_screen.tscn" id="3_reg"]
+[ext_resource type="PackedScene" path="res://scenes/ui/reception/patient_directory.tscn" id="4_dir"]
+[ext_resource type="PackedScene" path="res://scenes/ui/reception/appointment_scheduler.tscn" id="5_apt"]
+[ext_resource type="PackedScene" path="res://scenes/ui/reception/queue_management_screen.tscn" id="6_que"]
+
+[node name="ReceptionDashboard" type="Control"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_ctrl")
+
+[node name="Dimmer" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.05, 0.1, 0.14, 0.48)
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Card" type="PanelContainer" parent="Center"]
+custom_minimum_size = Vector2(780, 510)
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="Center/Card"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="HeaderRow" type="HBoxContainer" parent="Center/Card/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="Center/Card/VBox/HeaderRow"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "RHU RECEPTION MANAGEMENT"
+
+[node name="TimeLabel" type="Label" parent="Center/Card/VBox/HeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Day 1 (Mon) — 08:00 AM"
+horizontal_alignment = 1
+
+[node name="StatusBadge" type="Label" parent="Center/Card/VBox/HeaderRow"]
+layout_mode = 2
+text = "[ CLINIC OPEN ]"
+
+[node name="CloseBtn" type="Button" parent="Center/Card/VBox/HeaderRow"]
+custom_minimum_size = Vector2(96, 38)
+layout_mode = 2
+text = "Close"
+
+[node name="Tabs" type="TabContainer" parent="Center/Card/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Overview" type="VBoxContainer" parent="Center/Card/VBox/Tabs"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="StatsText" type="RichTextLabel" parent="Center/Card/VBox/Tabs/Overview"]
+layout_mode = 2
+size_flags_vertical = 3
+bbcode_enabled = true
+text = "Loading daily reception statistics..."
+
+[node name="SaveRecordsBtn" type="Button" parent="Center/Card/VBox/Tabs/Overview"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+text = "Save All Reception Records Offline"
+
+[node name="Register" parent="Center/Card/VBox/Tabs" instance=ExtResource("3_reg")]
+visible = false
+layout_mode = 2
+
+[node name="Directory" parent="Center/Card/VBox/Tabs" instance=ExtResource("4_dir")]
+visible = false
+layout_mode = 2
+
+[node name="Appointments" parent="Center/Card/VBox/Tabs" instance=ExtResource("5_apt")]
+visible = false
+layout_mode = 2
+
+[node name="Queue" parent="Center/Card/VBox/Tabs" instance=ExtResource("6_que")]
+visible = false
+layout_mode = 2

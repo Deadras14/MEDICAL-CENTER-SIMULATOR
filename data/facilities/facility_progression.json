@@ -1,0 +1,89 @@
+{
+  "stages": [
+    {
+      "stage": 1,
+      "id": "small_rhu",
+      "name": "Small Rural Health Unit",
+      "description": "Modest Filipino community health center with reception, waiting area, triage, consultation, basic treatment, dental, pharmacy, staff office, and public restroom.",
+      "starting_budget_php": 150000,
+      "rooms": [
+        "reception_room",
+        "waiting_room",
+        "triage_area",
+        "consultation_room",
+        "treatment_room",
+        "dental_room",
+        "pharmacy_room",
+        "staff_room",
+        "restroom"
+      ],
+      "unlocked_equipment": [
+        "dental_chair",
+        "examination_table",
+        "hospital_bed",
+        "ecg_machine",
+        "wheelchair",
+        "blood_pressure_monitor",
+        "sphygmomanometer",
+        "digital_thermometer",
+        "infrared_thermometer",
+        "pulse_oximeter",
+        "sanitizer_stand",
+        "privacy_screen",
+        "biohazard_bin",
+        "bedside_cabinet",
+        "dental_instruments"
+      ]
+    },
+    {
+      "stage": 2,
+      "id": "expanded_rhu",
+      "name": "Expanded Rural Health Unit",
+      "description": "Upgraded community health unit adding a diagnostic laboratory, ultrasound imaging, dental X-ray, and expanded pharmacy.",
+      "unlocked_equipment": [
+        "ultrasound_machine",
+        "patient_monitor",
+        "dental_xray",
+        "microscope",
+        "centrifuge",
+        "analytical_balance",
+        "test_tube_rack",
+        "lab_bench",
+        "lab_fridge",
+        "pharmacy_island_gondola",
+        "reception_desk_v2"
+      ]
+    },
+    {
+      "stage": 3,
+      "id": "private_clinic",
+      "name": "Private Medical Clinic",
+      "description": "Modern private outpatient clinic with radiology X-ray, stretcher bay, and expanded multi-room consultations.",
+      "unlocked_equipment": [
+        "xray_machine",
+        "stretcher",
+        "medical_clinic_exterior"
+      ]
+    },
+    {
+      "stage": 4,
+      "id": "community_hospital",
+      "name": "Community Hospital",
+      "description": "Inpatient facility featuring the 6-bed hospital ward, emergency response paramedics, and surgical team.",
+      "unlocked_equipment": [
+        "six_bed_ward",
+        "female_surgeon",
+        "female_paramedic"
+      ]
+    },
+    {
+      "stage": 5,
+      "id": "modern_hospital",
+      "name": "Modern Multi-Specialty Hospital",
+      "description": "Full multi-specialty medical center equipped with CT scanner imaging and advanced diagnostics.",
+      "unlocked_equipment": [
+        "ct_scanner"
+      ]
+    }
+  ]
+}

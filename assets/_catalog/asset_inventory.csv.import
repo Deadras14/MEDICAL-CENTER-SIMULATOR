@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://d1pm75ohxwb78"
+
+[deps]
+
+files=["res://assets/_catalog/asset_inventory.imported.translation", "res://assets/_catalog/asset_inventory.asset.translation", "res://assets/_catalog/asset_inventory.format.translation", "res://assets/_catalog/asset_inventory.file.translation", "res://assets/_catalog/asset_inventory.mesh.translation", "res://assets/_catalog/asset_inventory.node.translation", "res://assets/_catalog/asset_inventory.material.translation", "res://assets/_catalog/asset_inventory.has.translation", "res://assets/_catalog/asset_inventory.has.translation", "res://assets/_catalog/asset_inventory.animation.translation", "res://assets/_catalog/asset_inventory.texture.translation", "res://assets/_catalog/asset_inventory.intended.translation", "res://assets/_catalog/asset_inventory.facility.translation", "res://assets/_catalog/asset_inventory.import.translation", "res://assets/_catalog/asset_inventory.validation.translation", "res://assets/_catalog/asset_inventory.runtime.translation"]
+
+source_file="res://assets/_catalog/asset_inventory.csv"
+dest_files=["res://assets/_catalog/asset_inventory.imported.translation", "res://assets/_catalog/asset_inventory.asset.translation", "res://assets/_catalog/asset_inventory.format.translation", "res://assets/_catalog/asset_inventory.file.translation", "res://assets/_catalog/asset_inventory.mesh.translation", "res://assets/_catalog/asset_inventory.node.translation", "res://assets/_catalog/asset_inventory.material.translation", "res://assets/_catalog/asset_inventory.has.translation", "res://assets/_catalog/asset_inventory.has.translation", "res://assets/_catalog/asset_inventory.animation.translation", "res://assets/_catalog/asset_inventory.texture.translation", "res://assets/_catalog/asset_inventory.intended.translation", "res://assets/_catalog/asset_inventory.facility.translation", "res://assets/_catalog/asset_inventory.import.translation", "res://assets/_catalog/asset_inventory.validation.translation", "res://assets/_catalog/asset_inventory.runtime.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

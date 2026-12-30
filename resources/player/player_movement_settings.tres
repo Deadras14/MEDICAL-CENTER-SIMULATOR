@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="PlayerMovementSettings" format=3]
+
+[ext_resource type="Script" path="res://resources/player/player_movement_settings.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+walk_speed = 3.5
+fast_walk_speed = 5.0
+acceleration = 12.0
+deceleration = 15.0
+rotation_speed = 10.0
+movement_sensitivity = 1.0
+max_slope_deg = 40.0
+

@@ -1,0 +1,97 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/employees/employee_management_screen.gd" id="1_ctrl"]
+[ext_resource type="Theme" path="res://ui/medical_ui_theme.tres" id="2_theme"]
+[ext_resource type="PackedScene" path="res://scenes/ui/employees/recruitment_screen.tscn" id="3_rec"]
+[ext_resource type="PackedScene" path="res://scenes/ui/employees/employee_profile_screen.tscn" id="4_prof"]
+[ext_resource type="PackedScene" path="res://scenes/ui/employees/employee_schedule_screen.tscn" id="5_sch"]
+[ext_resource type="PackedScene" path="res://scenes/ui/employees/department_staffing_screen.tscn" id="6_dept"]
+[ext_resource type="PackedScene" path="res://scenes/ui/employees/employee_assignment_screen.tscn" id="7_ws"]
+[ext_resource type="PackedScene" path="res://scenes/ui/employees/payroll_screen.tscn" id="8_pay"]
+
+[node name="EmployeeManagementScreen" type="Control"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("2_theme")
+script = ExtResource("1_ctrl")
+
+[node name="Dimmer" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.05, 0.1, 0.14, 0.48)
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Card" type="PanelContainer" parent="Center"]
+custom_minimum_size = Vector2(800, 520)
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="Center/Card"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="HeaderRow" type="HBoxContainer" parent="Center/Card/VBox"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Center/Card/VBox/HeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 20
+text = "STAFF & WORKFORCE MANAGEMENT"
+
+[node name="CloseBtn" type="Button" parent="Center/Card/VBox/HeaderRow"]
+custom_minimum_size = Vector2(96, 38)
+layout_mode = 2
+text = "Close"
+
+[node name="Tabs" type="TabContainer" parent="Center/Card/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Overview" type="VBoxContainer" parent="Center/Card/VBox/Tabs"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="OverviewText" type="RichTextLabel" parent="Center/Card/VBox/Tabs/Overview"]
+layout_mode = 2
+size_flags_vertical = 3
+bbcode_enabled = true
+text = "Loading workforce overview..."
+
+[node name="SaveStaffBtn" type="Button" parent="Center/Card/VBox/Tabs/Overview"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+text = "Save All Employee Records Offline"
+
+[node name="Recruitment" parent="Center/Card/VBox/Tabs" instance=ExtResource("3_rec")]
+visible = false
+layout_mode = 2
+
+[node name="Directory" parent="Center/Card/VBox/Tabs" instance=ExtResource("4_prof")]
+visible = false
+layout_mode = 2
+
+[node name="Schedules" parent="Center/Card/VBox/Tabs" instance=ExtResource("5_sch")]
+visible = false
+layout_mode = 2
+
+[node name="DepartmentStaffing" parent="Center/Card/VBox/Tabs" instance=ExtResource("6_dept")]
+visible = false
+layout_mode = 2
+
+[node name="Workstations" parent="Center/Card/VBox/Tabs" instance=ExtResource("7_ws")]
+visible = false
+layout_mode = 2
+
+[node name="Payroll" parent="Center/Card/VBox/Tabs" instance=ExtResource("8_pay")]
+visible = false
+layout_mode = 2

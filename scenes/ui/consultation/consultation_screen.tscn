@@ -1,0 +1,93 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/consultation/consultation_screen.gd" id="1_ctrl"]
+[ext_resource type="Theme" path="res://ui/medical_ui_theme.tres" id="2_theme"]
+[ext_resource type="PackedScene" path="res://scenes/ui/consultation/room_preparation_panel.tscn" id="3_prep"]
+[ext_resource type="PackedScene" path="res://scenes/ui/consultation/consultation_dialogue_panel.tscn" id="4_dlg"]
+[ext_resource type="PackedScene" path="res://scenes/ui/consultation/consultation_outcome_panel.tscn" id="5_out"]
+[ext_resource type="PackedScene" path="res://scenes/ui/consultation/equipment_status_panel.tscn" id="6_eq"]
+[ext_resource type="PackedScene" path="res://scenes/ui/consultation/encounter_summary_panel.tscn" id="7_sum"]
+
+[node name="ConsultationScreen" type="Control"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("2_theme")
+script = ExtResource("1_ctrl")
+
+[node name="Dimmer" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.05, 0.1, 0.14, 0.45)
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Card" type="PanelContainer" parent="Center"]
+custom_minimum_size = Vector2(720, 480)
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="Center/Card"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="HeaderRow" type="HBoxContainer" parent="Center/Card/VBox"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Center/Card/VBox/HeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 20
+text = "General Consultation Room 01"
+
+[node name="CloseBtn" type="Button" parent="Center/Card/VBox/HeaderRow"]
+custom_minimum_size = Vector2(96, 38)
+layout_mode = 2
+text = "Close"
+
+[node name="InfoLabel" type="Label" parent="Center/Card/VBox"]
+layout_mode = 2
+text = "Room State: AVAILABLE"
+
+[node name="Tabs" type="TabContainer" parent="Center/Card/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Preparation" parent="Center/Card/VBox/Tabs" instance=ExtResource("3_prep")]
+layout_mode = 2
+
+[node name="Dialogue" parent="Center/Card/VBox/Tabs" instance=ExtResource("4_dlg")]
+visible = false
+layout_mode = 2
+
+[node name="Outcome" parent="Center/Card/VBox/Tabs" instance=ExtResource("5_out")]
+visible = false
+layout_mode = 2
+
+[node name="Equipment" parent="Center/Card/VBox/Tabs" instance=ExtResource("6_eq")]
+visible = false
+layout_mode = 2
+
+[node name="Summary" parent="Center/Card/VBox/Tabs" instance=ExtResource("7_sum")]
+visible = false
+layout_mode = 2
+
+[node name="FooterRow" type="HBoxContainer" parent="Center/Card/VBox"]
+layout_mode = 2
+
+[node name="PrimaryActionBtn" type="Button" parent="Center/Card/VBox/FooterRow"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Start Consultation"
+
+[node name="StatusLabel" type="Label" parent="Center/Card/VBox"]
+layout_mode = 2
+text = "Prepare room and start fictional consultation."

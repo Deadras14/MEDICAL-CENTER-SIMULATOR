@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/utilities/asset_wrapper.gd" id="1_wrap"]
+[ext_resource type="PackedScene" path="res://assets/environment/street_furniture/modern-led-street-light.glb" id="2_glb"]
+
+[node name="StreetLight" type="Node3D"]
+script = ExtResource("1_wrap")
+asset_id = "street_light"
+display_name = "Modern LED Street Light"
+asset_category = "environment/street_furniture"
+facility_stage = 1
+is_rigged_character = false
+target_height_m = 5.2
+align_bottom_to_floor = true
+auto_play_idle = false
+
+[node name="Model" parent="." instance=ExtResource("2_glb")]

@@ -1,0 +1,37 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/consultation/room_preparation_panel.gd" id="1_ctrl"]
+
+[node name="RoomPreparationPanel" type="VBoxContainer"]
+theme_override_constants/separation = 8
+script = ExtResource("1_ctrl")
+
+[node name="Header" type="Label" parent="."]
+layout_mode = 2
+text = "ROOM PREPARATION CHECKLIST"
+
+[node name="StatusLabel" type="Label" parent="."]
+layout_mode = 2
+text = "Room Status: CLEAN"
+
+[node name="EquipLabel" type="Label" parent="."]
+layout_mode = 2
+text = "Required Equipment: PRESENT"
+
+[node name="ChairCheck" type="CheckButton" parent="."]
+layout_mode = 2
+text = "Patient chair is positioned and ready"
+
+[node name="StationCheck" type="CheckButton" parent="."]
+layout_mode = 2
+text = "Examination table / workstation is ready"
+
+[node name="CleanCheck" type="CheckButton" parent="."]
+layout_mode = 2
+button_pressed = true
+text = "Room cleanliness is acceptable"
+
+[node name="CompleteAllBtn" type="Button" parent="."]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+text = "Confirm Room Ready"

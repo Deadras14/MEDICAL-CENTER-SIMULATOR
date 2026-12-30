@@ -1,0 +1,77 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/interaction/interaction_panel.gd" id="1_ctrl"]
+[ext_resource type="Theme" path="res://ui/medical_ui_theme.tres" id="2_theme"]
+
+[node name="InteractionPanel" type="Control"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_ctrl")
+
+[node name="Dimmer" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.05, 0.1, 0.14, 0.42)
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Card" type="PanelContainer" parent="Center"]
+custom_minimum_size = Vector2(460, 290)
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="Center/Card"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="TitleLabel" type="Label" parent="Center/Card/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Medical Equipment"
+
+[node name="CategoryLabel" type="Label" parent="Center/Card/VBox"]
+layout_mode = 2
+text = "Category: Medical Equipment"
+
+[node name="AvailabilityLabel" type="Label" parent="Center/Card/VBox"]
+layout_mode = 2
+text = "Status: Operational — Stage 1 RHU"
+
+[node name="Sep" type="HSeparator" parent="Center/Card/VBox"]
+layout_mode = 2
+
+[node name="DescriptionLabel" type="RichTextLabel" parent="Center/Card/VBox"]
+custom_minimum_size = Vector2(0, 110)
+layout_mode = 2
+size_flags_vertical = 3
+bbcode_enabled = true
+text = "Information details."
+
+[node name="ButtonRow" type="HBoxContainer" parent="Center/Card/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="ActionBtn" type="Button" parent="Center/Card/VBox/ButtonRow"]
+visible = false
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Use"
+
+[node name="CloseBtn" type="Button" parent="Center/Card/VBox/ButtonRow"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Close"
+

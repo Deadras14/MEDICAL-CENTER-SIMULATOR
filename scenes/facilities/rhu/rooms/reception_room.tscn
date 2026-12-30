@@ -1,0 +1,34 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/furniture/reception/reception_desk.tscn" id="1_desk"]
+[ext_resource type="PackedScene" path="res://scenes/furniture/staff_room/office_chair.tscn" id="2_chair"]
+[ext_resource type="PackedScene" path="res://scenes/furniture/staff_room/filing_cabinet.tscn" id="3_cab"]
+[ext_resource type="PackedScene" path="res://scenes/equipment/medical/hand_sanitizer_stand.tscn" id="4_san"]
+[ext_resource type="PackedScene" path="res://scenes/environment/potted_monstera.tscn" id="5_plant"]
+[ext_resource type="PackedScene" path="res://scenes/characters/staff/nurse_white_uniform.tscn" id="6_nurse"]
+
+[node name="ReceptionRoom" type="Node3D"]
+
+[node name="ReceptionDesk" parent="." instance=ExtResource("1_desk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.4)
+
+[node name="ReceptionChair" parent="." instance=ExtResource("2_chair")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.45)
+
+[node name="RecordsCabinet" parent="." instance=ExtResource("3_cab")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, -2.0)
+
+[node name="SanitizerStand" parent="." instance=ExtResource("4_san")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 0, 1.0)
+
+[node name="PottedMonstera" parent="." instance=ExtResource("5_plant")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8, 0, 1.5)
+
+[node name="ReceptionNurse" parent="." instance=ExtResource("6_nurse")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 0, -1.3)
+
+[node name="RoomSign" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.45, -2.6)
+text = "RECEPTION & REGISTRATION"
+font_size = 42
+modulate = Color(0.11, 0.45, 0.52, 1)

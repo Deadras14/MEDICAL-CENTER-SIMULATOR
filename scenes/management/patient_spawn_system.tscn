@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/management/patient_spawn_manager.gd" id="1_mgr"]
+[ext_resource type="Resource" path="res://resources/patients/patient_spawn_settings.tres" id="2_set"]
+
+[node name="PatientSpawnSystem" type="Node3D"]
+script = ExtResource("1_mgr")
+settings = ExtResource("2_set")
+
+[node name="PatientSpawnPoints" type="Node3D" parent="."]
+
+[node name="MainEntranceSpawn" type="Marker3D" parent="PatientSpawnPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0, 0.05, 14.8)
+
+[node name="ExteriorWalkwaySpawn" type="Marker3D" parent="PatientSpawnPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0.05, 15.2)
+
+[node name="OptionalSideEntranceSpawn" type="Marker3D" parent="PatientSpawnPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0.05, 15.2)
+
+[node name="ExitWaypoint" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0, 0.05, 17.5)
+
+[node name="ConsultationWaitingSlot" type="Marker3D" parent="."]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -10.0, 0.05, -0.6)
+
+[node name="ActivePatients" type="Node3D" parent="."]

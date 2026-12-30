@@ -1,0 +1,37 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/characters/staff/staff_character_base.gd" id="1_base"]
+[ext_resource type="Script" path="res://scripts/characters/staff/staff_state_machine.gd" id="2_fsm"]
+[ext_resource type="Script" path="res://scripts/characters/staff/staff_navigation.gd" id="3_nav"]
+[ext_resource type="Script" path="res://scripts/characters/staff/staff_animation_controller.gd" id="4_anim"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_staff"]
+radius = 0.32
+height = 1.7
+
+[node name="StaffCharacterBase" type="CharacterBody3D"]
+collision_layer = 8
+collision_mask = 1
+script = ExtResource("1_base")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
+shape = SubResource("CapsuleShape3D_staff")
+
+[node name="VisualRoot" type="Node3D" parent="."]
+
+[node name="CharacterModel" type="Node3D" parent="VisualRoot"]
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
+radius = 0.36
+height = 1.72
+target_desired_distance = 0.5
+
+[node name="StateMachine" type="Node" parent="."]
+script = ExtResource("2_fsm")
+
+[node name="StaffNavigation" type="Node" parent="."]
+script = ExtResource("3_nav")
+
+[node name="AnimationController" type="Node" parent="."]
+script = ExtResource("4_anim")

@@ -1,0 +1,13 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+# OS metadata
+.DS_Store
+Thumbs.db
+
+# Raw source archives & unoptimized source dumps (contains >100 MB ZIPs blocked by GitHub;
+# all extracted runtime 3D models, materials, textures, audio, and catalogs are tracked)
+assets/_source_archives/
+assets/_source_imports/
+incoming_assets/

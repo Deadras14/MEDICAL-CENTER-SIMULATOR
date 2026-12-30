@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/equipment/dental/dental_chair.tscn" id="1_chair"]
+[ext_resource type="PackedScene" path="res://scenes/equipment/medical/bedside_cabinet.tscn" id="2_cab"]
+[ext_resource type="PackedScene" path="res://scenes/equipment/medical/biohazard_bin.tscn" id="3_bin"]
+[ext_resource type="PackedScene" path="res://scenes/characters/staff/dentist.tscn" id="4_dentist"]
+
+[node name="DentalRoom" type="Node3D"]
+
+[node name="DentalChair" parent="." instance=ExtResource("1_chair")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.6)
+
+[node name="InstrumentCabinet" parent="." instance=ExtResource("2_cab")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.35, 0, -2.0)
+
+[node name="BiohazardBin" parent="." instance=ExtResource("3_bin")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, 0, -2.0)
+
+[node name="Dentist" parent="." instance=ExtResource("4_dentist")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0, 0, -0.5)
+
+[node name="RoomSign" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.55, 3.15)
+text = "DENTAL ROOM"
+font_size = 34
+modulate = Color(0.11, 0.45, 0.52, 1)

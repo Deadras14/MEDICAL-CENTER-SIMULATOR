@@ -1,0 +1,36 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/utilities/asset_wrapper.gd" id="1_wrap"]
+[ext_resource type="PackedScene" path="res://assets/medical_equipment/hospital/adjustable-hospital-bed.glb" id="2_glb"]
+[ext_resource type="Script" path="res://scripts/interaction/equipment_interactable.gd" id="3_eq"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_col"]
+size = Vector3(1.0, 1.05, 2.1)
+
+[node name="HospitalBed" type="Node3D"]
+script = ExtResource("1_wrap")
+asset_id = "hospital_bed"
+display_name = "Adjustable Hospital Bed"
+asset_category = "medical_equipment/hospital"
+facility_stage = 1
+target_height_m = 1.05
+align_bottom_to_floor = true
+
+[node name="Model" parent="." instance=ExtResource("2_glb")]
+
+[node name="Interactable" type="StaticBody3D" parent="."]
+script = ExtResource("3_eq")
+interaction_id = "rhu_hospital_bed"
+display_name = "Hospital Bed"
+action_prompt = "Inspect"
+max_interaction_distance = 2.6
+category = 5
+equipment_department = "Treatment & Observation"
+supports_seat_action = true
+seat_offset = Vector3(0, 0.68, 0.0)
+stand_offset = Vector3(1.05, 0.05, 0.0)
+unlock_stage_label = "Stage 1 — Small Rural Health Unit"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interactable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.525, 0)
+shape = SubResource("BoxShape3D_col")

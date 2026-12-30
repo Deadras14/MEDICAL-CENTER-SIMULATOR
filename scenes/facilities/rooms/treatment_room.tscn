@@ -1,0 +1,46 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/equipment/medical/hospital_bed.tscn" id="1_bed"]
+[ext_resource type="PackedScene" path="res://scenes/equipment/diagnostic/ecg_machine.tscn" id="2_ecg"]
+[ext_resource type="PackedScene" path="res://scenes/equipment/medical/privacy_screen.tscn" id="3_scr"]
+[ext_resource type="PackedScene" path="res://scenes/equipment/medical/bedside_cabinet.tscn" id="4_cab"]
+[ext_resource type="PackedScene" path="res://scenes/equipment/medical/biohazard_bin.tscn" id="5_bin"]
+[ext_resource type="Script" path="res://scripts/interaction/consultation_station_interactable.gd" id="6_st"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_st"]
+size = Vector3(1.2, 1.4, 0.9)
+
+[node name="TreatmentRoomModule" type="Node3D"]
+
+[node name="TreatmentBed" parent="." instance=ExtResource("1_bed")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7, 0, -1.2)
+
+[node name="ECGMachine" parent="." instance=ExtResource("2_ecg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0, 0, -1.5)
+
+[node name="PrivacyScreen" parent="." instance=ExtResource("3_scr")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0.35, 0, -0.3)
+
+[node name="BedsideCabinet" parent="." instance=ExtResource("4_cab")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.45, 0, -2.0)
+
+[node name="BiohazardBin" parent="." instance=ExtResource("5_bin")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3, 0, 1.4)
+
+[node name="TreatmentStation" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9, 0.7, 0.7)
+script = ExtResource("6_st")
+room_id = "treatment_room_01"
+is_treatment_station = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TreatmentStation"]
+shape = SubResource("BoxShape3D_st")
+
+[node name="PatientEntranceMarker" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 2.2)
+
+[node name="PatientSeatMarker" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 0.05, 0.6)
+
+[node name="PatientExitMarker" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 2.6)

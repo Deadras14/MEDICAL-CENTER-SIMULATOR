@@ -1,0 +1,177 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/hud_controller.gd" id="1_ctrl"]
+[ext_resource type="Theme" path="res://ui/medical_ui_theme.tres" id="2_theme"]
+[ext_resource type="PackedScene" path="res://scenes/ui/mobile/mobile_controls.tscn" id="3_mob"]
+[ext_resource type="PackedScene" path="res://scenes/ui/interaction/interaction_prompt.tscn" id="4_prompt"]
+[ext_resource type="PackedScene" path="res://scenes/ui/interaction/interaction_panel.tscn" id="5_panel"]
+[ext_resource type="PackedScene" path="res://scenes/ui/patient/patient_queue_display.tscn" id="6_qdisp"]
+[ext_resource type="PackedScene" path="res://scenes/development/patient_ai_debugger.tscn" id="7_dbg"]
+[ext_resource type="PackedScene" path="res://scenes/ui/reception/reception_dashboard.tscn" id="8_rdash"]
+[ext_resource type="PackedScene" path="res://scenes/development/reception_debugger.tscn" id="9_rdbg"]
+[ext_resource type="PackedScene" path="res://scenes/ui/consultation/consultation_screen.tscn" id="10_cscr"]
+[ext_resource type="PackedScene" path="res://scenes/ui/treatment/treatment_screen.tscn" id="11_tscr"]
+[ext_resource type="PackedScene" path="res://scenes/development/consultation_debugger.tscn" id="12_cdbg"]
+[ext_resource type="PackedScene" path="res://scenes/ui/employees/employee_management_screen.tscn" id="13_escr"]
+[ext_resource type="PackedScene" path="res://scenes/development/staff_ai_debugger.tscn" id="14_sdbg"]
+
+[node name="HUD" type="CanvasLayer"]
+script = ExtResource("1_ctrl")
+
+[node name="MobileControls" parent="." instance=ExtResource("3_mob")]
+
+[node name="TopBar" type="PanelContainer" parent="."]
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = 66.0
+theme = ExtResource("2_theme")
+
+[node name="HBox" type="HBoxContainer" parent="TopBar"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="FacilityLabel" type="Label" parent="TopBar/HBox"]
+layout_mode = 2
+text = "Barangay San Isidro Rural Health Unit"
+
+[node name="StageLabel" type="Label" parent="TopBar/HBox"]
+layout_mode = 2
+text = "Stage 1: Small Rural Health Unit | Day 1"
+
+[node name="BudgetLabel" type="Label" parent="TopBar/HBox"]
+layout_mode = 2
+text = "Budget: PHP 150000"
+
+[node name="Spacer" type="Control" parent="TopBar/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="CameraBtn" type="Button" parent="TopBar/HBox"]
+layout_mode = 2
+text = "Camera [V]"
+
+[node name="StaffBtn" type="Button" parent="TopBar/HBox"]
+layout_mode = 2
+text = "Staff"
+
+[node name="SaveBtn" type="Button" parent="TopBar/HBox"]
+layout_mode = 2
+text = "Save"
+
+[node name="MenuBtn" type="Button" parent="TopBar/HBox"]
+layout_mode = 2
+text = "Menu"
+
+[node name="InteractionPrompt" parent="." instance=ExtResource("4_prompt")]
+
+[node name="ToastPanel" type="PanelContainer" parent="."]
+visible = false
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -260.0
+offset_top = 78.0
+offset_right = 260.0
+offset_bottom = 128.0
+theme = ExtResource("2_theme")
+
+[node name="ToastLabel" type="Label" parent="ToastPanel"]
+layout_mode = 2
+text = "Status message"
+horizontal_alignment = 1
+
+[node name="InteractionPanel" parent="." instance=ExtResource("5_panel")]
+
+[node name="PatientQueueDisplay" parent="." instance=ExtResource("6_qdisp")]
+
+[node name="PatientAIDebugger" parent="." instance=ExtResource("7_dbg")]
+
+[node name="ReceptionDashboard" parent="." instance=ExtResource("8_rdash")]
+
+[node name="ReceptionDebugger" parent="." instance=ExtResource("9_rdbg")]
+
+[node name="ConsultationScreen" parent="." instance=ExtResource("10_cscr")]
+
+[node name="TreatmentScreen" parent="." instance=ExtResource("11_tscr")]
+
+[node name="ConsultationDebugger" parent="." instance=ExtResource("12_cdbg")]
+
+[node name="EmployeeManagementScreen" parent="." instance=ExtResource("13_escr")]
+
+[node name="StaffAIDebugger" parent="." instance=ExtResource("14_sdbg")]
+
+[node name="ControlsModal" type="PanelContainer" parent="."]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -230.0
+offset_top = -200.0
+offset_right = 230.0
+offset_bottom = 200.0
+theme = ExtResource("2_theme")
+
+[node name="VBox" type="VBoxContainer" parent="ControlsModal"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Header" type="Label" parent="ControlsModal/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Camera & Control Accessibility"
+
+[node name="SensLbl" type="Label" parent="ControlsModal/VBox"]
+layout_mode = 2
+text = "Camera Sensitivity:"
+
+[node name="SensSlider" type="HSlider" parent="ControlsModal/VBox"]
+layout_mode = 2
+min_value = 0.001
+max_value = 0.01
+step = 0.0005
+value = 0.0035
+
+[node name="SmoothLbl" type="Label" parent="ControlsModal/VBox"]
+layout_mode = 2
+text = "Camera Smoothing:"
+
+[node name="SmoothSlider" type="HSlider" parent="ControlsModal/VBox"]
+layout_mode = 2
+min_value = 4.0
+max_value = 24.0
+step = 1.0
+value = 12.0
+
+[node name="JoyLbl" type="Label" parent="ControlsModal/VBox"]
+layout_mode = 2
+text = "Mobile Joystick Size:"
+
+[node name="JoySlider" type="HSlider" parent="ControlsModal/VBox"]
+layout_mode = 2
+min_value = 0.75
+max_value = 1.4
+step = 0.05
+value = 1.0
+
+[node name="InvertCheck" type="CheckButton" parent="ControlsModal/VBox"]
+layout_mode = 2
+text = "Invert Vertical Camera"
+
+[node name="LeftHandCheck" type="CheckButton" parent="ControlsModal/VBox"]
+layout_mode = 2
+text = "Left-Handed Mobile Layout"
+
+[node name="MobileVisCheck" type="CheckButton" parent="ControlsModal/VBox"]
+layout_mode = 2
+button_pressed = true
+text = "Show Mobile Touch Overlay"
+
+[node name="CloseBtn" type="Button" parent="ControlsModal/VBox"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+text = "Save & Close"

@@ -1,0 +1,90 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/reception/patient_registration_screen.gd" id="1_ctrl"]
+
+[node name="PatientRegistrationScreen" type="VBoxContainer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/separation = 10
+script = ExtResource("1_ctrl")
+
+[node name="ArrivedRow" type="HBoxContainer" parent="."]
+layout_mode = 2
+
+[node name="Lbl" type="Label" parent="ArrivedRow"]
+layout_mode = 2
+text = "Arrived Patient:"
+
+[node name="ArrivedOption" type="OptionButton" parent="ArrivedRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="FormGrid" type="GridContainer" parent="."]
+layout_mode = 2
+columns = 2
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 8
+
+[node name="NameLbl" type="Label" parent="FormGrid"]
+layout_mode = 2
+text = "Display Name *:"
+
+[node name="NameInput" type="LineEdit" parent="FormGrid"]
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "e.g. Mateo Santos"
+
+[node name="PrefLbl" type="Label" parent="FormGrid"]
+layout_mode = 2
+text = "Preferred Name:"
+
+[node name="PrefInput" type="LineEdit" parent="FormGrid"]
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "Optional"
+
+[node name="AgeLbl" type="Label" parent="FormGrid"]
+layout_mode = 2
+text = "Age Category *:"
+
+[node name="AgeOption" type="OptionButton" parent="FormGrid"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="SvcLbl" type="Label" parent="FormGrid"]
+layout_mode = 2
+text = "Service / Dept *:"
+
+[node name="ServiceOption" type="OptionButton" parent="FormGrid"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="RemLbl" type="Label" parent="FormGrid"]
+layout_mode = 2
+text = "Admin Remarks:"
+
+[node name="RemarksInput" type="LineEdit" parent="FormGrid"]
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "Optional administrative note"
+
+[node name="ActionRow" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="RegisterProfileBtn" type="Button" parent="ActionRow"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Save New Profile Only"
+
+[node name="RegisterWalkinBtn" type="Button" parent="ActionRow"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Confirm Walk-In & Issue Ticket"
+
+[node name="FeedbackLabel" type="Label" parent="."]
+layout_mode = 2
+text = "Enter fictional patient details to register."

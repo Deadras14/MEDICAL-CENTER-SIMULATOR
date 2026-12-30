@@ -1,0 +1,33 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/utilities/asset_wrapper.gd" id="1_wrap"]
+[ext_resource type="PackedScene" path="res://assets/medical_equipment/diagnostic/ultrasound-machine.glb" id="2_glb"]
+[ext_resource type="Script" path="res://scripts/interaction/interactable.gd" id="3_inter"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_col"]
+size = Vector3(0.7, 1.45, 0.9)
+
+[node name="UltrasoundMachine" type="Node3D"]
+script = ExtResource("1_wrap")
+asset_id = "ultrasound_machine"
+display_name = "Ultrasound Machine"
+asset_category = "medical_equipment/diagnostic"
+facility_stage = 2
+is_rigged_character = false
+target_height_m = 1.45
+align_bottom_to_floor = true
+auto_play_idle = false
+
+[node name="Model" parent="." instance=ExtResource("2_glb")]
+
+[node name="Interactable" type="StaticBody3D" parent="."]
+script = ExtResource("3_inter")
+display_name = "Ultrasound Machine"
+action_prompt = "Inspect"
+category = 1
+facility_stage_required = 2
+interaction_description = "Ultrasound Machine — Stage 2 asset (medical_equipment/diagnostic)."
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interactable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.725, 0)
+shape = SubResource("BoxShape3D_col")

@@ -1,0 +1,33 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/utilities/asset_wrapper.gd" id="1_wrap"]
+[ext_resource type="PackedScene" path="res://assets/medical_equipment/diagnostic/ct-scanner-machine.glb" id="2_glb"]
+[ext_resource type="Script" path="res://scripts/interaction/interactable.gd" id="3_inter"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_col"]
+size = Vector3(2.2, 2.1, 2.0)
+
+[node name="CtScanner" type="Node3D"]
+script = ExtResource("1_wrap")
+asset_id = "ct_scanner"
+display_name = "CT Scanner"
+asset_category = "medical_equipment/diagnostic"
+facility_stage = 5
+is_rigged_character = false
+target_height_m = 2.1
+align_bottom_to_floor = true
+auto_play_idle = false
+
+[node name="Model" parent="." instance=ExtResource("2_glb")]
+
+[node name="Interactable" type="StaticBody3D" parent="."]
+script = ExtResource("3_inter")
+display_name = "CT Scanner"
+action_prompt = "Inspect"
+category = 1
+facility_stage_required = 5
+interaction_description = "CT Scanner — Stage 5 asset (medical_equipment/diagnostic)."
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interactable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0)
+shape = SubResource("BoxShape3D_col")

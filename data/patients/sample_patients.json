@@ -1,0 +1,52 @@
+{
+  "patients": [
+    {
+      "unique_id": "pat_001",
+      "display_name": "Mateo Santos",
+      "age_category": 1,
+      "appearance_scene_path": "res://scenes/characters/patients/casual_man.tscn",
+      "visit_type": 0,
+      "queue_number": 1,
+      "assigned_department": "General Consultation",
+      "current_task": "Waiting at Reception",
+      "state": 1,
+      "patience_ratio": 1.0
+    },
+    {
+      "unique_id": "pat_002",
+      "display_name": "Marisol Reyes",
+      "age_category": 1,
+      "appearance_scene_path": "res://scenes/characters/patients/casual_woman.tscn",
+      "visit_type": 1,
+      "queue_number": 2,
+      "assigned_department": "Dental Care",
+      "current_task": "Scheduled Dental Checkup",
+      "state": 3,
+      "patience_ratio": 0.95
+    },
+    {
+      "unique_id": "pat_003",
+      "display_name": "Roberto Villanueva",
+      "age_category": 2,
+      "appearance_scene_path": "res://scenes/characters/patients/business_man.tscn",
+      "visit_type": 0,
+      "queue_number": 3,
+      "assigned_department": "Triage & Vitals",
+      "current_task": "Blood Pressure Check",
+      "state": 2,
+      "patience_ratio": 0.9
+    },
+    {
+      "unique_id": "pat_004",
+      "display_name": "Clarissa Mendoza",
+      "age_category": 1,
+      "appearance_scene_path": "res://scenes/characters/patients/business_woman.tscn",
+      "visit_type": 1,
+      "queue_number": 4,
+      "assigned_department": "Pharmacy",
+      "current_task": "Medicine Pickup",
+      "state": 5,
+      "patience_ratio": 1.0
+    }
+  ]
+}

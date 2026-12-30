@@ -1,0 +1,38 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/consultation/consultation_dialogue_panel.gd" id="1_ctrl"]
+
+[node name="ConsultationDialoguePanel" type="VBoxContainer"]
+theme_override_constants/separation = 8
+script = ExtResource("1_ctrl")
+
+[node name="SpeakerLabel" type="Label" parent="."]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "STAFF"
+
+[node name="DialogueText" type="RichTextLabel" parent="."]
+custom_minimum_size = Vector2(0, 120)
+layout_mode = 2
+size_flags_vertical = 3
+text = "Start the consultation to begin."
+
+[node name="ProgressLabel" type="Label" parent="."]
+layout_mode = 2
+text = "Step 1 / 5"
+
+[node name="ButtonRow" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="PrevBtn" type="Button" parent="ButtonRow"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Previous"
+
+[node name="NextBtn" type="Button" parent="ButtonRow"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Next"

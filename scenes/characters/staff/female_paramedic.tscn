@@ -1,0 +1,33 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/utilities/asset_wrapper.gd" id="1_wrap"]
+[ext_resource type="PackedScene" path="res://assets/characters/paramedics/female-paramedic.glb" id="2_glb"]
+[ext_resource type="Script" path="res://scripts/interaction/interactable.gd" id="3_inter"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_col"]
+size = Vector3(0.55, 1.68, 0.45)
+
+[node name="FemaleParamedic" type="Node3D"]
+script = ExtResource("1_wrap")
+asset_id = "female_paramedic"
+display_name = "Female Paramedic (Static)"
+asset_category = "characters/paramedics"
+facility_stage = 4
+is_rigged_character = false
+target_height_m = 1.68
+align_bottom_to_floor = true
+auto_play_idle = false
+
+[node name="Model" parent="." instance=ExtResource("2_glb")]
+
+[node name="Interactable" type="StaticBody3D" parent="."]
+script = ExtResource("3_inter")
+display_name = "Female Paramedic (Static)"
+action_prompt = "Talk"
+category = 9
+facility_stage_required = 4
+interaction_description = "Female Paramedic (Static) — Stage 4 asset (characters/paramedics)."
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interactable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.84, 0)
+shape = SubResource("BoxShape3D_col")

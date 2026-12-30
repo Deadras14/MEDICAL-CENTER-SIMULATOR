@@ -1,0 +1,124 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://ui/medical_ui_theme.tres" id="1_theme"]
+[ext_resource type="Script" path="res://scripts/ui/loading_screen.gd" id="2_script"]
+[ext_resource type="Texture2D" path="res://assets/ui/textures/main_menu_hero_bg.png" id="3_hero"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/game_logo.png" id="4_emblem"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tip"]
+bg_color = Color(0.92, 0.97, 0.98, 1)
+border_width_left = 4
+border_color = Color(0.09, 0.56, 0.6, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+content_margin_left = 14.0
+content_margin_top = 10.0
+content_margin_right = 14.0
+content_margin_bottom = 10.0
+
+[node name="LoadingScreen" type="CanvasLayer"]
+layer = 100
+script = ExtResource("2_script")
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("1_theme")
+
+[node name="HeroBg" type="TextureRect" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+texture = ExtResource("3_hero")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="TintOverlay" type="ColorRect" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.03, 0.16, 0.22, 0.78)
+
+[node name="Center" type="CenterContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Card" type="PanelContainer" parent="Root/Center"]
+custom_minimum_size = Vector2(540, 0)
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="Root/Center/Card"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="HeaderRow" type="HBoxContainer" parent="Root/Center/Card/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="Emblem" type="TextureRect" parent="Root/Center/Card/VBox/HeaderRow"]
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+texture = ExtResource("4_emblem")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Title" type="Label" parent="Root/Center/Card/VBox/HeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.06, 0.18, 0.26, 1)
+theme_override_font_sizes/font_size = 20
+text = "MEDICAL CENTER SIMULATOR"
+
+[node name="Spinner" type="Label" parent="Root/Center/Card/VBox/HeaderRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.09, 0.56, 0.6, 1)
+theme_override_font_sizes/font_size = 24
+text = "◐"
+
+[node name="DestinationLabel" type="Label" parent="Root/Center/Card/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.08, 0.44, 0.5, 1)
+theme_override_font_sizes/font_size = 16
+text = "Barangay San Isidro Rural Health Unit"
+
+[node name="ProgressBar" type="ProgressBar" parent="Root/Center/Card/VBox"]
+custom_minimum_size = Vector2(0, 16)
+layout_mode = 2
+value = 35.0
+show_percentage = false
+
+[node name="StatusRow" type="HBoxContainer" parent="Root/Center/Card/VBox"]
+layout_mode = 2
+
+[node name="StatusLabel" type="Label" parent="Root/Center/Card/VBox/StatusRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.28, 0.4, 0.48, 1)
+theme_override_font_sizes/font_size = 13
+text = "Preparing Rural Health Unit..."
+
+[node name="PercentLabel" type="Label" parent="Root/Center/Card/VBox/StatusRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.09, 0.51, 0.57, 1)
+theme_override_font_sizes/font_size = 14
+text = "0%"
+
+[node name="TipPanel" type="PanelContainer" parent="Root/Center/Card/VBox"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_tip")
+
+[node name="TipLabel" type="Label" parent="Root/Center/Card/VBox/TipPanel"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.16, 0.3, 0.38, 1)
+theme_override_font_sizes/font_size = 13
+text = "Tip: Approach the Reception Desk to register arriving patients and manage daily queues."
+autowrap_mode = 3

@@ -1,0 +1,75 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/player/player_controller.gd" id="1_ctrl"]
+[ext_resource type="Script" path="res://scripts/player/player_camera_controller.gd" id="2_cam"]
+[ext_resource type="Script" path="res://scripts/player/player_animation_controller.gd" id="3_anim"]
+[ext_resource type="Script" path="res://scripts/player/player_audio.gd" id="4_audio"]
+[ext_resource type="Script" path="res://scripts/interaction/interaction_manager.gd" id="5_inter"]
+[ext_resource type="Resource" path="res://resources/player/player_movement_settings.tres" id="6_mset"]
+[ext_resource type="Resource" path="res://resources/player/player_camera_settings.tres" id="7_cset"]
+[ext_resource type="Resource" path="res://resources/player/player_configuration.tres" id="8_pcfg"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
+radius = 0.34
+height = 1.72
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_fallback"]
+radius = 0.3
+height = 1.65
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fallback"]
+albedo_color = Color(0.16, 0.56, 0.62, 1)
+roughness = 0.5
+
+[node name="Player" type="CharacterBody3D"]
+collision_layer = 2
+collision_mask = 1
+script = ExtResource("1_ctrl")
+movement_settings = ExtResource("6_mset")
+player_config = ExtResource("8_pcfg")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.86, 0)
+shape = SubResource("CapsuleShape3D_body")
+
+[node name="VisualRoot" type="Node3D" parent="."]
+
+[node name="CharacterModel" type="Node3D" parent="VisualRoot"]
+
+[node name="FallbackCapsule" type="MeshInstance3D" parent="VisualRoot"]
+visible = false
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.86, 0)
+mesh = SubResource("CapsuleMesh_fallback")
+surface_material_override/0 = SubResource("StandardMaterial3D_fallback")
+
+[node name="AnimationController" type="Node" parent="."]
+script = ExtResource("3_anim")
+
+[node name="CameraPivot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.65, 0)
+script = ExtResource("2_cam")
+settings = ExtResource("7_cset")
+
+[node name="SpringArm3D" type="SpringArm3D" parent="CameraPivot"]
+collision_mask = 1
+spring_length = 3.6
+margin = 0.22
+
+[node name="Camera3D" type="Camera3D" parent="CameraPivot/SpringArm3D"]
+current = true
+fov = 68.0
+
+[node name="InteractionRay" type="RayCast3D" parent="CameraPivot/SpringArm3D/Camera3D"]
+target_position = Vector3(0, 0, -6.5)
+collision_mask = 1
+collide_with_areas = false
+collide_with_bodies = true
+
+[node name="InteractionOrigin" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.35, 0)
+
+[node name="InteractionManager" type="Node" parent="."]
+script = ExtResource("5_inter")
+
+[node name="AudioRoot" type="Node3D" parent="."]
+script = ExtResource("4_audio")

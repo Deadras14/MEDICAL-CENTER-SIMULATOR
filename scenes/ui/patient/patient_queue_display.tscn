@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/patient/patient_queue_display.gd" id="1_ctrl"]
+[ext_resource type="Theme" path="res://ui/medical_ui_theme.tres" id="2_theme"]
+
+[node name="PatientQueueDisplay" type="PanelContainer"]
+offset_left = 12.0
+offset_top = 74.0
+offset_right = 330.0
+offset_bottom = 166.0
+theme = ExtResource("2_theme")
+script = ExtResource("1_ctrl")
+
+[node name="VBox" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="NowServingLabel" type="Label" parent="VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "NOW SERVING: ---"
+
+[node name="StatsLabel" type="Label" parent="VBox"]
+layout_mode = 2
+text = "WAITING: 0   |   AVAILABLE SEATS: 6"
+
+[node name="NoticeLabel" type="Label" parent="VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "PLEASE WAIT FOR YOUR QUEUE NUMBER"

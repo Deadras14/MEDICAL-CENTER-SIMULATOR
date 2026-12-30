@@ -1,0 +1,36 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/utilities/asset_wrapper.gd" id="1_wrap"]
+[ext_resource type="PackedScene" path="res://assets/medical_equipment/consultation/hospital-exam-table.glb" id="2_glb"]
+[ext_resource type="Script" path="res://scripts/interaction/equipment_interactable.gd" id="3_eq"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_col"]
+size = Vector3(0.8, 0.95, 1.9)
+
+[node name="ExaminationTable" type="Node3D"]
+script = ExtResource("1_wrap")
+asset_id = "examination_table"
+display_name = "Examination Table"
+asset_category = "medical_equipment/consultation"
+facility_stage = 1
+target_height_m = 0.95
+align_bottom_to_floor = true
+
+[node name="Model" parent="." instance=ExtResource("2_glb")]
+
+[node name="Interactable" type="StaticBody3D" parent="."]
+script = ExtResource("3_eq")
+interaction_id = "rhu_exam_table"
+display_name = "Examination Table"
+action_prompt = "Inspect"
+max_interaction_distance = 2.6
+category = 5
+equipment_department = "General Consultation"
+supports_seat_action = true
+seat_offset = Vector3(0, 0.72, 0.0)
+stand_offset = Vector3(0.95, 0.05, 0.0)
+unlock_stage_label = "Stage 1 — Small Rural Health Unit"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interactable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.475, 0)
+shape = SubResource("BoxShape3D_col")

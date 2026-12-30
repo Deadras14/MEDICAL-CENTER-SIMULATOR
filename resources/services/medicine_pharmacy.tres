@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ServiceDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/service_definition.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+service_id = "medicine_pharmacy"
+display_name = "Medicine / Pharmacy"
+department_id = "pharmacy"
+enabled = true
+slot_duration_minutes = 10
+max_slot_capacity = 2
+ticket_prefix = "PHR"
+required_room = "pharmacy_room"
+facility_stage_required = 1

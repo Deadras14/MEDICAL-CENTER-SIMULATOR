@@ -1,0 +1,62 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/characters/patient/patient_npc.gd" id="1_npc"]
+[ext_resource type="Script" path="res://scripts/characters/patient/patient_state_machine.gd" id="2_fsm"]
+[ext_resource type="Script" path="res://scripts/characters/patient/patient_navigation.gd" id="3_nav"]
+[ext_resource type="Script" path="res://scripts/characters/patient/patient_animation_controller.gd" id="4_anim"]
+[ext_resource type="Script" path="res://scripts/characters/patient/patient_interactable.gd" id="5_inter"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
+radius = 0.32
+height = 1.7
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_inter"]
+radius = 0.45
+height = 1.75
+
+[node name="PatientNPC" type="CharacterBody3D"]
+collision_layer = 4
+collision_mask = 1
+script = ExtResource("1_npc")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
+shape = SubResource("CapsuleShape3D_body")
+
+[node name="VisualRoot" type="Node3D" parent="."]
+
+[node name="CharacterModel" type="Node3D" parent="VisualRoot"]
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
+path_desired_distance = 0.4
+target_desired_distance = 0.45
+path_max_distance = 1.5
+radius = 0.36
+height = 1.72
+neighbor_distance = 1.6
+
+[node name="StateMachine" type="Node" parent="."]
+script = ExtResource("2_fsm")
+
+[node name="PatientNavigation" type="Node" parent="."]
+script = ExtResource("3_nav")
+
+[node name="AnimationController" type="Node" parent="."]
+script = ExtResource("4_anim")
+
+[node name="InteractionBody" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("5_inter")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractionBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.88, 0)
+shape = SubResource("CylinderShape3D_inter")
+
+[node name="StatusIndicator" type="Label3D" parent="."]
+visible = false
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.05, 0)
+billboard = 1
+text = "#001 Patient"
+font_size = 28
+modulate = Color(0.1, 0.45, 0.52, 1)

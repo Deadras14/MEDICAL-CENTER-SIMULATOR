@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/utilities/asset_wrapper.gd" id="1_wrap"]
+[ext_resource type="PackedScene" path="res://assets/environment/roads/asphalt-road-segment.glb" id="2_glb"]
+
+[node name="RoadSegment" type="Node3D"]
+script = ExtResource("1_wrap")
+asset_id = "road_segment"
+display_name = "Asphalt Road Segment"
+asset_category = "environment/roads"
+facility_stage = 1
+is_rigged_character = false
+target_height_m = 0.0
+align_bottom_to_floor = true
+auto_play_idle = false
+
+[node name="Model" parent="." instance=ExtResource("2_glb")]

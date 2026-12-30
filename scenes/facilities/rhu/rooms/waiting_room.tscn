@@ -1,0 +1,33 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/furniture/waiting_area/waiting_room_chairs.tscn" id="1_chairs"]
+[ext_resource type="PackedScene" path="res://scenes/environment/areca_palm.tscn" id="3_palm"]
+[ext_resource type="PackedScene" path="res://scenes/furniture/staff_room/office_desk.tscn" id="6_tdesk"]
+[ext_resource type="PackedScene" path="res://scenes/equipment/medical/blood_pressure_monitor.tscn" id="7_bp"]
+[ext_resource type="PackedScene" path="res://scenes/furniture/restroom/bathroom_scale.tscn" id="8_scale"]
+
+[node name="WaitingRoom" type="Node3D"]
+
+[node name="ChairsRowA" parent="." instance=ExtResource("1_chairs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, 0, 0.8)
+
+[node name="ChairsRowB" parent="." instance=ExtResource("1_chairs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 0, 0.8)
+
+[node name="ArecaPalm" parent="." instance=ExtResource("3_palm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.6, 0, 2.0)
+
+[node name="TriageDesk" parent="." instance=ExtResource("6_tdesk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.4, 0, -1.5)
+
+[node name="TriageBPMonitor" parent="." instance=ExtResource("7_bp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.4, 0.78, -1.5)
+
+[node name="TriageWeightScale" parent="." instance=ExtResource("8_scale")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.6, 0, -1.4)
+
+[node name="WaitingSign" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.45, -2.6)
+text = "WAITING AREA & TRIAGE"
+font_size = 42
+modulate = Color(0.11, 0.45, 0.52, 1)

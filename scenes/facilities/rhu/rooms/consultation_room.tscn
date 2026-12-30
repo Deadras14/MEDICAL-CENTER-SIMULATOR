@@ -1,0 +1,56 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/equipment/medical/examination_table.tscn" id="1_exam"]
+[ext_resource type="PackedScene" path="res://scenes/furniture/staff_room/office_desk.tscn" id="2_desk"]
+[ext_resource type="PackedScene" path="res://scenes/furniture/staff_room/office_chair.tscn" id="3_chair"]
+[ext_resource type="PackedScene" path="res://scenes/equipment/medical/blood_pressure_monitor.tscn" id="4_bp"]
+[ext_resource type="PackedScene" path="res://scenes/equipment/medical/hand_sanitizer_stand.tscn" id="5_san"]
+[ext_resource type="PackedScene" path="res://scenes/characters/staff/female_doctor.tscn" id="6_doc"]
+[ext_resource type="Material" path="res://assets/materials/glass/frosted_glass.tres" id="7_fglass"]
+[ext_resource type="Script" path="res://scripts/interaction/consultation_station_interactable.gd" id="8_st"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_part"]
+size = Vector3(0.08, 2.1, 2.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_st"]
+size = Vector3(1.4, 1.4, 0.9)
+
+[node name="ConsultationRoom" type="Node3D"]
+
+[node name="ExamTable" parent="." instance=ExtResource("1_exam")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9, 0, -1.4)
+
+[node name="DoctorDesk" parent="." instance=ExtResource("2_desk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.85, 0, 0.6)
+
+[node name="DoctorChair" parent="." instance=ExtResource("3_chair")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.85, 0, -0.3)
+
+[node name="BPMonitor" parent="." instance=ExtResource("4_bp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.78, 0.6)
+
+[node name="SanitizerStand" parent="." instance=ExtResource("5_san")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4, 0, 1.8)
+
+[node name="FemaleDoctor" parent="." instance=ExtResource("6_doc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.25, 0, -0.9)
+
+[node name="FrostedPartition" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0, 1.05, -1.4)
+mesh = SubResource("BoxMesh_part")
+surface_material_override/0 = ExtResource("7_fglass")
+
+[node name="RoomSign" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.55, 3.15)
+text = "CONSULTATION ROOM"
+font_size = 34
+modulate = Color(0.11, 0.45, 0.52, 1)
+
+[node name="ConsultationStation" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.85, 0.75, 0.6)
+script = ExtResource("8_st")
+room_id = "consultation_room_01"
+is_treatment_station = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ConsultationStation"]
+shape = SubResource("BoxShape3D_st")

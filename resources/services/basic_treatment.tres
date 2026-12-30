@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ServiceDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/service_definition.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+service_id = "basic_treatment"
+display_name = "Basic Treatment Visit"
+department_id = "basic_treatment"
+enabled = true
+slot_duration_minutes = 20
+max_slot_capacity = 1
+ticket_prefix = "TRT"
+required_room = "treatment_room"
+facility_stage_required = 1

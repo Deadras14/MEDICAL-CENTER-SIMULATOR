@@ -1,0 +1,33 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/utilities/asset_wrapper.gd" id="1_wrap"]
+[ext_resource type="PackedScene" path="res://assets/characters/doctors/male-doctor-character.glb" id="2_glb"]
+[ext_resource type="Script" path="res://scripts/interaction/interactable.gd" id="3_inter"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_col"]
+size = Vector3(0.55, 1.75, 0.45)
+
+[node name="MaleDoctor" type="Node3D"]
+script = ExtResource("1_wrap")
+asset_id = "male_doctor"
+display_name = "Male Doctor (Static)"
+asset_category = "characters/doctors"
+facility_stage = 1
+is_rigged_character = false
+target_height_m = 1.75
+align_bottom_to_floor = true
+auto_play_idle = false
+
+[node name="Model" parent="." instance=ExtResource("2_glb")]
+
+[node name="Interactable" type="StaticBody3D" parent="."]
+script = ExtResource("3_inter")
+display_name = "Male Doctor (Static)"
+action_prompt = "Talk"
+category = 9
+facility_stage_required = 1
+interaction_description = "Male Doctor (Static) — Stage 1 asset (characters/doctors)."
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interactable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.875, 0)
+shape = SubResource("BoxShape3D_col")

@@ -1,0 +1,15 @@
+{
+  "GAME_TITLE": "MEDICAL CENTER SIMULATOR",
+  "MENU_CONTINUE": "Magpatuloy",
+  "MENU_NEW_GAME": "Bagong Laro",
+  "MENU_SETTINGS": "Mga Setting",
+  "MENU_ASSET_GALLERY": "Asset Gallery (Dev)",
+  "MENU_ANIMATION_LAB": "Animation Lab (Dev)",
+  "MENU_EXIT": "Lumabas",
+  "RHU_SIGN": "RURAL HEALTH UNIT",
+  "FACILITY_DEFAULT_NAME": "Barangay San Isidro Rural Health Unit",
+  "HUD_STAGE": "Antas",
+  "HUD_BUDGET": "Badyet",
+  "HUD_DAY": "Araw",
+  "HUD_CAMERA": "Kamera"
+}

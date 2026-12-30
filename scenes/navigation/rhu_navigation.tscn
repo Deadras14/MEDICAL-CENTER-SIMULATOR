@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/utilities/rhu_navigation_setup.gd" id="1_nav"]
+[ext_resource type="NavigationMesh" path="res://resources/navigation/rhu_navigation_mesh.tres" id="2_mesh"]
+
+[node name="RHUNavigation" type="NavigationRegion3D"]
+navigation_mesh = ExtResource("2_mesh")
+script = ExtResource("1_nav")

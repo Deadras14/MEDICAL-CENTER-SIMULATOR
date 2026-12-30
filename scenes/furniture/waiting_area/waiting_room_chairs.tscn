@@ -1,0 +1,37 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/utilities/asset_wrapper.gd" id="1_wrap"]
+[ext_resource type="PackedScene" path="res://assets/furniture/waiting_area/waiting-room-chairs.glb" id="2_glb"]
+[ext_resource type="Script" path="res://scripts/interaction/chair_interactable.gd" id="3_chair"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_col"]
+size = Vector3(2.1, 0.88, 0.65)
+
+[node name="WaitingRoomChairs" type="Node3D"]
+script = ExtResource("1_wrap")
+asset_id = "waiting_room_chairs"
+display_name = "Waiting Room Chairs"
+asset_category = "furniture/waiting_area"
+facility_stage = 1
+is_rigged_character = false
+target_height_m = 0.88
+align_bottom_to_floor = true
+
+[node name="Model" parent="." instance=ExtResource("2_glb")]
+
+[node name="Interactable" type="StaticBody3D" parent="."]
+script = ExtResource("3_chair")
+interaction_id = "waiting_room_chair"
+display_name = "Waiting Chair"
+action_prompt = "Sit on"
+max_interaction_distance = 2.5
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interactable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.44, 0)
+shape = SubResource("BoxShape3D_col")
+
+[node name="SeatPoint" type="Marker3D" parent="Interactable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42, 0.12)
+
+[node name="StandPoint" type="Marker3D" parent="Interactable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0.95)
