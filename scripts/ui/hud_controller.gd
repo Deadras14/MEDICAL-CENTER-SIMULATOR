@@ -29,7 +29,8 @@ func _ready() -> void:
 	GameManager.budget_changed.connect(func(_b: int) -> void: _refresh_status())
 	GameManager.facility_stage_changed.connect(func(_s: GameManager.FacilityStage) -> void: _refresh_status())
 	if has_node("/root/TimeManager"):
-		TimeManager.time_updated.connect(func(_d: int, _m: int) -> void: _refresh_status())
+		TimeManager.minute_changed.connect(func(_d: int, _m: int) -> void: _refresh_status())
+		TimeManager.day_changed.connect(func(_d: int) -> void: _refresh_status())
 
 	($TopBar/HBox/CameraBtn as Button).pressed.connect(func() -> void:
 		AudioManager.play_ui_click()
