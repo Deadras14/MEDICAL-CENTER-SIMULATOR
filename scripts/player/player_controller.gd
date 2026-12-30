@@ -238,8 +238,8 @@ func enter_seat(seat_xform: Transform3D, stand_pos: Vector3, seat_node: Node) ->
 	_set_body_collision_enabled(false)
 	global_position = seat_xform.origin
 	visual_root.rotation = Vector3(0.0, seat_xform.basis.get_euler().y, 0.0)
-	# Lower character model so seated pelvis rests directly on the chair cushion (feet on floor)
-	character_model.position = Vector3(0.0, -0.44, 0.06)
+	# Hips sit at +0.977m in local rig space; offset -0.88m places buttocks flush on the 0.42m chair cushion & soles on floor
+	character_model.position = Vector3(0.0, -0.88, -0.05)
 	velocity = Vector3.ZERO
 	_set_state(PlayerState.State.SITTING)
 	animation_controller.update_state(PlayerState.State.SITTING, 0.0)

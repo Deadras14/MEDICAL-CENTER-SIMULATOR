@@ -1,13 +1,14 @@
 class_name PlayerAnimationController
 extends Node
-## Manages verified player animations mapped to PlayerState, plus procedural Skeleton3D sitting & lying poses
-## so the character genuinely sits on chairs and lies flat on beds.
+## Manages verified player animations mapped to PlayerState, plus anatomically calibrated Skeleton3D
+## sitting (with natural hand-on-lap placement and lifelike idle gestures) and lying poses.
 
 var _anim_player: AnimationPlayer = null
 var _skeleton: Skeleton3D = null
 var _available_clips: PackedStringArray = PackedStringArray()
 var _current_clip: String = ""
 var _active_state: PlayerState.State = PlayerState.State.IDLE
+var _pose_time: float = 0.0
 var has_valid_rig: bool = false
 
 # Cached bone indices for procedural sitting & lying posture
@@ -19,7 +20,11 @@ var _bone_ua_l: int = -1
 var _bone_ua_r: int = -1
 var _bone_la_l: int = -1
 var _bone_la_r: int = -1
+var _bone_hand_l: int = -1
+var _bone_hand_r: int = -1
 var _bone_spine: int = -1
+var _bone_chest: int = -1
+var _bone_head: int = -1
 
 
 func bind_model(model_root: Node) -> void:
@@ -38,7 +43,11 @@ func bind_model(model_root: Node) -> void:
 		_bone_ua_r = _skeleton.find_bone("UpperArm_R")
 		_bone_la_l = _skeleton.find_bone("LowerArm_L")
 		_bone_la_r = _skeleton.find_bone("LowerArm_R")
+		_bone_hand_l = _skeleton.find_bone("Hand_L")
+		_bone_hand_r = _skeleton.find_bone("Hand_R")
 		_bone_spine = _skeleton.find_bone("Spine")
+		_bone_chest = _skeleton.find_bone("Chest")
+		_bone_head = _skeleton.find_bone("Head")
 
 	if has_valid_rig:
 		update_state(PlayerState.State.IDLE, 0.0)
@@ -48,13 +57,15 @@ func get_available_clips() -> PackedStringArray:
 	return _available_clips
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	if not has_valid_rig or _skeleton == null:
 		return
 	if _active_state == PlayerState.State.SITTING:
-		_apply_sitting_pose()
+		_pose_time += delta
+		_apply_sitting_pose(_pose_time)
 	elif _active_state == PlayerState.State.LYING:
-		_apply_lying_pose()
+		_pose_time += delta
+		_apply_lying_pose(_pose_time)
 
 
 func update_state(state: PlayerState.State, horizontal_speed: float) -> void:
@@ -62,6 +73,9 @@ func update_state(state: PlayerState.State, horizontal_speed: float) -> void:
 	_active_state = state
 	if not has_valid_rig or _anim_player == null:
 		return
+
+	if prev_state != state and (state == PlayerState.State.SITTING or state == PlayerState.State.LYING):
+		_pose_time = 0.0
 
 	# Reset procedural bone pose overrides when returning to standing/walking
 	if (prev_state == PlayerState.State.SITTING or prev_state == PlayerState.State.LYING) and (
@@ -86,44 +100,72 @@ func update_state(state: PlayerState.State, horizontal_speed: float) -> void:
 	elif state == PlayerState.State.FAST_WALKING:
 		_anim_player.speed_scale = clampf(horizontal_speed / 4.6, 0.85, 1.45)
 	elif state == PlayerState.State.SITTING or state == PlayerState.State.LYING:
-		_anim_player.speed_scale = 0.55
+		_anim_player.speed_scale = 0.25
 	else:
 		_anim_player.speed_scale = 1.0
 
 	if state == PlayerState.State.SITTING:
-		_apply_sitting_pose()
+		_apply_sitting_pose(_pose_time)
 	elif state == PlayerState.State.LYING:
-		_apply_lying_pose()
+		_apply_lying_pose(_pose_time)
 
 
-func _apply_sitting_pose() -> void:
+func _apply_sitting_pose(t: float) -> void:
 	if _skeleton == null:
 		return
-	# Bend thighs forward ~88 deg and knees downward ~88 deg for natural seated posture
-	_set_bone_rest_offset_deg(_bone_ul_l, Vector3(-88.0, 0.0, 4.0))
-	_set_bone_rest_offset_deg(_bone_ul_r, Vector3(-88.0, 0.0, -4.0))
-	_set_bone_rest_offset_deg(_bone_ll_l, Vector3(88.0, 0.0, 0.0))
-	_set_bone_rest_offset_deg(_bone_ll_r, Vector3(88.0, 0.0, 0.0))
-	# Relax arms gently forward toward lap
-	_set_bone_rest_offset_deg(_bone_ua_l, Vector3(-22.0, 0.0, 8.0))
-	_set_bone_rest_offset_deg(_bone_ua_r, Vector3(-22.0, 0.0, -8.0))
-	_set_bone_rest_offset_deg(_bone_la_l, Vector3(-38.0, 0.0, 0.0))
-	_set_bone_rest_offset_deg(_bone_la_r, Vector3(-38.0, 0.0, 0.0))
-	_set_bone_rest_offset_deg(_bone_spine, Vector3(5.0, 0.0, 0.0))
+	# Legs: thighs horizontal along seat (+Z forward), shins vertical down to floor
+	_set_bone_rest_offset_deg(_bone_ul_l, Vector3(-89.0, 4.0, 2.0))
+	_set_bone_rest_offset_deg(_bone_ul_r, Vector3(-89.0, -4.0, -2.0))
+	_set_bone_rest_offset_deg(_bone_ll_l, Vector3(89.0, 0.0, 0.0))
+	_set_bone_rest_offset_deg(_bone_ll_r, Vector3(89.0, 0.0, 0.0))
+
+	# Lifelike breathing & subtle clinic waiting gestures
+	var breath := sin(t * 1.8) * 1.4
+	var glance_yaw := sin(t * 0.55) * 14.0
+	var glance_pitch := sin(t * 0.9) * 3.5
+
+	# Periodic subtle right-hand check-watch / resting gesture every ~8s
+	var gesture_phase := fmod(t, 8.0)
+	var watch_lift := 0.0
+	if gesture_phase > 3.5 and gesture_phase < 6.0:
+		watch_lift = sin(((gesture_phase - 3.5) / 2.5) * PI)
+
+	# Spine, chest & head
+	_set_bone_rest_offset_deg(_bone_spine, Vector3(4.0 + breath * 0.3, 0.0, 0.0))
+	_set_bone_rest_offset_deg(_bone_chest, Vector3(2.0 + breath, 0.0, 0.0))
+	_set_bone_rest_offset_deg(_bone_head, Vector3(glance_pitch + watch_lift * 12.0, glance_yaw - watch_lift * 10.0, 0.0))
+
+	# Arms brought INWARD from A-pose (-Z for L, +Z for R) so elbows stay beside torso and hands rest on lap/thighs
+	_set_bone_rest_offset_deg(_bone_ua_l, Vector3(-20.0, 6.0, -28.0))
+	_set_bone_rest_offset_deg(_bone_la_l, Vector3(-48.0, -18.0, -12.0))
+	_set_bone_rest_offset_deg(_bone_hand_l, Vector3(8.0, 0.0, -6.0))
+
+	# Right arm rests on right thigh, occasionally lifting slightly to check watch/notes
+	_set_bone_rest_offset_deg(_bone_ua_r, Vector3(-20.0 - watch_lift * 18.0, -6.0, 28.0))
+	_set_bone_rest_offset_deg(_bone_la_r, Vector3(-48.0 - watch_lift * 34.0, 18.0 + watch_lift * 16.0, 12.0))
+	_set_bone_rest_offset_deg(_bone_hand_r, Vector3(8.0 - watch_lift * 12.0, 0.0, 6.0))
 
 
-func _apply_lying_pose() -> void:
+func _apply_lying_pose(t: float) -> void:
 	if _skeleton == null:
 		return
-	# Relax legs flat & straight and arms resting comfortably alongside torso on the bed
-	_set_bone_rest_offset_deg(_bone_ul_l, Vector3(4.0, 0.0, 3.0))
-	_set_bone_rest_offset_deg(_bone_ul_r, Vector3(4.0, 0.0, -3.0))
-	_set_bone_rest_offset_deg(_bone_ll_l, Vector3(5.0, 0.0, 0.0))
-	_set_bone_rest_offset_deg(_bone_ll_r, Vector3(5.0, 0.0, 0.0))
-	_set_bone_rest_offset_deg(_bone_ua_l, Vector3(0.0, 0.0, 12.0))
-	_set_bone_rest_offset_deg(_bone_ua_r, Vector3(0.0, 0.0, -12.0))
-	_set_bone_rest_offset_deg(_bone_la_l, Vector3(-10.0, 0.0, 0.0))
-	_set_bone_rest_offset_deg(_bone_la_r, Vector3(-10.0, 0.0, 0.0))
+	var breath := sin(t * 1.4) * 1.6
+	var head_rest := sin(t * 0.4) * 8.0
+
+	# Legs relaxed straight along mattress
+	_set_bone_rest_offset_deg(_bone_ul_l, Vector3(3.0, 3.0, 2.0))
+	_set_bone_rest_offset_deg(_bone_ul_r, Vector3(3.0, -3.0, -2.0))
+	_set_bone_rest_offset_deg(_bone_ll_l, Vector3(4.0, 0.0, 0.0))
+	_set_bone_rest_offset_deg(_bone_ll_r, Vector3(4.0, 0.0, 0.0))
+
+	# Arms lowered cleanly along sides of torso (-Z for L, +Z for R)
+	_set_bone_rest_offset_deg(_bone_ua_l, Vector3(-6.0, 0.0, -32.0))
+	_set_bone_rest_offset_deg(_bone_la_l, Vector3(-14.0, -8.0, -6.0))
+	_set_bone_rest_offset_deg(_bone_ua_r, Vector3(-6.0, 0.0, 32.0))
+	_set_bone_rest_offset_deg(_bone_la_r, Vector3(-14.0, 8.0, 6.0))
+
+	_set_bone_rest_offset_deg(_bone_chest, Vector3(breath, 0.0, 0.0))
+	_set_bone_rest_offset_deg(_bone_head, Vector3(-4.0, head_rest, 0.0))
 
 
 func _set_bone_rest_offset_deg(bone_idx: int, euler_deg: Vector3) -> void:
