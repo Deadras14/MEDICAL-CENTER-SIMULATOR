@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="DiagnosticUnlocksConfig" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/diagnostic_unlocks_config.gd" id="1_u"]
+
+[resource]
+script = ExtResource("1_u")
+stage_1_equipment = Array[String](["EQ-MONITOR-01", "EQ-ECG-01"])
+stage_2_equipment = Array[String](["EQ-LAB-BENCH-01", "EQ-LAB-MICROSCOPE-01", "EQ-LAB-CENTRIFUGE-01"])
+stage_3_equipment = Array[String](["EQ-ULTRASOUND-01"])
+stage_4_equipment = Array[String](["EQ-XRAY-01"])
+stage_5_equipment = Array[String](["EQ-CT-01"])

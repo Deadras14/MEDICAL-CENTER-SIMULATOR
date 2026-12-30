@@ -23,6 +23,10 @@ static func _ensure_loaded() -> void:
 		["res://assets/characters/pharmacists/pharmacist-character.glb"], false)
 	_add("lab_technician", "Laboratory Technician", "Operates diagnostic laboratory equipment.", "laboratory", 2, "laboratory", 25000,
 		["res://assets/characters/scientists/female-scientist-in-lab-coat.glb"], false)
+	_add("diagnostic_technician", "Diagnostic Technician", "Operates RHU basic diagnostic and patient monitoring stations.", "diagnostic", 1, "diagnostic", 24000,
+		["res://assets/characters/scientists/female-scientist-in-lab-coat.glb"], false)
+	_add("radiology_technician", "Radiology Technician", "Operates advanced imaging stations in upgraded hospital facilities.", "diagnostic", 4, "diagnostic", 30000,
+		["res://assets/characters/scientists/female-scientist-in-lab-coat.glb"], false)
 	_add("paramedic", "Paramedic", "Community hospital emergency transport support.", "emergency", 4, "emergency", 24000,
 		["res://assets/characters/paramedics/female-paramedic.glb"], false)
 	_add("surgeon", "Surgeon", "Hospital surgical specialist.", "surgery", 4, "surgery", 48000,

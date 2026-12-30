@@ -17,6 +17,7 @@ const DEFAULT_SPAWN_POS: Vector3 = Vector3(0.0, 0.1, 12.2)
 @onready var employee_mgr: EmployeeManager = $EmployeeManager
 @onready var pharmacy_mgr: PharmacyManager = $PharmacyManager
 @onready var dental_mgr: DentalEncounterManager = $DentalEncounterManager
+@onready var diagnostic_mgr: DiagnosticOrderManager = $DiagnosticOrderManager
 
 
 func _ready() -> void:
@@ -31,11 +32,13 @@ func _ready() -> void:
 	employee_mgr.bind_consultation_manager(consultation_mgr)
 	pharmacy_mgr.bind_world_managers(employee_mgr, reception_mgr, consultation_mgr)
 	dental_mgr.bind_world_managers(employee_mgr, reception_mgr, pharmacy_mgr.inv_mgr)
+	diagnostic_mgr.bind_world_managers(employee_mgr, reception_mgr, pharmacy_mgr.inv_mgr)
 	reception_mgr.load_all_records()
 	consultation_mgr.load_encounters()
 	employee_mgr.load_all_employee_data()
 	pharmacy_mgr.load_all_pharmacy_data()
 	dental_mgr.load_all_dental_data()
+	diagnostic_mgr.load_all_phase8_data()
 
 	# Bind HUD Queue Display, Reception Dashboard & Dev Debuggers
 	if hud != null:
@@ -182,6 +185,39 @@ func _ready() -> void:
 		if ddbg != null:
 			ddbg.bind_managers(dental_mgr, employee_mgr)
 
+		var ldash := hud.get_node_or_null("LaboratoryDashboard") as LaboratoryDashboardUI
+		if ldash != null:
+			ldash.bind_manager(diagnostic_mgr)
+			ldash.dashboard_opened.connect(func() -> void:
+				if player != null: player.set_movement_locked(true)
+			)
+			ldash.dashboard_closed.connect(func() -> void:
+				if player != null: player.set_movement_locked(false)
+			)
+			var lab_btn := hud.get_node_or_null("TopBar/HBox/LabBtn") as Button
+			if lab_btn != null:
+				lab_btn.pressed.connect(ldash.open_dashboard)
+		var diagdash := hud.get_node_or_null("DiagnosticDashboard") as DiagnosticDashboardUI
+		if diagdash != null:
+			diagdash.bind_manager(diagnostic_mgr)
+			diagdash.dashboard_opened.connect(func() -> void:
+				if player != null: player.set_movement_locked(true)
+			)
+			diagdash.dashboard_closed.connect(func() -> void:
+				if player != null: player.set_movement_locked(false)
+			)
+			var diag_btn := hud.get_node_or_null("TopBar/HBox/DiagBtn") as Button
+			if diag_btn != null:
+				diag_btn.pressed.connect(diagdash.open_dashboard)
+		var ldbg := hud.get_node_or_null("LaboratoryDebugger") as LaboratoryDebuggerUI
+		if ldbg != null:
+			ldbg.bind_manager(diagnostic_mgr)
+		var diagdbg := hud.get_node_or_null("DiagnosticDebugger") as DiagnosticDebuggerUI
+		if diagdbg != null:
+			diagdbg.bind_manager(diagnostic_mgr)
+		diagnostic_mgr.diagnostic_notice.connect(func(msg: String) -> void: hud.show_toast(msg, 3.5))
+		diagnostic_mgr.lab_order_mgr.laboratory_notice.connect(func(msg: String) -> void: hud.show_toast(msg, 3.5))
+
 		dental_mgr.dental_notice.connect(func(msg: String) -> void: hud.show_toast(msg, 3.5))
 		pharmacy_mgr.pharmacy_notice.connect(func(msg: String) -> void: hud.show_toast(msg, 3.5))
 		employee_mgr.staff_notice.connect(func(msg: String) -> void: hud.show_toast(msg, 3.5))
@@ -252,5 +288,6 @@ func _ready() -> void:
 		var ok4 := employee_mgr.save_all_employee_data()
 		var ok5 := pharmacy_mgr.save_all_pharmacy_data()
 		var ok6 := dental_mgr.save_all_dental_data()
-		hud.show_toast("Offline save completed (all facility, patient, staff, pharmacy & dental records)." if (ok1 and ok2 and ok3 and ok4 and ok5 and ok6) else "Save failed!")
+		var ok7 := diagnostic_mgr.save_all_phase8_data()
+		hud.show_toast("Offline save completed (all facility, patient, staff, pharmacy, dental, lab & diagnostic records)." if (ok1 and ok2 and ok3 and ok4 and ok5 and ok6 and ok7) else "Save failed!")
 	)

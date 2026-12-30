@@ -20,6 +20,12 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/dental/dental_department_dashboard.tscn" id="18_ddash"]
 [ext_resource type="PackedScene" path="res://scenes/ui/dental/dental_service_screen.tscn" id="19_dsvc"]
 [ext_resource type="PackedScene" path="res://scenes/development/dental_department_debugger.tscn" id="20_ddbg"]
+[ext_resource type="PackedScene" path="res://scenes/ui/laboratory/laboratory_dashboard.tscn" id="21_ldash"]
+[ext_resource type="PackedScene" path="res://scenes/ui/laboratory/laboratory_service_screen.tscn" id="22_lsvc"]
+[ext_resource type="PackedScene" path="res://scenes/ui/diagnostic/diagnostic_dashboard.tscn" id="23_diagdash"]
+[ext_resource type="PackedScene" path="res://scenes/ui/diagnostic/diagnostic_service_screen.tscn" id="24_diagsvc"]
+[ext_resource type="PackedScene" path="res://scenes/development/laboratory_debugger.tscn" id="25_ldbg"]
+[ext_resource type="PackedScene" path="res://scenes/development/diagnostic_debugger.tscn" id="26_diagdbg"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_topbar"]
 bg_color = Color(0.05, 0.14, 0.21, 0.88)
@@ -123,6 +129,14 @@ text = "Pharmacy"
 layout_mode = 2
 text = "Dental"
 
+[node name="LabBtn" type="Button" parent="TopBar/HBox"]
+layout_mode = 2
+text = "Lab"
+
+[node name="DiagBtn" type="Button" parent="TopBar/HBox"]
+layout_mode = 2
+text = "Diag"
+
 [node name="SaveBtn" type="Button" parent="TopBar/HBox"]
 layout_mode = 2
 text = "Save"
@@ -180,6 +194,18 @@ horizontal_alignment = 1
 [node name="DentalServiceScreen" parent="." instance=ExtResource("19_dsvc")]
 
 [node name="DentalDepartmentDebugger" parent="." instance=ExtResource("20_ddbg")]
+
+[node name="LaboratoryDashboard" parent="." instance=ExtResource("21_ldash")]
+
+[node name="LaboratoryServiceScreen" parent="." instance=ExtResource("22_lsvc")]
+
+[node name="DiagnosticDashboard" parent="." instance=ExtResource("23_diagdash")]
+
+[node name="DiagnosticServiceScreen" parent="." instance=ExtResource("24_diagsvc")]
+
+[node name="LaboratoryDebugger" parent="." instance=ExtResource("25_ldbg")]
+
+[node name="DiagnosticDebugger" parent="." instance=ExtResource("26_diagdbg")]
 
 [node name="ControlsModal" type="PanelContainer" parent="."]
 visible = false

@@ -1,0 +1,133 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/furniture/laboratory/lab-bench.glb" id="1_bench"]
+[ext_resource type="PackedScene" path="res://assets/furniture/laboratory/lab-fridge.glb" id="2_fridge"]
+[ext_resource type="PackedScene" path="res://scenes/equipment/laboratory/microscope.tscn" id="3_micro"]
+[ext_resource type="PackedScene" path="res://scenes/equipment/laboratory/centrifuge.tscn" id="4_cent"]
+[ext_resource type="PackedScene" path="res://assets/medical_equipment/laboratory/analytical-balance.glb" id="5_bal"]
+[ext_resource type="PackedScene" path="res://assets/medical_equipment/laboratory/test-tube-rack.glb" id="6_rack"]
+[ext_resource type="PackedScene" path="res://assets/medical_equipment/laboratory/blood-collection-tubes.glb" id="7_tubes"]
+[ext_resource type="Script" path="res://scripts/interaction/laboratory_station_interactable.gd" id="8_inter"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_Floor"]
+albedo_color = Color(0.89, 0.92, 0.94, 1)
+roughness = 0.35
+
+[sub_resource type="StandardMaterial3D" id="Mat_Wall"]
+albedo_color = Color(0.95, 0.97, 0.98, 1)
+roughness = 0.65
+
+[sub_resource type="BoxMesh" id="Mesh_Floor"]
+size = Vector3(6.4, 0.1, 5.4)
+material = SubResource("Mat_Floor")
+
+[sub_resource type="BoxShape3D" id="Shape_Floor"]
+size = Vector3(6.4, 0.1, 5.4)
+
+[sub_resource type="BoxShape3D" id="Shape_Bench"]
+size = Vector3(2.4, 0.95, 0.9)
+
+[sub_resource type="BoxShape3D" id="Shape_Fridge"]
+size = Vector3(0.9, 1.85, 0.8)
+
+[sub_resource type="BoxShape3D" id="Shape_Desk"]
+size = Vector3(1.2, 0.85, 0.7)
+
+[sub_resource type="NavigationMesh" id="NavMesh_Lab"]
+vertices = PackedVector3Array(-2.8, 0.05, -2.2, 2.8, 0.05, -2.2, 2.8, 0.05, 2.2, -2.8, 0.05, 2.2)
+polygons = [PackedInt32Array(0, 1, 2, 3)]
+
+[node name="LaboratoryRoom" type="Node3D"]
+
+[node name="Environment" type="Node3D" parent="."]
+
+[node name="Floor" type="StaticBody3D" parent="Environment"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Environment/Floor"]
+mesh = SubResource("Mesh_Floor")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Floor"]
+shape = SubResource("Shape_Floor")
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="."]
+navigation_mesh = SubResource("NavMesh_Lab")
+
+[node name="LaboratoryEntranceMarker" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.2)
+
+[node name="PatientWaitingMarker" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 0, 1.5)
+
+[node name="TechnicianStation" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0, 0, -0.6)
+
+[node name="PatientExitMarker" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0, 2.2)
+
+[node name="LaboratoryBenchStation" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.6)
+
+[node name="LabBenchModel" parent="LaboratoryBenchStation" instance=ExtResource("1_bench")]
+
+[node name="AnalyticalBalance" parent="LaboratoryBenchStation" instance=ExtResource("5_bal")]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, -0.75, 0.9, 0.0)
+
+[node name="TestTubeRack" parent="LaboratoryBenchStation" instance=ExtResource("6_rack")]
+transform = Transform3D(0.85, 0, 0, 0, 0.85, 0, 0, 0, 0.85, 0.25, 0.9, 0.1)
+
+[node name="SamplePackageProp" parent="LaboratoryBenchStation" instance=ExtResource("7_tubes")]
+transform = Transform3D(0.35, 0, 0, 0, 0.35, 0, 0, 0, 0.35, 0.75, 0.9, 0.05)
+
+[node name="BenchCollider" type="StaticBody3D" parent="LaboratoryBenchStation"]
+script = ExtResource("8_inter")
+workstation_id = "LAB-WS-BENCH-01"
+station_type = "General Laboratory Bench"
+display_name = "General Laboratory Bench"
+action_prompt = "Open Laboratory Dashboard"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LaboratoryBenchStation/BenchCollider"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.475, 0)
+shape = SubResource("Shape_Bench")
+
+[node name="MicroscopeStation" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, 0, -1.5)
+
+[node name="Microscope" parent="MicroscopeStation" instance=ExtResource("3_micro")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+
+[node name="CentrifugeStation" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 0, -1.5)
+
+[node name="Centrifuge" parent="CentrifugeStation" instance=ExtResource("4_cent")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+
+[node name="StorageArea" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4, 0, 0.0)
+
+[node name="LabFridge" parent="StorageArea" instance=ExtResource("2_fridge")]
+
+[node name="FridgeCollider" type="StaticBody3D" parent="StorageArea"]
+script = ExtResource("8_inter")
+workstation_id = "LAB-STORAGE-01"
+station_type = "Laboratory Storage Fridge"
+display_name = "Laboratory Storage Unit"
+action_prompt = "Inspect Lab Storage"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StorageArea/FridgeCollider"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.925, 0)
+shape = SubResource("Shape_Fridge")
+
+[node name="ResultProcessingStation" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 0, 0.8)
+
+[node name="ResultDeskInteractable" type="StaticBody3D" parent="ResultProcessingStation"]
+script = ExtResource("8_inter")
+workstation_id = "LAB-WS-RESULT-01"
+station_type = "Result Processing Workstation"
+display_name = "Laboratory Result Desk"
+action_prompt = "Review Lab Result Statuses"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ResultProcessingStation/ResultDeskInteractable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.425, 0)
+shape = SubResource("Shape_Desk")

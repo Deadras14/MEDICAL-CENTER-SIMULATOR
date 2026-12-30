@@ -1,0 +1,34 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/utilities/asset_wrapper.gd" id="1_wrap"]
+[ext_resource type="PackedScene" path="res://assets/medical_equipment/diagnostic/hospital-patient-monitor.glb" id="2_glb"]
+[ext_resource type="Script" path="res://scripts/interaction/diagnostic_equipment_interactable.gd" id="3_eq"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_col"]
+size = Vector3(0.55, 1.35, 0.55)
+
+[node name="PatientMonitor" type="Node3D"]
+script = ExtResource("1_wrap")
+asset_id = "patient_monitor"
+display_name = "Hospital Patient Monitor"
+asset_category = "medical_equipment/diagnostic"
+facility_stage = 1
+target_height_m = 1.35
+align_bottom_to_floor = true
+
+[node name="Model" parent="." instance=ExtResource("2_glb")]
+
+[node name="Interactable" type="StaticBody3D" parent="."]
+script = ExtResource("3_eq")
+equipment_id = "EQ-MONITOR-01"
+display_name = "Patient Monitoring Station"
+action_prompt = "Inspect / Open Station"
+max_interaction_distance = 2.5
+required_stage = 1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interactable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
+shape = SubResource("BoxShape3D_col")
+
+[node name="OperatorMarker" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.85)

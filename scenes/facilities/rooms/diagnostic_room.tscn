@@ -1,0 +1,73 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/equipment/diagnostic/ecg_machine.tscn" id="1_ecg"]
+[ext_resource type="PackedScene" path="res://scenes/equipment/diagnostic/patient_monitor.tscn" id="2_mon"]
+[ext_resource type="Script" path="res://scripts/interaction/diagnostic_equipment_interactable.gd" id="3_inter"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_Floor"]
+albedo_color = Color(0.9, 0.93, 0.95, 1)
+roughness = 0.35
+
+[sub_resource type="BoxMesh" id="Mesh_Floor"]
+size = Vector3(6.4, 0.1, 5.4)
+material = SubResource("Mat_Floor")
+
+[sub_resource type="BoxShape3D" id="Shape_Floor"]
+size = Vector3(6.4, 0.1, 5.4)
+
+[sub_resource type="BoxShape3D" id="Shape_Desk"]
+size = Vector3(1.2, 0.85, 0.7)
+
+[sub_resource type="NavigationMesh" id="NavMesh_Diag"]
+vertices = PackedVector3Array(-2.8, 0.05, -2.2, 2.8, 0.05, -2.2, 2.8, 0.05, 2.2, -2.8, 0.05, 2.2)
+polygons = [PackedInt32Array(0, 1, 2, 3)]
+
+[node name="DiagnosticRoom" type="Node3D"]
+
+[node name="Environment" type="Node3D" parent="."]
+
+[node name="Floor" type="StaticBody3D" parent="Environment"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Environment/Floor"]
+mesh = SubResource("Mesh_Floor")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Floor"]
+shape = SubResource("Shape_Floor")
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="."]
+navigation_mesh = SubResource("NavMesh_Diag")
+
+[node name="DiagnosticEntranceMarker" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.2)
+
+[node name="PatientWaitingMarker" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 0, 1.5)
+
+[node name="TechnicianStationMarker" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 0, 0.6)
+
+[node name="PatientExitMarker" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0, 2.2)
+
+[node name="EcgStation" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, -1.4)
+
+[node name="EcgMachine" parent="EcgStation" instance=ExtResource("1_ecg")]
+
+[node name="PatientMonitorStation" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -1.4)
+
+[node name="PatientMonitor" parent="PatientMonitorStation" instance=ExtResource("2_mon")]
+
+[node name="TechnicianDesk" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0, 0, 1.0)
+script = ExtResource("3_inter")
+equipment_id = "EQ-ECG-01"
+display_name = "Diagnostic Technician Workstation"
+action_prompt = "Open Diagnostic Dashboard"
+required_stage = 1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TechnicianDesk"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.425, 0)
+shape = SubResource("Shape_Desk")

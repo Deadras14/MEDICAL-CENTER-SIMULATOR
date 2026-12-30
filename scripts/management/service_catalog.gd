@@ -9,6 +9,8 @@ const SERVICE_PATHS: Array[String] = [
 	"res://resources/services/preventive_visit.tres",
 	"res://resources/services/medicine_pharmacy.tres",
 	"res://resources/services/follow_up_visit.tres",
+	"res://resources/services/laboratory/lab_general.tres",
+	"res://resources/services/diagnostic/diag_basic.tres",
 ]
 
 static var _cache: Dictionary = {}
