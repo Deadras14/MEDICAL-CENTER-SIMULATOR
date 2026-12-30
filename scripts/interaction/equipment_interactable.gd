@@ -4,6 +4,7 @@ extends Interactable
 
 @export var equipment_department: String = "General Clinic"
 @export var supports_seat_action: bool = false
+@export var supports_reclined_seat: bool = false
 @export var supports_lay_action: bool = false
 @export var seat_offset: Vector3 = Vector3(0.0, 0.55, 0.0)
 @export var seat_yaw_offset_deg: float = 0.0
@@ -51,7 +52,7 @@ func execute_secondary_action(actor: Node) -> void:
 	if supports_seat_action and actor != null and actor.has_method("enter_seat"):
 		var seat_xform := Transform3D(station_basis, global_transform * seat_offset)
 		var stand_pos := global_transform * stand_offset
-		actor.call("enter_seat", seat_xform, stand_pos, self)
+		actor.call("enter_seat", seat_xform, stand_pos, self, supports_reclined_seat)
 		return
 	if has_node("/root/AudioManager"):
 		AudioManager.play_ui_confirm()

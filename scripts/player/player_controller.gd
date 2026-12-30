@@ -232,15 +232,16 @@ func _set_body_collision_enabled(col_enabled: bool) -> void:
 		col.set_deferred("disabled", not col_enabled)
 
 
-func enter_seat(seat_xform: Transform3D, stand_pos: Vector3, seat_node: Node) -> void:
+func enter_seat(seat_xform: Transform3D, stand_pos: Vector3, seat_node: Node, reclined: bool = false) -> void:
 	_stand_restore_pos = stand_pos
 	_active_seat = seat_node
 	_set_body_collision_enabled(false)
 	global_position = seat_xform.origin
 	visual_root.rotation = Vector3(0.0, seat_xform.basis.get_euler().y, 0.0)
-	# Hips sit at +0.977m in local rig space; offset -0.88m places buttocks flush on seat cushion and +0.06m forward of backrest (no ghosting)
-	character_model.position = Vector3(0.0, -0.88, 0.06)
+	# Hips sit at +0.977m in local rig space; offset -0.88m places buttocks flush on seat cushion
+	character_model.position = Vector3(0.0, -0.88, 0.04 if reclined else 0.06)
 	velocity = Vector3.ZERO
+	animation_controller.set_reclined_chair(reclined)
 	_set_state(PlayerState.State.SITTING)
 	animation_controller.update_state(PlayerState.State.SITTING, 0.0)
 	audio_root.play_sit_stand()
@@ -253,10 +254,11 @@ func enter_bed(bed_xform: Transform3D, stand_pos: Vector3, bed_node: Node) -> vo
 	_active_seat = bed_node
 	_set_body_collision_enabled(false)
 	global_position = bed_xform.origin
-	# Keep character aligned facing +Z along mattress; Skeleton3D reclines cleanly against the raised backrest with legs straight on the bed
+	# Keep character aligned facing +Z along mattress; Skeleton3D reclines cleanly against the raised backrest with feet inside footboard
 	visual_root.rotation = Vector3(0.0, bed_xform.basis.get_euler().y, 0.0)
 	character_model.position = Vector3(0.0, -0.88, 0.0)
 	velocity = Vector3.ZERO
+	animation_controller.set_reclined_chair(false)
 	_set_state(PlayerState.State.LYING)
 	animation_controller.update_state(PlayerState.State.LYING, 0.0)
 	audio_root.play_sit_stand()
@@ -268,6 +270,7 @@ func exit_seat() -> void:
 	if current_state != PlayerState.State.SITTING and current_state != PlayerState.State.LYING:
 		return
 	_set_state(PlayerState.State.GETTING_UP)
+	animation_controller.set_reclined_chair(false)
 	visual_root.rotation = Vector3(0.0, visual_root.rotation.y, 0.0)
 	character_model.position = Vector3.ZERO
 	global_position = _stand_restore_pos

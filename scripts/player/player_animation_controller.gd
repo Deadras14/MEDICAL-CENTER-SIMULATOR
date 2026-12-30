@@ -8,6 +8,7 @@ var _skeleton: Skeleton3D = null
 var _available_clips: PackedStringArray = PackedStringArray()
 var _current_clip: String = ""
 var _active_state: PlayerState.State = PlayerState.State.IDLE
+var _is_reclined_chair: bool = false
 var _pose_time: float = 0.0
 var has_valid_rig: bool = false
 
@@ -110,10 +111,32 @@ func update_state(state: PlayerState.State, horizontal_speed: float) -> void:
 		_apply_lying_pose(_pose_time)
 
 
+func set_reclined_chair(reclined: bool) -> void:
+	_is_reclined_chair = reclined
+
+
 func _apply_sitting_pose(t: float) -> void:
 	if _skeleton == null:
 		return
-	# Legs: thighs horizontal along seat (+Z forward), shins vertical down to floor
+	if _is_reclined_chair:
+		# Reclined dental chair posture: upper body & head rest back on the dental chair backrest, legs supported on legrest
+		var d_breath := sin(t * 1.6) * 1.2
+		_set_bone_rest_offset_deg(_bone_ul_l, Vector3(-76.0, 4.0, 2.0))
+		_set_bone_rest_offset_deg(_bone_ul_r, Vector3(-76.0, -4.0, -2.0))
+		_set_bone_rest_offset_deg(_bone_ll_l, Vector3(38.0, 0.0, 0.0))
+		_set_bone_rest_offset_deg(_bone_ll_r, Vector3(38.0, 0.0, 0.0))
+		_set_bone_rest_offset_deg(_bone_spine, Vector3(-24.0, 0.0, 0.0))
+		_set_bone_rest_offset_deg(_bone_chest, Vector3(-14.0 + d_breath, 0.0, 0.0))
+		_set_bone_rest_offset_deg(_bone_head, Vector3(8.0, sin(t * 0.4) * 6.0, 0.0))
+		_set_bone_rest_offset_deg(_bone_ua_l, Vector3(-10.0, 4.0, -28.0))
+		_set_bone_rest_offset_deg(_bone_la_l, Vector3(-42.0, -16.0, -10.0))
+		_set_bone_rest_offset_deg(_bone_hand_l, Vector3(6.0, 0.0, -4.0))
+		_set_bone_rest_offset_deg(_bone_ua_r, Vector3(-10.0, -4.0, 28.0))
+		_set_bone_rest_offset_deg(_bone_la_r, Vector3(-42.0, 16.0, 10.0))
+		_set_bone_rest_offset_deg(_bone_hand_r, Vector3(6.0, 0.0, 4.0))
+		return
+
+	# Standard upright chair posture: thighs horizontal along seat (+Z forward), shins vertical down to floor
 	_set_bone_rest_offset_deg(_bone_ul_l, Vector3(-89.0, 4.0, 2.0))
 	_set_bone_rest_offset_deg(_bone_ul_r, Vector3(-89.0, -4.0, -2.0))
 	_set_bone_rest_offset_deg(_bone_ll_l, Vector3(89.0, 0.0, 0.0))
@@ -153,16 +176,16 @@ func _apply_lying_pose(t: float) -> void:
 	var head_rest := sin(t * 0.45) * 9.0
 
 	# Semi-Fowler's hospital bed / exam table reclined posture:
-	# Legs stretched straight forward on top of the mattress (-88 deg hip pitch, straight knees)
-	_set_bone_rest_offset_deg(_bone_ul_l, Vector3(-88.0, 3.0, 2.0))
-	_set_bone_rest_offset_deg(_bone_ul_r, Vector3(-88.0, -3.0, -2.0))
-	_set_bone_rest_offset_deg(_bone_ll_l, Vector3(4.0, 0.0, 0.0))
-	_set_bone_rest_offset_deg(_bone_ll_r, Vector3(4.0, 0.0, 0.0))
+	# Relaxed bent knees keep feet well inside the footboard (never poking behind/past the bed)
+	_set_bone_rest_offset_deg(_bone_ul_l, Vector3(-76.0, 3.0, 2.0))
+	_set_bone_rest_offset_deg(_bone_ul_r, Vector3(-76.0, -3.0, -2.0))
+	_set_bone_rest_offset_deg(_bone_ll_l, Vector3(24.0, 0.0, 0.0))
+	_set_bone_rest_offset_deg(_bone_ll_r, Vector3(24.0, 0.0, 0.0))
 
-	# Upper torso reclined cleanly against the front of the raised hospital backrest (~42 deg total)
-	_set_bone_rest_offset_deg(_bone_spine, Vector3(-28.0, 0.0, 0.0))
-	_set_bone_rest_offset_deg(_bone_chest, Vector3(-14.0 + breath, 0.0, 0.0))
-	_set_bone_rest_offset_deg(_bone_head, Vector3(16.0, head_rest, 0.0))
+	# Upper torso reclined cleanly against the front of the raised hospital backrest (~36 deg total)
+	_set_bone_rest_offset_deg(_bone_spine, Vector3(-24.0, 0.0, 0.0))
+	_set_bone_rest_offset_deg(_bone_chest, Vector3(-12.0 + breath, 0.0, 0.0))
+	_set_bone_rest_offset_deg(_bone_head, Vector3(14.0, head_rest, 0.0))
 
 	# Arms resting naturally alongside torso / on lap on the mattress
 	_set_bone_rest_offset_deg(_bone_ua_l, Vector3(-12.0, 4.0, -30.0))
