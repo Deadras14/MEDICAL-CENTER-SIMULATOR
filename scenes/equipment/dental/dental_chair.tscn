@@ -13,7 +13,7 @@ asset_id = "dental_chair"
 display_name = "Dental Chair"
 asset_category = "medical_equipment/dental"
 facility_stage = 1
-target_height_m = 1.35
+target_height_m = 1.92
 align_bottom_to_floor = true
 
 [node name="Model" parent="." instance=ExtResource("2_glb")]
@@ -26,8 +26,8 @@ action_prompt = "Inspect"
 max_interaction_distance = 2.6
 equipment_department = "Dental Care"
 supports_seat_action = true
-seat_offset = Vector3(0, 0.65, 0.1)
-stand_offset = Vector3(1.05, 0.05, 0.4)
+seat_offset = Vector3(0, 0.56, 0.14)
+stand_offset = Vector3(1.1, 0.05, 0.45)
 unlock_stage_label = "Stage 1 — Small Rural Health Unit"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Interactable"]

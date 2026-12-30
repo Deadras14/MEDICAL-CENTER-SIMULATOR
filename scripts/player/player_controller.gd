@@ -238,8 +238,8 @@ func enter_seat(seat_xform: Transform3D, stand_pos: Vector3, seat_node: Node) ->
 	_set_body_collision_enabled(false)
 	global_position = seat_xform.origin
 	visual_root.rotation = Vector3(0.0, seat_xform.basis.get_euler().y, 0.0)
-	# Hips sit at +0.977m in local rig space; offset -0.88m places buttocks flush on the 0.42m chair cushion & soles on floor
-	character_model.position = Vector3(0.0, -0.88, -0.05)
+	# Hips sit at +0.977m in local rig space; offset -0.88m places buttocks flush on seat cushion and +0.06m forward of backrest (no ghosting)
+	character_model.position = Vector3(0.0, -0.88, 0.06)
 	velocity = Vector3.ZERO
 	_set_state(PlayerState.State.SITTING)
 	animation_controller.update_state(PlayerState.State.SITTING, 0.0)
@@ -253,9 +253,10 @@ func enter_bed(bed_xform: Transform3D, stand_pos: Vector3, bed_node: Node) -> vo
 	_active_seat = bed_node
 	_set_body_collision_enabled(false)
 	global_position = bed_xform.origin
-	# Rotate character horizontally on their back along the bed mattress
+	# Rotate character horizontally on their back along the bed mattress (+Z up, -Z head)
 	visual_root.rotation = Vector3(deg_to_rad(-90.0), bed_xform.basis.get_euler().y, 0.0)
-	character_model.position = Vector3(0.0, -0.82, 0.14)
+	# Center body lengthwise (-0.86m along local Y) and lift +0.18m along local Z (world +Y) so back rests cleanly ON TOP of mattress with zero ghosting
+	character_model.position = Vector3(0.0, -0.86, 0.18)
 	velocity = Vector3.ZERO
 	_set_state(PlayerState.State.LYING)
 	animation_controller.update_state(PlayerState.State.LYING, 0.0)
